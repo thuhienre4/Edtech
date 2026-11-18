@@ -70,6 +70,7 @@ function loadLesson(id) { const p = findLessonPath(id); return p ? normalizeLess
 function normalizeLesson(l) {
   if (!l || !Array.isArray(l.slides)) return null;
   l.slides = l.slides.map(s => Object.assign({ id: uid(), type: 'text', title: '', text: '', image: '', opts: [], ans: 0, time: 0, pairs: [], items: [], note: '' }, s));
+  l.slides.forEach(s => { if (s.type === 'tf' && (!Array.isArray(s.opts) || s.opts.length !== 2)) s.opts = ['Đúng', 'Sai']; });
   return l;
 }
 function listLessons() {

@@ -27,10 +27,12 @@ test.before(async () => {
 });
 test.after(() => { app.server.close(); fs.rmSync(dir, { recursive: true, force: true }); });
 
-test('library lists the sample lesson and pages are served', async () => {
+test('library lists the sample lessons and pages are served', async () => {
   const lib = await call('GET', '/api/lessons');
   assert.equal(lib.status, 200);
-  assert.equal(lib.data.lessons[0].id, 'mau24h01');
+  assert.deepEqual(lib.data.lessons.map(l => l.id).sort(), ['hd8tn10c3', 'mau24h01']);
+  const hd8 = await call('GET', '/api/lesson?id=hd8tn10c3');
+  for (const s of hd8.data.slides.filter(s => s.type === 'tf')) assert.deepEqual(s.opts, ['Đúng', 'Sai']);   // phones need both buttons
   for (const p of ['/', '/gv', '/tien-do', '/common.js', '/qrkit.js']) assert.equal((await call('GET', p)).status, 200, p);
 });
 

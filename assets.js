@@ -18,6 +18,7 @@ function installSample(lessonsDir) {
   const text = page('bai-mau.lophoc');
   fs.mkdirSync(lessonsDir, { recursive: true });
   fs.writeFileSync(path.join(lessonsDir, 'bai-mau-lam-chu-24-gio.lophoc'), text);
+  fs.writeFileSync(path.join(lessonsDir, 'hd8-ren-luyen-pham-chat.lophoc'), page('bai-hd8.lophoc'));
 }
 
 module.exports = { page, installSample };
