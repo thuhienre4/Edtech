@@ -57,8 +57,8 @@ nav button[aria-selected="true"]{background:var(--yellow);color:var(--navy);bord
 </head>
 <body>
 <header>
-  <small>HĐTN, HN 10 · CHỦ ĐỀ 3 · HOẠT ĐỘNG 8</small>
-  <b>Rèn luyện trách nhiệm, tự trọng, tự chủ, ý chí vượt khó</b>
+  <small>HĐTN, HN 10 · KẾT NỐI TRI THỨC · CHỦ ĐỀ 3: RÈN LUYỆN BẢN THÂN · HĐ8</small>
+  <b>Rèn luyện trách nhiệm, tự trọng, tự chủ, ý chí vượt khó trong việc thực hiện mục tiêu của bản thân</b>
   <div class="who" id="who">Chưa check in</div>
 </header>
 <main id="main"></main>
@@ -68,22 +68,22 @@ nav button[aria-selected="true"]{background:var(--yellow);color:var(--navy);bord
 "use strict";
 var Q=["Trách nhiệm","Tự chủ","Tự trọng","Ý chí vượt khó"];
 var G1=[
- ["Đến lượt trực nhật thì Hà bị ốm. Hà nhắn nhờ bạn làm thay và hẹn sẽ trực bù vào hôm sau.",0],
- ["Đang ôn thi, nhóm chat báo tin nhắn liên tục. Nam tắt thông báo, học đủ 45 phút mới mở lại.",1],
- ["Cô cộng nhầm, bài của Lan thừa 1 điểm. Lan xin cô sửa lại dù điểm sẽ thấp hơn bạn cùng bàn.",2],
- ["Minh bị cả lớp cười vì phát âm tiếng Anh sai. Tối đó Minh tự ghi âm và luyện lại 20 lần.",3]
+ ["Được giao làm nhóm trưởng dự án môn Hoá, Hà chia việc, nhắc tiến độ hằng tuần và nộp sản phẩm đúng hạn, không viện cớ dù một bạn trong nhóm bị ốm.",0],
+ ["Cả nhóm bạn rủ nhau chọn chung một tổ hợp môn lớp 10 cho vui. Nam vẫn chọn tổ hợp phù hợp với mục tiêu nghề nghiệp của mình.",1],
+ ["Bài kiểm tra 15 phút trực tuyến, nhóm chat của lớp chia sẻ đáp án. Lan không mở xem, tự làm và chấp nhận điểm thật của mình.",2],
+ ["Đặt mục tiêu 7 điểm Toán học kì I nhưng bài đầu Minh chỉ được 4. Minh không nản, nhờ thầy chỉ lỗi sai và tự làm thêm 10 bài mỗi tuần.",3]
 ];
 var G2=[
- ["A. Tú giữ quỹ lớp 2 triệu đồng. Đúng lúc đang cần tiền nạp game, Tú vẫn không “mượn tạm” một đồng nào.",[0,1]],
- ["B. Nhóm bị điểm thấp vì phần của Mai sai số liệu. Mai nhận lỗi trước lớp và làm lại ngay trong tối đó.",[0,2]],
- ["C. Tối nào Khoa cũng phụ mẹ bán hàng. Bạn rủ chép bài cho nhanh, Khoa từ chối và dậy sớm để tự làm.",[2,3]],
- ["D. Bị đau tay phải trước kì thi, Vy tự lập lịch tập viết tay trái 30 phút mỗi ngày và giữ đều suốt hai tuần.",[1,3]]
+ ["A. Lớp trưởng Tú giữ quỹ lớp. Đúng lúc rất muốn mua tai nghe mới, Tú vẫn không “mượn tạm” quỹ và ghi sổ thu chi rõ ràng.",[0,1]],
+ ["B. Phần thuyết trình của Mai sai số liệu làm nhóm bị trừ điểm. Mai không đổ lỗi cho ai, nhận lỗi trước lớp và sửa lại slide ngay tối đó.",[0,2]],
+ ["C. Khoa vừa đi học vừa phụ bố mẹ bán hàng buổi tối. Bạn rủ chép bài cho nhanh, Khoa từ chối và dậy sớm để tự làm.",[2,3]],
+ ["D. Vy đặt mục tiêu thi chứng chỉ tiếng Anh. Vy tự lập thời gian biểu, mỗi ngày học 20 từ mới; hôm ốm vẫn học bù cho đủ trong tuần.",[1,3]]
 ];
 var G6=[
- ["Bạn nhờ làm hộ bài cho kịp nộp. Em làm hộ vì nghĩ “giúp bạn tức là có trách nhiệm với bạn”.",false,"Làm hộ khiến bạn không tiến bộ. Trách nhiệm với bạn là giúp bạn tự làm được."],
- ["Biết mình hay tiêu quá tay, em nhờ mẹ giữ hộ tiền tiết kiệm. Đó vẫn là một cách tự chủ.",true,"Tự chủ gồm cả việc biết điểm yếu của mình và chủ động tạo điều kiện để kiểm soát nó."],
- ["Bị điểm kém, em giấu bố mẹ để giữ thể diện. Đó là biểu hiện của lòng tự trọng.",false,"Tự trọng là trung thực về kết quả thật của mình. Giấu giếm là sợ mất mặt."],
- ["Thấy mục tiêu quá sức, em chỉnh lại cho vừa rồi làm tiếp. Đó không phải là bỏ cuộc.",true,"Điều chỉnh mục tiêu cho vừa sức rồi tiếp tục là kiên trì có suy nghĩ, khác với buông bỏ."]
+ ["Bạn nhờ làm hộ bài tập cho kịp nộp. Làm hộ bạn là thể hiện trách nhiệm hỗ trợ người khác.",false,"Hỗ trợ người khác là hướng dẫn cách làm, kiên nhẫn giảng giải để bạn tự làm được. Làm hộ khiến bạn không tiến bộ."],
+ ["Người tự chủ là người luôn làm theo số đông để không bị lạc lõng.",false,"Người tự chủ đưa ra quyết định, lựa chọn theo ý muốn và mục tiêu của bản thân, không phải theo số đông."],
+ ["Đã hứa với nhóm thì làm đúng như đã hứa: giữ chữ tín là một biểu hiện của lòng tự trọng.",true,"Giữ chữ tín, không gian lận, dũng cảm nhận lỗi đều là biểu hiện của lòng tự trọng."],
+ ["Thấy mục tiêu quá sức, em chia nhỏ và điều chỉnh cho vừa rồi làm tiếp. Đó vẫn là ý chí vượt khó, không phải bỏ cuộc.",true,"Không nản lòng, tìm cách khác để tiếp tục hoàn thành mục tiêu chính là ý chí vượt khó."]
 ];
 var EV=[
  "Hoàn thành được trách nhiệm khi thực hiện nhiệm vụ được giao.",
@@ -93,9 +93,9 @@ var EV=[
  "Sử dụng được tư duy phản biện khi đánh giá sự vật, hiện tượng.",
  "Xây dựng và thực hiện được ít nhất một bản kế hoạch tài chính cá nhân hợp lí."
 ];
-var PLAN=[["goal","Mục tiêu của em"],["a0","1. Việc làm rèn tính trách nhiệm"],["a1","2. Việc làm rèn sự tự chủ"],["a2","3. Việc làm rèn lòng tự trọng"],["a3","4. Việc làm rèn ý chí vượt khó"],["buddy","Người đồng hành, nhắc nhở em"]];
+var PLAN=[["goal","Mục tiêu của em (học kì này)"],["a0","1. Việc làm rèn tính trách nhiệm"],["a1","2. Việc làm rèn sự tự chủ"],["a2","3. Việc làm rèn lòng tự trọng"],["a3","4. Việc làm rèn ý chí vượt khó"],["buddy","Người đồng hành, nhắc nhở em"]];
 var DAYS=["T2","T3","T4","T5","T6","T7","CN"];
-var KEY="hd8_student_v1";
+var KEY="hd8_kntt_v2";
 
 function blank(){
   var days=[],i; for(i=0;i<28;i++) days.push(false);
@@ -147,7 +147,7 @@ function viewCheckin(){
     main.appendChild(h("div",{class:"card sand"},[
       h("p",{class:"ok",text:"Đã check in lúc "+S.time}),
       h("h3",{text:S.name}),
-      h("p",{text:(S.cls?"Lớp "+S.cls+" · ":"")+"Đội "+S.team})
+      h("p",{text:(S.cls?"Lớp "+S.cls+" · ":"")+"Tổ "+S.team})
     ]));
     main.appendChild(h("button",{class:"primary",text:"Vào làm trò chơi",onclick:function(){go(1);}}));
     var armed=false, reset=h("button",{text:"Xoá hết để bạn khác dùng máy",style:"margin-left:8px",onclick:function(){
@@ -158,19 +158,19 @@ function viewCheckin(){
   }else{
     var name=h("input",{type:"text",id:"fname",value:S.name,autocomplete:"name",oninput:function(){S.name=name.value;}});
     var cls=h("input",{type:"text",id:"fcls",value:S.cls,placeholder:"Ví dụ: 10A3",oninput:function(){S.cls=cls.value;}});
-    var teams=h("div",{class:"opts teams",role:"group","aria-label":"Chọn đội"});
+    var teams=h("div",{class:"opts teams",role:"group","aria-label":"Chọn tổ"});
     [1,2,3,4,5,6,7,8].forEach(function(n){
-      teams.appendChild(h("button",{text:"Đội "+n,"aria-pressed":S.team===n?"true":"false",onclick:function(){S.team=n; go(0);}}));
+      teams.appendChild(h("button",{text:"Tổ "+n,"aria-pressed":S.team===n?"true":"false",onclick:function(){S.team=n; go(0);}}));
     });
     var msg=h("p",{class:"msg",role:"alert"});
     main.appendChild(h("div",{class:"card"},[
       h("label",{for:"fname",text:"Họ và tên"}),name,
       h("label",{for:"fcls",text:"Lớp"}),cls,
-      h("label",{text:"Đội của em"}),teams,msg
+      h("label",{text:"Tổ của em"}),teams,msg
     ]));
     main.appendChild(h("button",{class:"primary",text:"Check in",onclick:function(){
       if(!S.name.trim()){msg.textContent="Em hãy nhập họ và tên."; return;}
-      if(!S.team){msg.textContent="Em hãy chọn đội."; return;}
+      if(!S.team){msg.textContent="Em hãy chọn tổ."; return;}
       S.name=S.name.trim(); S.cls=S.cls.trim(); S.time=now(); save(); go(0);
     }}));
   }
@@ -207,7 +207,7 @@ function viewGames(){
     });
     return h("div",{style:"margin-top:14px"},[h("p",{style:"margin:0",text:(i+1)+". "+q[0]}),opts]);
   });
-  main.appendChild(gameCard("Trò chơi 1: Giải mã từ khoá","Mỗi câu chuyện cho thấy phẩm chất nào? Chọn một đáp án.",S.g1done,s1(),4,b1,
+  main.appendChild(gameCard("Trò chơi 1: Giải mã từ khoá","Mỗi tình huống thể hiện phẩm chất nào? Chọn một đáp án.",S.g1done,s1(),4,b1,
     function(){return S.g1.every(function(v){return v!==null;});},function(){S.g1done=true;}));
 
   // Trò chơi 2
@@ -225,10 +225,10 @@ function viewGames(){
     });
     return h("div",{style:"margin-top:14px"},[h("p",{style:"margin:0",text:q[0]}),opts]);
   });
-  main.appendChild(gameCard("Trò chơi 2: Một việc làm, hai phẩm chất","Mỗi câu chuyện có hai phẩm chất. Chọn đúng hai đáp án; mỗi phẩm chất đúng được 1 điểm.",S.g2done,s2(),8,b2,
+  main.appendChild(gameCard("Trò chơi 2: Một việc làm, hai phẩm chất","Mỗi tình huống thể hiện hai phẩm chất. Chọn đúng hai đáp án; mỗi phẩm chất đúng được 1 điểm.",S.g2done,s2(),8,b2,
     function(){return S.g2.every(function(a){return a.length===2;});},function(){S.g2done=true;}));
 
-  // Trò chơi 6
+  // Trò chơi 3 (Đúng/Sai)
   var b6=G6.map(function(q,i){
     var opts=h("div",{class:"opts two"});
     [[true,"ĐÚNG"],[false,"SAI"]].forEach(function(p){
@@ -240,7 +240,7 @@ function viewGames(){
     if(S.g6done) box.appendChild(h("p",{class:"why",text:q[2]}));
     return box;
   });
-  main.appendChild(gameCard("Trò chơi 6: Đúng hay sai","Em cho là nhận định đúng hay sai?",S.g6done,s6(),4,b6,
+  main.appendChild(gameCard("Trò chơi 3: Đúng hay sai","Em cho là nhận định đúng hay sai?",S.g6done,s6(),4,b6,
     function(){return S.g6.every(function(v){return v!==null;});},function(){S.g6done=true;}));
 }
 
@@ -293,9 +293,9 @@ function viewEval(){
 
 function summaryText(){
   var L=[];
-  L.push("HĐ8 – Kết quả của "+S.name+(S.cls?" – lớp "+S.cls:"")+" – Đội "+S.team);
+  L.push("HĐ8 – Kết quả của "+S.name+(S.cls?" – lớp "+S.cls:"")+" – Tổ "+S.team);
   L.push("Check in: "+S.time);
-  L.push("Trò chơi 1: "+(S.g1done?s1()+"/4":"chưa nộp")+"; Trò chơi 2: "+(S.g2done?s2()+"/8":"chưa nộp")+"; Trò chơi 6: "+(S.g6done?s6()+"/4":"chưa nộp"));
+  L.push("Trò chơi 1: "+(S.g1done?s1()+"/4":"chưa nộp")+"; Trò chơi 2: "+(S.g2done?s2()+"/8":"chưa nộp")+"; Trò chơi 3: "+(S.g6done?s6()+"/4":"chưa nộp"));
   L.push("Tổng điểm trò chơi: "+((S.g1done?s1():0)+(S.g2done?s2():0)+(S.g6done?s6():0))+"/16");
   L.push("Phiếu kế hoạch:");
   PLAN.forEach(function(p){ L.push("- "+p[1]+": "+((S.plan[p[0]]||"").trim()||"(chưa điền)")); });
@@ -313,12 +313,12 @@ function viewResult(){
   function row(a,b){return h("div",{class:"row"},[h("span",{text:a}),h("b",{text:b})]);}
   main.appendChild(h("div",{class:"result"},[
     h("div",{class:"name",text:S.name}),
-    h("p",{style:"margin:4px 0 10px",text:(S.cls?"Lớp "+S.cls+" · ":"")+"Đội "+S.team+" · Check in "+S.time}),
+    h("p",{style:"margin:4px 0 10px",text:(S.cls?"Lớp "+S.cls+" · ":"")+"Tổ "+S.team+" · Check in "+S.time}),
     h("div",{class:"total",text:total+" / 16"}),
     h("p",{style:"margin:2px 0 10px",text:"điểm trò chơi"}),
     row("Trò chơi 1: Giải mã từ khoá",S.g1done?s1()+" / 4":"Chưa nộp"),
     row("Trò chơi 2: Hai phẩm chất",S.g2done?s2()+" / 8":"Chưa nộp"),
-    row("Trò chơi 6: Đúng hay sai",S.g6done?s6()+" / 4":"Chưa nộp"),
+    row("Trò chơi 3: Đúng hay sai",S.g6done?s6()+" / 4":"Chưa nộp"),
     row("Phiếu kế hoạch đã điền",planFilled()+" / 6 mục"),
     row("Thử thách 7 ngày",daysDone()+" / 28 lượt"),
     row("Tự đánh giá: Đạt",evDat()+" / 6"+(evAnswered()<6?" (còn "+(6-evAnswered())+" chưa chọn)":""))
@@ -350,7 +350,7 @@ function go(i,keepScroll){
   main.innerHTML="";
   VIEWS[i][1]();
   navBtns.forEach(function(b,k){ b.setAttribute("aria-selected",k===i?"true":"false"); b.disabled=(!S.time && k>0); });
-  document.getElementById("who").textContent = S.time ? (S.name+(S.cls?" · "+S.cls:"")+" · Đội "+S.team) : "Chưa check in";
+  document.getElementById("who").textContent = S.time ? (S.name+(S.cls?" · "+S.cls:"")+" · Tổ "+S.team) : "Chưa check in";
   window.scrollTo(0, keepScroll ? y : 0);
 }
 go(0);
