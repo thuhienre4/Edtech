@@ -4,14 +4,14 @@
  "title": "HĐ8: Rèn luyện trách nhiệm, tự trọng, tự chủ, ý chí vượt khó",
  "author": "HĐTN, HN 10",
  "subject": "Hoạt động trải nghiệm",
- "updated": 1795015555573,
+ "updated": 1795016443307,
  "slides": [
   {
    "id": "h01",
    "type": "text",
    "title": "Rèn luyện trách nhiệm, tự trọng, tự chủ, ý chí vượt khó",
-   "text": "HĐTN, HN 10 · Chủ đề 3 · Hoạt động 8\nQuét mã QR, nhập họ tên để vào lớp.",
-   "note": "Bấm Q để chiếu lại mã QR cho bạn vào muộn."
+   "text": "HĐTN, HN 10 · Chủ đề 3 · Hoạt động 8\nMục tiêu 1: nhận ra 4 phẩm chất qua việc làm cụ thể\nMục tiêu 2: phân biệt biểu hiện đúng với ngộ nhận\nMục tiêu 3: lập được kế hoạch rèn luyện 7 ngày",
+   "note": "Mở Sảnh chờ (phím Q) cho học sinh quét mã vào lớp trong lúc cô giới thiệu mục tiêu. Dặn các em nhập đúng họ tên để lưu tiến độ."
   },
   {
    "id": "h02",
@@ -25,16 +25,60 @@
     "Đội 5",
     "Đội 6"
    ],
-   "note": "Lớp có nhiều đội hơn: sửa bài và thêm/bớt đội."
+   "note": "⏱ 1 phút. Chia đội theo tổ. Điểm cá nhân cộng dồn suốt buổi; cuối giờ xem Bảng xếp hạng (phím B)."
   },
   {
    "id": "h03",
-   "type": "text",
-   "title": "Trò chơi 1: Giải mã từ khoá",
-   "text": "Mỗi câu chuyện cho thấy phẩm chất nào?\nChọn một đáp án thật nhanh: trả lời sớm được nhiều điểm hơn."
+   "type": "cloud",
+   "title": "Khởi động: nghe đến “người bạn đáng tin cậy”, em nghĩ ngay tới từ nào?",
+   "note": "⏱ 2 phút. Chờ mây từ khoá hiện đủ rồi khoá câu trả lời. Khoanh các từ gần với 4 phẩm chất: giữ lời, trung thực, kiên trì, biết kiềm chế…"
   },
   {
    "id": "h04",
+   "type": "wheel",
+   "title": "Ai giải thích từ khoá của mình?",
+   "note": "⏱ 2 phút. Quay 2 bạn: “Vì sao em chọn từ đó?”. Dẫn vào bài: những từ các em vừa nói chính là 4 phẩm chất hôm nay."
+  },
+  {
+   "id": "h05",
+   "type": "text",
+   "title": "Hoạt động 1 · Khám phá: 4 phẩm chất",
+   "text": "Trách nhiệm: làm tròn việc được giao, dám nhận và sửa lỗi\nTự chủ: làm chủ cảm xúc, thời gian, tiền bạc của mình\nTự trọng: trung thực, giữ gìn danh dự, không gian dối\nÝ chí vượt khó: kiên trì, không bỏ cuộc trước trở ngại",
+   "note": "⏱ 3 phút. Đừng đọc định nghĩa; hỏi: “Ai trong lớp mình hay làm việc này?” để các em tự lấy ví dụ."
+  },
+  {
+   "id": "h06",
+   "type": "match",
+   "title": "Nối phẩm chất với việc làm phù hợp",
+   "pairs": [
+    [
+     "Trách nhiệm",
+     "Hứa nộp bài nhóm thứ Sáu thì nộp đúng thứ Sáu"
+    ],
+    [
+     "Tự chủ",
+     "Đặt giới hạn 30 phút mạng xã hội mỗi tối"
+    ],
+    [
+     "Tự trọng",
+     "Không nhìn bài bạn dù cô đang quay đi"
+    ],
+    [
+     "Ý chí vượt khó",
+     "Trượt bài kiểm tra, lập lịch ôn lại từng chương"
+    ]
+   ],
+   "note": "⏱ 3 phút. Công bố đáp án, hỏi nhanh bạn nối sai: em nhầm ở đâu?"
+  },
+  {
+   "id": "h07",
+   "type": "text",
+   "title": "Hoạt động 2 · Trò chơi 1: Giải mã từ khoá",
+   "text": "Mỗi câu chuyện cho thấy phẩm chất nào?\nTrả lời đúng và nhanh được nhiều điểm hơn.",
+   "note": "⏱ 4 phút cho 4 câu. Sau mỗi câu: Enter công bố đáp án, hỏi 1 bạn vì sao."
+  },
+  {
+   "id": "h08",
    "type": "quiz",
    "title": "1. Đến lượt trực nhật thì Hà bị ốm. Hà nhắn nhờ bạn làm thay và hẹn sẽ trực bù vào hôm sau.",
    "opts": [
@@ -44,10 +88,10 @@
     "Ý chí vượt khó"
    ],
    "ans": 0,
-   "time": 30
+   "time": 20
   },
   {
-   "id": "h05",
+   "id": "h09",
    "type": "quiz",
    "title": "2. Đang ôn thi, nhóm chat báo tin nhắn liên tục. Nam tắt thông báo, học đủ 45 phút mới mở lại.",
    "opts": [
@@ -57,10 +101,10 @@
     "Ý chí vượt khó"
    ],
    "ans": 1,
-   "time": 30
+   "time": 20
   },
   {
-   "id": "h06",
+   "id": "h10",
    "type": "quiz",
    "title": "3. Cô cộng nhầm, bài của Lan thừa 1 điểm. Lan xin cô sửa lại dù điểm sẽ thấp hơn bạn cùng bàn.",
    "opts": [
@@ -70,10 +114,10 @@
     "Ý chí vượt khó"
    ],
    "ans": 2,
-   "time": 30
+   "time": 20
   },
   {
-   "id": "h07",
+   "id": "h11",
    "type": "quiz",
    "title": "4. Minh bị cả lớp cười vì phát âm tiếng Anh sai. Tối đó Minh tự ghi âm và luyện lại 20 lần.",
    "opts": [
@@ -83,16 +127,17 @@
     "Ý chí vượt khó"
    ],
    "ans": 3,
-   "time": 30
+   "time": 20
   },
   {
-   "id": "h08",
+   "id": "h12",
    "type": "text",
    "title": "Trò chơi 2: Một việc làm, hai phẩm chất",
-   "text": "Mỗi câu chuyện thể hiện hai phẩm chất.\nChọn đúng cặp phẩm chất."
+   "text": "Một việc làm tốt thường thể hiện nhiều phẩm chất cùng lúc.\nChọn đúng cặp phẩm chất trong mỗi câu chuyện.",
+   "note": "⏱ 5 phút. Câu khó hơn nên có 40 giây. Lời giải thích từng câu nằm ở ghi chú."
   },
   {
-   "id": "h09",
+   "id": "h13",
    "type": "quiz",
    "title": "A. Tú giữ quỹ lớp 2 triệu đồng. Đúng lúc đang cần tiền nạp game, Tú vẫn không “mượn tạm” một đồng nào.",
    "opts": [
@@ -102,10 +147,11 @@
     "Tự chủ + Ý chí vượt khó"
    ],
    "ans": 0,
-   "time": 40
+   "time": 40,
+   "note": "Giải thích: Giữ quỹ cẩn thận là trách nhiệm; không “mượn tạm” khi đang thèm tiêu là tự chủ."
   },
   {
-   "id": "h10",
+   "id": "h14",
    "type": "quiz",
    "title": "B. Nhóm bị điểm thấp vì phần của Mai sai số liệu. Mai nhận lỗi trước lớp và làm lại ngay trong tối đó.",
    "opts": [
@@ -115,10 +161,11 @@
     "Tự chủ + Ý chí vượt khó"
    ],
    "ans": 1,
-   "time": 40
+   "time": 40,
+   "note": "Giải thích: Làm lại phần của mình là trách nhiệm; dám nhận lỗi trước lớp là tự trọng."
   },
   {
-   "id": "h11",
+   "id": "h15",
    "type": "quiz",
    "title": "C. Tối nào Khoa cũng phụ mẹ bán hàng. Bạn rủ chép bài cho nhanh, Khoa từ chối và dậy sớm để tự làm.",
    "opts": [
@@ -128,10 +175,11 @@
     "Tự chủ + Ý chí vượt khó"
    ],
    "ans": 2,
-   "time": 40
+   "time": 40,
+   "note": "Giải thích: Không chép bài là tự trọng; dậy sớm tự làm dù bận là ý chí vượt khó."
   },
   {
-   "id": "h12",
+   "id": "h16",
    "type": "quiz",
    "title": "D. Bị đau tay phải trước kì thi, Vy tự lập lịch tập viết tay trái 30 phút mỗi ngày và giữ đều suốt hai tuần.",
    "opts": [
@@ -141,16 +189,18 @@
     "Tự chủ + Ý chí vượt khó"
    ],
    "ans": 3,
-   "time": 40
+   "time": 40,
+   "note": "Giải thích: Tự lập lịch và giữ đều là tự chủ; không bỏ cuộc khi đau tay là ý chí vượt khó."
   },
   {
-   "id": "h13",
+   "id": "h17",
    "type": "text",
-   "title": "Trò chơi 6: Đúng hay sai",
-   "text": "Em cho là nhận định đúng hay sai?\nSau khi công bố đáp án, cô giải thích từng câu."
+   "title": "Trò chơi 3: Đúng hay sai?",
+   "text": "Có những “việc tốt” thật ra là ngộ nhận.\nEm cho là nhận định đúng hay sai?",
+   "note": "⏱ 5 phút. Phần quan trọng nhất: sau mỗi câu, mời 1 bạn chọn sai nói lý do rồi mới giải thích."
   },
   {
-   "id": "h14",
+   "id": "h18",
    "type": "tf",
    "opts": [
     "Đúng",
@@ -158,11 +208,11 @@
    ],
    "title": "1. Bạn nhờ làm hộ bài cho kịp nộp. Em làm hộ vì nghĩ “giúp bạn tức là có trách nhiệm với bạn”.",
    "ans": 1,
-   "time": 25,
+   "time": 20,
    "note": "Giải thích: Làm hộ khiến bạn không tiến bộ. Trách nhiệm với bạn là giúp bạn tự làm được."
   },
   {
-   "id": "h15",
+   "id": "h19",
    "type": "tf",
    "opts": [
     "Đúng",
@@ -170,11 +220,11 @@
    ],
    "title": "2. Biết mình hay tiêu quá tay, em nhờ mẹ giữ hộ tiền tiết kiệm. Đó vẫn là một cách tự chủ.",
    "ans": 0,
-   "time": 25,
+   "time": 20,
    "note": "Giải thích: Tự chủ gồm cả việc biết điểm yếu của mình và chủ động tạo điều kiện để kiểm soát nó."
   },
   {
-   "id": "h16",
+   "id": "h20",
    "type": "tf",
    "opts": [
     "Đúng",
@@ -182,11 +232,11 @@
    ],
    "title": "3. Bị điểm kém, em giấu bố mẹ để giữ thể diện. Đó là biểu hiện của lòng tự trọng.",
    "ans": 1,
-   "time": 25,
+   "time": 20,
    "note": "Giải thích: Tự trọng là trung thực về kết quả thật của mình. Giấu giếm là sợ mất mặt."
   },
   {
-   "id": "h17",
+   "id": "h21",
    "type": "tf",
    "opts": [
     "Đúng",
@@ -194,59 +244,96 @@
    ],
    "title": "4. Thấy mục tiêu quá sức, em chỉnh lại cho vừa rồi làm tiếp. Đó không phải là bỏ cuộc.",
    "ans": 0,
-   "time": 25,
+   "time": 20,
    "note": "Giải thích: Điều chỉnh mục tiêu cho vừa sức rồi tiếp tục là kiên trì có suy nghĩ, khác với buông bỏ."
   },
   {
-   "id": "h18",
+   "id": "h22",
+   "type": "text",
+   "title": "Bảng xếp hạng giữa giờ",
+   "text": "Bấm B để xem ai đang dẫn đầu.\nPhần sau vẫn còn điểm!",
+   "note": "⏱ 1 phút. Khen 3 bạn dẫn đầu."
+  },
+  {
+   "id": "h23",
+   "type": "text",
+   "title": "Hoạt động 3 · Vận dụng: kế hoạch rèn luyện của em",
+   "text": "Nghĩ về chính mình:\nphẩm chất nào em cần rèn nhất?",
+   "note": "⏱ Cả hoạt động 13 phút."
+  },
+  {
+   "id": "h24",
+   "type": "poll",
+   "title": "Trong 4 phẩm chất, em thấy mình cần rèn phẩm chất nào nhất?",
+   "opts": [
+    "Trách nhiệm",
+    "Tự chủ",
+    "Tự trọng",
+    "Ý chí vượt khó"
+   ],
+   "note": "⏱ 1 phút. Phẩm chất được chọn nhiều nhất là mục tiêu chung của lớp tuần này."
+  },
+  {
+   "id": "h25",
+   "type": "cloud",
+   "title": "Điều gì thường khiến em bỏ dở một việc đã định làm?",
+   "note": "⏱ 2 phút. Gom các khó khăn lớn nhất (điện thoại, mệt, lười, không biết bắt đầu…) và hỏi lớp cách khắc phục."
+  },
+  {
+   "id": "h26",
+   "type": "quiz",
+   "title": "Việc làm nào được viết ĐÚNG cách cho kế hoạch rèn luyện?",
+   "opts": [
+    "Em sẽ chăm chỉ hơn",
+    "Em sẽ cố gắng tự chủ",
+    "21h00–21h45 mỗi tối, em tắt điện thoại và làm bài tập",
+    "Em sẽ không lười nữa"
+   ],
+   "ans": 2,
+   "time": 20,
+   "note": "Đáp án C: có việc cụ thể, thời gian, làm được hằng ngày. Các câu kia chỉ là mong muốn, không kiểm tra được."
+  },
+  {
+   "id": "h27",
    "type": "order",
-   "title": "Một việc làm rèn luyện tốt cần được viết thế nào? Sắp xếp các bước",
+   "title": "Sắp xếp các bước lập một việc làm rèn luyện tốt",
    "items": [
     "Chọn phẩm chất em muốn rèn",
     "Viết việc làm cụ thể: làm gì, lúc nào, ở đâu",
     "Kiểm tra việc đó vừa sức, làm được hằng ngày",
     "Nhờ một người đồng hành nhắc nhở",
     "Tối nào cũng đánh dấu việc đã làm"
-   ]
+   ],
+   "note": "⏱ 2 phút."
   },
   {
-   "id": "h19",
-   "type": "poll",
-   "title": "Trong 7 ngày tới, em muốn rèn phẩm chất nào nhất?",
-   "opts": [
-    "Trách nhiệm",
-    "Tự chủ",
-    "Tự trọng",
-    "Ý chí vượt khó"
-   ]
+   "id": "h28",
+   "type": "text",
+   "title": "Điền phiếu kế hoạch rèn luyện",
+   "text": "Trên điện thoại: quay về Sảnh chờ → “Mở phiếu HĐ8” → Kế hoạch.\nViết mục tiêu, 4 việc làm cụ thể và người đồng hành.\nMỗi tối đánh dấu Thử thách 7 ngày.",
+   "note": "⏱ 5 phút. Đi quanh lớp, nhắc em nào viết chung chung (“chăm hơn”) sửa thành việc cụ thể."
   },
   {
-   "id": "h20",
+   "id": "h29",
    "type": "cloud",
-   "title": "Một việc làm cụ thể em sẽ làm từ tối nay (vài từ)",
-   "note": "Mỗi em gõ tối đa 3 ý. Ý được nhiều bạn chọn sẽ to hơn."
+   "title": "Một việc làm cụ thể em sẽ bắt đầu từ tối nay",
+   "note": "⏱ 1 phút. Mỗi em gõ 1–3 ý ngắn."
   },
   {
-   "id": "h21",
-   "type": "text",
-   "title": "Phiếu kế hoạch rèn luyện",
-   "text": "Ở Sảnh chờ trên điện thoại, bấm \"Mở phiếu HĐ8\" → Kế hoạch.\nĐiền mục tiêu, 4 việc làm và người đồng hành.\nMỗi tối đánh dấu Thử thách 7 ngày.",
-   "note": "Cho học sinh 5–7 phút điền phiếu."
-  },
-  {
-   "id": "h22",
+   "id": "h30",
    "type": "wheel",
-   "title": "Ai sẽ chia sẻ kế hoạch của mình?",
-   "note": "Bấm Quay để gọi ngẫu nhiên một bạn."
+   "title": "Ai chia sẻ kế hoạch của mình?",
+   "note": "⏱ 2 phút. Quay 2–3 bạn đọc kế hoạch; cả lớp góp ý: cụ thể chưa? vừa sức chưa?"
   },
   {
-   "id": "h23",
+   "id": "h31",
    "type": "text",
-   "title": "Tự đánh giá cuối chủ đề",
-   "text": "SGK trang 25.\nVới mỗi tiêu chí, em chọn Đạt hoặc Chưa đạt thật trung thực."
+   "title": "Hoạt động 4 · Tự đánh giá cuối chủ đề",
+   "text": "SGK trang 25.\nVới mỗi tiêu chí, em chọn Đạt hoặc Chưa đạt thật trung thực.\nMàn chiếu chỉ hiện kết quả cả lớp, không hiện tên từng bạn.",
+   "note": "⏱ 4 phút, khoảng 30 giây mỗi tiêu chí. Tiêu chí nào nhiều “Chưa đạt”: hỏi lớp một việc cần làm tuần tới."
   },
   {
-   "id": "h24",
+   "id": "h32",
    "type": "poll",
    "title": "Tiêu chí 1: Hoàn thành được trách nhiệm khi thực hiện nhiệm vụ được giao.",
    "opts": [
@@ -255,7 +342,7 @@
    ]
   },
   {
-   "id": "h25",
+   "id": "h33",
    "type": "poll",
    "title": "Tiêu chí 2: Thể hiện được sự tự chủ, lòng tự trọng trong học tập và khi thực hiện kế hoạch tài chính.",
    "opts": [
@@ -264,7 +351,7 @@
    ]
   },
   {
-   "id": "h26",
+   "id": "h34",
    "type": "poll",
    "title": "Tiêu chí 3: Biết vượt qua được những khó khăn của bản thân.",
    "opts": [
@@ -273,7 +360,7 @@
    ]
   },
   {
-   "id": "h27",
+   "id": "h35",
    "type": "poll",
    "title": "Tiêu chí 4: Sẵn sàng hỗ trợ các bạn khi thực hiện nhiệm vụ.",
    "opts": [
@@ -282,7 +369,7 @@
    ]
   },
   {
-   "id": "h28",
+   "id": "h36",
    "type": "poll",
    "title": "Tiêu chí 5: Sử dụng được tư duy phản biện khi đánh giá sự vật, hiện tượng.",
    "opts": [
@@ -291,7 +378,7 @@
    ]
   },
   {
-   "id": "h29",
+   "id": "h37",
    "type": "poll",
    "title": "Tiêu chí 6: Xây dựng và thực hiện được ít nhất một bản kế hoạch tài chính cá nhân hợp lí.",
    "opts": [
@@ -300,10 +387,11 @@
    ]
   },
   {
-   "id": "h30",
+   "id": "h38",
    "type": "text",
-   "title": "Cảm ơn các em!",
-   "text": "Trách nhiệm · Tự chủ · Tự trọng · Ý chí vượt khó\nHãy giữ Thử thách 7 ngày trên phiếu HĐ8."
+   "title": "Cam kết 7 ngày",
+   "text": "Trách nhiệm · Tự chủ · Tự trọng · Ý chí vượt khó\nMỗi tối mở phiếu HĐ8, đánh dấu Thử thách 7 ngày.\nTuần sau, chúng ta cùng xem lại!",
+   "note": "⏱ 1 phút. Bấm B xem bảng xếp hạng cuối, rồi “Kết thúc buổi học” để lưu kết quả và tiến độ."
   }
  ]
 }
