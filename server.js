@@ -14,6 +14,8 @@ const crypto = require('crypto');
 const { execFile } = require('child_process');
 const assets = require('./assets');
 const progress = require('./progress');
+const { createHotspot, HOTSPOT_IP } = require('./hotspot');
+const { createCaptive, shouldRedirect, NAME: CAPTIVE_NAME } = require('./captive');
 
 const IS_EXE = (() => { try { return require('node:sea').isSea(); } catch (e) { return false; } })();
 const BASE = process.env.LOPHOC_DIR || (IS_EXE ? path.dirname(process.execPath) : __dirname);
@@ -43,8 +45,14 @@ const slug = s => clean(s, 60).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(
   .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'bai-giang';
 
 /* ---------- cài đặt ---------- */
-const settings = Object.assign({ pin: String(1000 + crypto.randomInt(9000)), wifiSsid: '', wifiPass: '' }, readJSON(SETTINGS_FILE, {}));
+const settings = Object.assign({ pin: String(1000 + crypto.randomInt(9000)), wifiSsid: '', wifiPass: '', hotspot: '' }, readJSON(SETTINGS_FILE, {}));
 writeJSON(SETTINGS_FILE, settings);
+const hotspot = createHotspot(settings, () => writeJSON(SETTINGS_FILE, settings), () => broadcast());
+const captive = createCaptive(HOTSPOT_IP, () => broadcast());
+/* Wi-Fi học sinh cần vào: Wi-Fi lớp do laptop phát khi đang bật, nếu không thì Wi-Fi thầy cô tự nhập. */
+const classWifi = () => (hotspot.state.on ? { ssid: settings.hsSsid, pass: settings.hsPass } : { ssid: settings.wifiSsid, pass: settings.wifiPass });
+/* Mấy công cụ offline của bản 1.x, mở được ngay trong chương trình. */
+const TOOLS = ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom'];
 
 /* ---------- kho bài giảng ---------- */
 function lessonFile(id) { return path.join(DIRS.lessons, `${id}.lophoc`); }
@@ -188,7 +196,8 @@ function teacherSlide(s) {
   return out;
 }
 function teacherState() {
-  const base = { now: now(), urls: urls(), wifi: { ssid: settings.wifiSsid, pass: settings.wifiPass }, fw: firewall, netWarn: urls().length ? '' : 'Laptop chưa vào Wi-Fi nào.', hotspot: null, captive: null };
+  const base = { now: now(), urls: urls(), wifi: classWifi(), fw: firewall, netWarn: urls().length ? '' : 'Laptop chưa vào Wi-Fi nào.',
+    hotspot: hotspot.view(), captive: hotspot.state.on ? captive.status : null };
   if (!session) return Object.assign(base, { session: null });
   const s = currentSlide(), box = s ? (session.resp[s.id] || {}) : {};
   return Object.assign(base, {
@@ -249,7 +258,8 @@ function urls() {
   for (const list of Object.values(os.networkInterfaces())) for (const a of list || []) {
     if (a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.')) out.push(`http://${a.address}${PORT === 80 ? '' : ':' + PORT}/`);
   }
-  return out;
+  // Wi-Fi lớp do laptop phát lên đầu: đó là địa chỉ cố định in trên thẻ vào lớp.
+  return out.sort((a, b) => b.includes(HOTSPOT_IP) - a.includes(HOTSPOT_IP));
 }
 const firewall = { ready: true, msg: '' };
 function checkFirewall() {
@@ -389,7 +399,11 @@ const routes = {
     const t = b.type;
     if (t === 'start') { startSession(b.id); broadcast(); return send(res, 200, { ok: true }); }
     if (t === 'wifi') { settings.wifiSsid = clean(b.ssid, 32); settings.wifiPass = clean(b.pass, 63); writeJSON(SETTINGS_FILE, settings); broadcast(); return send(res, 200, { ok: true }); }
-    if (t === 'hotspot' || t === 'hotspotSettings') {
+    if (t === 'hotspot') {
+      hotspot.set(!!b.on).then(st => (st.on ? captive.start(PORT) : captive.stop()));
+      return send(res, 200, { ok: true });
+    }
+    if (t === 'hotspotSettings') {
       if (process.platform === 'win32') execFile('cmd', ['/c', 'start', 'ms-settings:network-mobilehotspot'], { windowsHide: true }, () => {});
       return send(res, 200, { ok: true });
     }
@@ -419,8 +433,17 @@ const routes = {
 function needPin(req, pin) { if (!pinOk(req, pin)) throw httpError(403, 'Mã PIN chưa đúng.'); }
 Object.assign(routes, progress.routes({ DIRS, needPin, readBody, send, httpError, loadLesson, assets, BASE, slug, uid, clean }));
 
+function knownHosts() { return new Set(urls().map(x => new URL(x).hostname).concat(['localhost', '127.0.0.1', HOTSPOT_IP])); }
+
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
+  // Điện thoại vừa vào Wi-Fi lớp kiểm tra Internet / gõ tên miền lạ: đưa thẳng tới trang lớp học.
+  if (hotspot.state.on && req.method === 'GET' && shouldRedirect(req.headers.host, u.pathname, knownHosts())) {
+    res.writeHead(302, { Location: captive.status.dns ? `http://${CAPTIVE_NAME}/` : `http://${HOTSPOT_IP}${PORT === 80 ? '' : ':' + PORT}/`, 'Cache-Control': 'no-store' });
+    return res.end();
+  }
+  const tool = /^\/cong-cu\/([a-z0-9-]+)\.html$/.exec(u.pathname);
+  if (req.method === 'GET' && tool && TOOLS.includes(tool[1])) return send(res, 200, assets.page(`cong-cu-${tool[1]}.html`), 'text/html; charset=utf-8');
   const handler = routes[`${req.method} ${u.pathname}`];
   try {
     if (!handler) throw httpError(404, 'Không tìm thấy.');
@@ -442,6 +465,7 @@ function listen(port) {
     for (const dir of Object.values(DIRS)) fs.mkdirSync(dir, { recursive: true });
     if (!listLessons().length) assets.installSample(DIRS.lessons);
     resumeSession(); checkFirewall();
+    hotspot.start().then(st => { if (st.on) captive.start(port); });
     const local = `http://localhost${port === 80 ? '' : ':' + port}`;
     console.log('\n  LỚP HỌC CHUNG 2.0 — dạy học không cần Internet\n');
     console.log(`  Màn hình giáo viên : ${local}/gv`);
@@ -453,4 +477,4 @@ function listen(port) {
   });
 }
 if (require.main === module) listen(PORT);
-module.exports = { server, listen, _test: { grade, shuffle, slug, state: () => session, teacherState, studentState, startSession, answer, ranking } };
+module.exports = { server, listen, hotspot, captive, _test: { grade, shuffle, slug, state: () => session, teacherState, studentState, startSession, answer, ranking } };

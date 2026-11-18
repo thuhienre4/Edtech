@@ -15,7 +15,7 @@ fs.mkdirSync(out, { recursive: true });
 fs.mkdirSync(work, { recursive: true });
 
 // 1) Gộp các file mã nguồn thành một file (SEA chỉ nạp được thư viện có sẵn của Node).
-const local = ['./assets', './progress'];
+const local = ['./assets', './progress', './hotspot', './captive'];
 const wrap = name => `__mods[${JSON.stringify(name)}]=function(module,exports,require){\n${fs.readFileSync(path.join(root, name + '.js'), 'utf8')}\n};\n`;
 const bundle = `'use strict';
 const __mods={},__cache={};
@@ -43,7 +43,11 @@ const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 execFileSync(npx, ['--yes', 'postject@1.0.0-alpha.6', exe, 'NODE_SEA_BLOB', path.join(work, 'sea-prep.blob'),
   '--sentinel-fuse', 'NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2', '--overwrite'], { stdio: 'inherit', shell: process.platform === 'win32' });
 
-// 4) Kèm hướng dẫn và các công cụ offline cũ.
+// 4) Kèm hướng dẫn và 4 công cụ offline (mở được cả khi không chạy chương trình).
 fs.copyFileSync(path.join(root, 'HUONG-DAN.txt'), path.join(out, 'HUONG-DAN.txt'));
+fs.mkdirSync(path.join(out, 'CongCu'), { recursive: true });
+for (const name of fs.readdirSync(path.join(root, 'public')).filter(n => n.startsWith('cong-cu-'))) {
+  fs.copyFileSync(path.join(root, 'public', name), path.join(out, 'CongCu', name.replace(/^cong-cu-/, '')));
+}
 fs.rmSync(work, { recursive: true, force: true });
 console.log('\nĐã tạo', exe, `(${(fs.statSync(exe).size / 1024 / 1024).toFixed(0)} MB)`);

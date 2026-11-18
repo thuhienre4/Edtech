@@ -103,3 +103,65 @@ test('self-study file works offline and its results reach the progress board', a
   assert.equal(an.classes, 1);
   assert.ok((await call('GET', '/api/progress.csv')).text.includes('Bài tự học'));
 });
+
+test('class Wi-Fi from the laptop: on, off and readable errors', async () => {
+  const { createHotspot, script, explain } = require('../hotspot');
+  const ps = script('on', 'LopHoc-1234', '12345678');
+  assert.match(ps, /\$c\.Ssid='LopHoc-1234';\$c\.Passphrase='12345678'/);
+  assert.match(ps, /IAsyncOperation`1/);                                  // PowerShell generic name kept intact
+  const settings = { hsSsid: 'bad name;', hsPass: '1' };
+  const runs = [];
+  let reply = 'OK';
+  const hs = createHotspot(settings, () => {}, () => {}, async cmd => { runs.push(cmd); return reply; });
+  assert.match(settings.hsSsid, /^LopHoc-\d{4}$/);                         // unsafe values replaced
+  assert.ok(settings.hsPass.length >= 8);
+  assert.equal((await hs.set(true)).on, true);
+  assert.match(runs[0], /'on' -eq 'off'/);
+  reply = 'ERR:NOPROFILE';
+  const failed = await hs.set(true);
+  assert.equal(failed.on, false);
+  assert.match(failed.msg, /chưa có kết nối mạng/);
+  reply = 'OFF';
+  const off = await hs.set(false);
+  assert.equal(off.off, true);
+  assert.equal(settings.hotspot, 'off');
+  assert.equal(explain('OK'), null);
+});
+
+test('lophoc.vn DNS answers with the laptop and phones are sent to the class page', async () => {
+  const { answer, shouldRedirect } = require('../captive');
+  const query = Buffer.from([0x12, 0x34, 0x01, 0x00, 0, 1, 0, 0, 0, 0, 0, 0, 6, ...Buffer.from('lophoc'), 2, ...Buffer.from('vn'), 0, 0, 1, 0, 1]);
+  const r = answer(query, '192.168.137.1');
+  assert.equal(r.name, 'lophoc.vn');
+  assert.equal(r.packet.readUInt16BE(0), 0x1234);                         // same id
+  assert.equal(r.packet.readUInt16BE(6), 1);                              // one answer
+  assert.deepEqual([...r.packet.slice(-4)], [192, 168, 137, 1]);
+  const aaaa = Buffer.from(query); aaaa.writeUInt16BE(28, aaaa.length - 4);
+  assert.equal(answer(aaaa, '192.168.137.1').packet.readUInt16BE(6), 0); // no IPv6 answer
+  const known = new Set(['192.168.1.5']);
+  assert.equal(shouldRedirect('connectivitycheck.gstatic.com', '/generate_204', known), true);
+  assert.equal(shouldRedirect('captive.apple.com', '/hotspot-detect.html', known), true);
+  assert.equal(shouldRedirect('lophoc.vn', '/', known), false);
+  assert.equal(shouldRedirect('192.168.137.1', '/', known), false);
+  assert.equal(shouldRedirect('anything.com', '/api/s', known), false);
+
+  app.hotspot.state.on = true;
+  try {
+    const r2 = await new Promise((resolve, reject) => {
+      require('http').get(base + '/generate_204', { headers: { Host: 'connectivitycheck.gstatic.com' } }, res => { res.resume(); resolve(res); }).on('error', reject);
+    });
+    assert.equal(r2.statusCode, 302);
+    assert.match(r2.headers.location, /192\.168\.137\.1|lophoc\.vn/);
+    assert.match(app._test.teacherState().wifi.ssid, /^LopHoc-/);          // students are told to join the laptop's Wi-Fi
+  } finally { app.hotspot.state.on = false; }
+  assert.equal((await fetch(base + '/generate_204', { redirect: 'manual' })).status, 404);   // not redirected when the hotspot is off
+});
+
+test('the four offline tools open inside the app', async () => {
+  for (const name of ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom']) {
+    const r = await call('GET', `/cong-cu/${name}.html`);
+    assert.equal(r.status, 200, name);
+    assert.match(r.text, /<title>/);
+  }
+  assert.equal((await call('GET', '/cong-cu/../server.js')).status, 404);
+});

@@ -24,8 +24,16 @@ Một chương trình cho cả thầy cô và học sinh:
 
 2. DẠY TRÊN LỚP
 ---------------
-  - Laptop và điện thoại học sinh vào cùng một Wi-Fi (Wi-Fi trường, bộ phát hoặc điểm phát
-    sóng của điện thoại thầy cô). Không cần Internet.
+  Wi-Fi của lớp – chọn một trong hai:
+    a) Laptop tự phát Wi-Fi lớp khi mở chương trình (Điểm phát sóng di động của Windows).
+       Tên và mật khẩu cố định, xem trên màn hình giáo viên. Bấm "In thẻ vào lớp" một lần,
+       dán lên bàn, dùng cả năm. Địa chỉ lớp cố định: 192.168.137.1.
+       Khi dùng Wi-Fi này, học sinh lỡ đóng trang chỉ cần gõ lophoc.vn (nếu màn hình giáo viên
+       có nhắc), và nhiều điện thoại tự bật trang lớp học ngay khi vào Wi-Fi.
+       Windows cần laptop đang có một kết nối mạng (dây mạng hoặc Wi-Fi bất kỳ, không cần
+       Internet) mới cho phát. Không bật được: dùng nút "Mở Cài đặt điểm phát sóng" để bật tay.
+    b) Dùng Wi-Fi trường, bộ phát hoặc điểm phát sóng của điện thoại thầy cô: laptop và
+       điện thoại học sinh vào cùng Wi-Fi đó. Tắt Wi-Fi lớp từ laptop trên màn hình giáo viên.
   - Bấm "Dạy bài này" → chiếu Sảnh chờ có mã QR → học sinh quét mã, nhập họ tên là vào lớp.
   - Dùng ◀ ▶ (hoặc phím mũi tên) chuyển slide; Enter để công bố đáp án; B bảng xếp hạng;
     Q mã QR; F chiếu toàn màn hình.
@@ -60,7 +68,14 @@ Một chương trình cho cả thầy cô và học sinh:
   Học sinh được nhận theo họ tên: dặn các em nhập tên giống nhau ở mọi buổi.
 
 
-5. SOẠN BÀI VÀ CHIA SẺ
+5. CÔNG CỤ OFFLINE
+------------------
+  Quiz lớp học, Slide "Làm chủ 24h", Quản lý 24h học viên, Đồng hồ lớp / Zoom:
+    - Mở trong chương trình: thư viện bài giảng → thẻ "Công cụ offline".
+    - Hoặc mở thẳng file trong thư mục CongCu bằng trình duyệt, không cần chạy chương trình.
+
+
+6. SOẠN BÀI VÀ CHIA SẺ
 ----------------------
   Giống bản trước: "+ Soạn bài mới", thêm ảnh slide xuất từ PowerPoint (File → Export → PNG →
   All Slides), chèn 9 loại slide/trò chơi. "Xuất file" để gửi bài .lophoc cho đồng nghiệp,
