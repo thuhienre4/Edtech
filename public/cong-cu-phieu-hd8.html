@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HĐ8 – Phiếu học sinh (chạy offline)</title>
+<style>
+:root{--navy:#1B2A4A;--navy2:#26385F;--cream:#FFF8EC;--paper:#FFFDF7;--sand:#FDEBCB;--orange:#F2742B;--rust:#B4470F;--yellow:#FFC93C;--teal:#0E7466;--soft:#4A5672;--bad:#A32020}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--cream);color:var(--navy);font-size:18px;line-height:1.45;padding-bottom:84px}
+header{background:var(--navy);color:var(--cream);padding:12px 16px}
+header small{display:block;color:var(--yellow);font-weight:700;letter-spacing:1px;font-size:13px}
+header b{font-size:19px;line-height:1.2;display:block}
+header .who{font-size:15px;color:#C9D3E8;margin-top:4px}
+main{max-width:760px;margin:0 auto;padding:14px}
+h2{font-size:26px;margin:6px 0 4px;line-height:1.15}
+h3{font-size:20px;margin:0 0 6px;line-height:1.2}
+p{margin:0 0 10px}
+.eyebrow{color:var(--rust);font-weight:700;letter-spacing:1px;font-size:14px;margin:0}
+.soft{color:var(--soft)}
+.card{background:var(--paper);border:3px solid var(--navy);border-radius:18px;padding:14px;margin:12px 0}
+.card.sand{background:var(--sand)}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;border:3px solid var(--navy);border-radius:12px;padding:10px;background:#fff;color:var(--navy)}
+textarea{min-height:64px;resize:vertical}
+button{font:inherit;font-weight:700;cursor:pointer;border:3px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:12px;padding:10px 14px;min-height:48px}
+button.primary{background:var(--orange)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--orange);outline-offset:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts button{padding:8px 6px;font-size:17px}
+.opts button[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+.opts button.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opts button.wrong{background:#fff;color:var(--bad);border-color:var(--bad);text-decoration:line-through}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.why{background:var(--sand);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:16px}
+.msg{font-weight:700;color:var(--bad);margin-top:8px}
+.score{font-size:22px;font-weight:800;color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:2px solid var(--navy);padding:4px;text-align:center}
+th{background:var(--navy);color:var(--cream)}
+td:first-child,th:first-child{text-align:left;padding-left:8px}
+td input{width:26px;height:26px}
+.scroll{overflow-x:auto}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--navy);display:flex;gap:4px;padding:6px;z-index:5}
+nav button{flex:1;min-width:0;padding:6px 2px;font-size:14px;border-color:var(--navy2);background:var(--navy2);color:var(--cream);min-height:56px}
+nav button[aria-selected="true"]{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.result{background:var(--navy);color:var(--cream);border-radius:22px;padding:18px;margin:12px 0}
+.result .name{font-size:34px;font-weight:800;line-height:1.1;color:var(--yellow)}
+.result .row{display:flex;justify-content:space-between;gap:10px;border-top:2px solid #4A6199;padding:8px 0;font-size:19px}
+.result .row b{font-size:22px;white-space:nowrap}
+.result .total{font-size:54px;font-weight:800;color:var(--yellow);line-height:1}
+.ok{color:var(--teal);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <small>HĐTN, HN 10 · CHỦ ĐỀ 3 · HOẠT ĐỘNG 8</small>
+  <b>Rèn luyện trách nhiệm, tự trọng, tự chủ, ý chí vượt khó</b>
+  <div class="who" id="who">Chưa check in</div>
+</header>
+<main id="main"></main>
+<nav id="nav" role="tablist"></nav>
+
+<script>
+"use strict";
+var Q=["Trách nhiệm","Tự chủ","Tự trọng","Ý chí vượt khó"];
+var G1=[
+ ["Đến lượt trực nhật thì Hà bị ốm. Hà nhắn nhờ bạn làm thay và hẹn sẽ trực bù vào hôm sau.",0],
+ ["Đang ôn thi, nhóm chat báo tin nhắn liên tục. Nam tắt thông báo, học đủ 45 phút mới mở lại.",1],
+ ["Cô cộng nhầm, bài của Lan thừa 1 điểm. Lan xin cô sửa lại dù điểm sẽ thấp hơn bạn cùng bàn.",2],
+ ["Minh bị cả lớp cười vì phát âm tiếng Anh sai. Tối đó Minh tự ghi âm và luyện lại 20 lần.",3]
+];
+var G2=[
+ ["A. Tú giữ quỹ lớp 2 triệu đồng. Đúng lúc đang cần tiền nạp game, Tú vẫn không “mượn tạm” một đồng nào.",[0,1]],
+ ["B. Nhóm bị điểm thấp vì phần của Mai sai số liệu. Mai nhận lỗi trước lớp và làm lại ngay trong tối đó.",[0,2]],
+ ["C. Tối nào Khoa cũng phụ mẹ bán hàng. Bạn rủ chép bài cho nhanh, Khoa từ chối và dậy sớm để tự làm.",[2,3]],
+ ["D. Bị đau tay phải trước kì thi, Vy tự lập lịch tập viết tay trái 30 phút mỗi ngày và giữ đều suốt hai tuần.",[1,3]]
+];
+var G6=[
+ ["Bạn nhờ làm hộ bài cho kịp nộp. Em làm hộ vì nghĩ “giúp bạn tức là có trách nhiệm với bạn”.",false,"Làm hộ khiến bạn không tiến bộ. Trách nhiệm với bạn là giúp bạn tự làm được."],
+ ["Biết mình hay tiêu quá tay, em nhờ mẹ giữ hộ tiền tiết kiệm. Đó vẫn là một cách tự chủ.",true,"Tự chủ gồm cả việc biết điểm yếu của mình và chủ động tạo điều kiện để kiểm soát nó."],
+ ["Bị điểm kém, em giấu bố mẹ để giữ thể diện. Đó là biểu hiện của lòng tự trọng.",false,"Tự trọng là trung thực về kết quả thật của mình. Giấu giếm là sợ mất mặt."],
+ ["Thấy mục tiêu quá sức, em chỉnh lại cho vừa rồi làm tiếp. Đó không phải là bỏ cuộc.",true,"Điều chỉnh mục tiêu cho vừa sức rồi tiếp tục là kiên trì có suy nghĩ, khác với buông bỏ."]
+];
+var EV=[
+ "Hoàn thành được trách nhiệm khi thực hiện nhiệm vụ được giao.",
+ "Thể hiện được sự tự chủ, lòng tự trọng trong học tập và khi thực hiện kế hoạch tài chính.",
+ "Biết vượt qua được những khó khăn của bản thân.",
+ "Sẵn sàng hỗ trợ các bạn khi thực hiện nhiệm vụ.",
+ "Sử dụng được tư duy phản biện khi đánh giá sự vật, hiện tượng.",
+ "Xây dựng và thực hiện được ít nhất một bản kế hoạch tài chính cá nhân hợp lí."
+];
+var PLAN=[["goal","Mục tiêu của em"],["a0","1. Việc làm rèn tính trách nhiệm"],["a1","2. Việc làm rèn sự tự chủ"],["a2","3. Việc làm rèn lòng tự trọng"],["a3","4. Việc làm rèn ý chí vượt khó"],["buddy","Người đồng hành, nhắc nhở em"]];
+var DAYS=["T2","T3","T4","T5","T6","T7","CN"];
+var KEY="hd8_student_v1";
+
+function blank(){
+  var days=[],i; for(i=0;i<28;i++) days.push(false);
+  return {name:"",cls:"",team:0,time:"",
+    g1:[null,null,null,null],g1done:false,
+    g2:[[],[],[],[]],g2done:false,
+    g6:[null,null,null,null],g6done:false,
+    plan:{goal:"",a0:"",a1:"",a2:"",a3:"",buddy:""},days:days,
+    ev:[null,null,null,null,null,null],evNote:["","","","","",""]};
+}
+var S=blank(), tab=0, storageOK=true;
+try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); if(o&&o.plan&&o.days&&o.ev) S=o;}}catch(e){storageOK=false;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storageOK=false;}}
+
+function h(tag,props,kids){
+  var e=document.createElement(tag),k;
+  if(props) for(k in props){
+    if(k==="class") e.className=props[k];
+    else if(k==="text") e.textContent=props[k];
+    else if(k.slice(0,2)==="on") e[k]=props[k];
+    else if(k==="value") e.value=props[k];
+    else if(k==="checked"||k==="disabled") e[k]=props[k];
+    else e.setAttribute(k,props[k]);
+  }
+  (kids||[]).forEach(function(c){ if(c!=null) e.appendChild(typeof c==="string"?document.createTextNode(c):c); });
+  return e;
+}
+function now(){
+  var d=new Date(); function p(n){return (n<10?"0":"")+n;}
+  return p(d.getHours())+":"+p(d.getMinutes())+" ngày "+p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear();
+}
+
+/* ---------- Chấm điểm ---------- */
+function s1(){var n=0; G1.forEach(function(q,i){ if(S.g1[i]===q[1]) n++; }); return n;}
+function s2(){var n=0; G2.forEach(function(q,i){ S.g2[i].forEach(function(c){ if(q[1].indexOf(c)>=0) n++; }); }); return n;}
+function s6(){var n=0; G6.forEach(function(q,i){ if(S.g6[i]===q[1]) n++; }); return n;}
+function planFilled(){var n=0; PLAN.forEach(function(p){ if((S.plan[p[0]]||"").trim()) n++; }); return n;}
+function daysDone(){return S.days.filter(Boolean).length;}
+function evDat(){return S.ev.filter(function(v){return v===true;}).length;}
+function evAnswered(){return S.ev.filter(function(v){return v!==null;}).length;}
+
+/* ---------- Các màn hình ---------- */
+var main=document.getElementById("main");
+
+function viewCheckin(){
+  main.appendChild(h("p",{class:"eyebrow",text:"BƯỚC 1"}));
+  main.appendChild(h("h2",{text:"Check in điểm danh"}));
+  if(S.time){
+    main.appendChild(h("div",{class:"card sand"},[
+      h("p",{class:"ok",text:"Đã check in lúc "+S.time}),
+      h("h3",{text:S.name}),
+      h("p",{text:(S.cls?"Lớp "+S.cls+" · ":"")+"Đội "+S.team})
+    ]));
+    main.appendChild(h("button",{class:"primary",text:"Vào làm trò chơi",onclick:function(){go(1);}}));
+    var armed=false, reset=h("button",{text:"Xoá hết để bạn khác dùng máy",style:"margin-left:8px",onclick:function(){
+      if(!armed){armed=true; reset.textContent="Bấm lần nữa để xoá hết"; setTimeout(function(){armed=false; reset.textContent="Xoá hết để bạn khác dùng máy";},3000); return;}
+      S=blank(); save(); go(0);
+    }});
+    main.appendChild(reset);
+  }else{
+    var name=h("input",{type:"text",id:"fname",value:S.name,autocomplete:"name",oninput:function(){S.name=name.value;}});
+    var cls=h("input",{type:"text",id:"fcls",value:S.cls,placeholder:"Ví dụ: 10A3",oninput:function(){S.cls=cls.value;}});
+    var teams=h("div",{class:"opts teams",role:"group","aria-label":"Chọn đội"});
+    [1,2,3,4,5,6,7,8].forEach(function(n){
+      teams.appendChild(h("button",{text:"Đội "+n,"aria-pressed":S.team===n?"true":"false",onclick:function(){S.team=n; go(0);}}));
+    });
+    var msg=h("p",{class:"msg",role:"alert"});
+    main.appendChild(h("div",{class:"card"},[
+      h("label",{for:"fname",text:"Họ và tên"}),name,
+      h("label",{for:"fcls",text:"Lớp"}),cls,
+      h("label",{text:"Đội của em"}),teams,msg
+    ]));
+    main.appendChild(h("button",{class:"primary",text:"Check in",onclick:function(){
+      if(!S.name.trim()){msg.textContent="Em hãy nhập họ và tên."; return;}
+      if(!S.team){msg.textContent="Em hãy chọn đội."; return;}
+      S.name=S.name.trim(); S.cls=S.cls.trim(); S.time=now(); save(); go(0);
+    }}));
+  }
+  if(!storageOK) main.appendChild(h("p",{class:"soft",style:"margin-top:12px",text:"Lưu ý: máy này không cho lưu dữ liệu. Em đừng đóng trang cho đến khi thầy cô xem xong kết quả."}));
+}
+
+function gameCard(title, guide, done, score, max, body, canSubmit, onSubmit){
+  var card=h("div",{class:"card"},[h("h3",{text:title}),h("p",{class:"soft",text:guide})]);
+  body.forEach(function(b){card.appendChild(b);});
+  if(done) card.appendChild(h("p",{class:"score",text:"Điểm: "+score+" / "+max}));
+  else{
+    var msg=h("p",{class:"msg",role:"alert"});
+    card.appendChild(h("button",{class:"primary",style:"margin-top:12px",text:"Nộp bài",onclick:function(){
+      if(!canSubmit()){msg.textContent="Em hãy trả lời đủ các câu rồi mới nộp."; return;}
+      onSubmit(); save(); go(1);
+    }}));
+    card.appendChild(msg);
+  }
+  return card;
+}
+
+function viewGames(){
+  main.appendChild(h("p",{class:"eyebrow",text:"BƯỚC 2"}));
+  main.appendChild(h("h2",{text:"Trò chơi"}));
+  main.appendChild(h("p",{class:"soft",text:"Chọn đáp án theo hiệu lệnh của thầy cô. Sau khi nộp bài, em không sửa được nữa."}));
+
+  // Trò chơi 1
+  var b1=G1.map(function(q,i){
+    var opts=h("div",{class:"opts"});
+    Q.forEach(function(name,k){
+      var btn=h("button",{text:name,"aria-pressed":S.g1[i]===k?"true":"false",disabled:S.g1done,onclick:function(){S.g1[i]=k; save(); go(1,true);}});
+      if(S.g1done){ if(k===q[1]){btn.className="right"; btn.textContent="✓ "+name;} else if(S.g1[i]===k){btn.className="wrong"; btn.textContent="✗ "+name;} }
+      opts.appendChild(btn);
+    });
+    return h("div",{style:"margin-top:14px"},[h("p",{style:"margin:0",text:(i+1)+". "+q[0]}),opts]);
+  });
+  main.appendChild(gameCard("Trò chơi 1: Giải mã từ khoá","Mỗi câu chuyện cho thấy phẩm chất nào? Chọn một đáp án.",S.g1done,s1(),4,b1,
+    function(){return S.g1.every(function(v){return v!==null;});},function(){S.g1done=true;}));
+
+  // Trò chơi 2
+  var b2=G2.map(function(q,i){
+    var opts=h("div",{class:"opts"});
+    Q.forEach(function(name,k){
+      var on=S.g2[i].indexOf(k)>=0;
+      var btn=h("button",{text:name,"aria-pressed":on?"true":"false",disabled:S.g2done,onclick:function(){
+        var a=S.g2[i], at=a.indexOf(k);
+        if(at>=0) a.splice(at,1); else { if(a.length>=2) a.shift(); a.push(k); }
+        save(); go(1,true);
+      }});
+      if(S.g2done){ if(q[1].indexOf(k)>=0){btn.className="right"; btn.textContent="✓ "+name;} else if(on){btn.className="wrong"; btn.textContent="✗ "+name;} }
+      opts.appendChild(btn);
+    });
+    return h("div",{style:"margin-top:14px"},[h("p",{style:"margin:0",text:q[0]}),opts]);
+  });
+  main.appendChild(gameCard("Trò chơi 2: Một việc làm, hai phẩm chất","Mỗi câu chuyện có hai phẩm chất. Chọn đúng hai đáp án; mỗi phẩm chất đúng được 1 điểm.",S.g2done,s2(),8,b2,
+    function(){return S.g2.every(function(a){return a.length===2;});},function(){S.g2done=true;}));
+
+  // Trò chơi 6
+  var b6=G6.map(function(q,i){
+    var opts=h("div",{class:"opts two"});
+    [[true,"ĐÚNG"],[false,"SAI"]].forEach(function(p){
+      var btn=h("button",{text:p[1],"aria-pressed":S.g6[i]===p[0]?"true":"false",disabled:S.g6done,onclick:function(){S.g6[i]=p[0]; save(); go(1,true);}});
+      if(S.g6done){ if(p[0]===q[1]){btn.className="right"; btn.textContent="✓ "+p[1];} else if(S.g6[i]===p[0]){btn.className="wrong"; btn.textContent="✗ "+p[1];} }
+      opts.appendChild(btn);
+    });
+    var box=h("div",{style:"margin-top:14px"},[h("p",{style:"margin:0",text:(i+1)+". "+q[0]}),opts]);
+    if(S.g6done) box.appendChild(h("p",{class:"why",text:q[2]}));
+    return box;
+  });
+  main.appendChild(gameCard("Trò chơi 6: Đúng hay sai","Em cho là nhận định đúng hay sai?",S.g6done,s6(),4,b6,
+    function(){return S.g6.every(function(v){return v!==null;});},function(){S.g6done=true;}));
+}
+
+function viewPlan(){
+  main.appendChild(h("p",{class:"eyebrow",text:"BƯỚC 3"}));
+  main.appendChild(h("h2",{text:"Phiếu kế hoạch rèn luyện"}));
+  main.appendChild(h("p",{class:"soft",text:"Việc làm cần cụ thể (làm gì, lúc nào, ở đâu), làm được hằng ngày và vừa sức."}));
+  var card=h("div",{class:"card"});
+  PLAN.forEach(function(p){
+    var id="p_"+p[0];
+    var ta=h("textarea",{id:id,value:S.plan[p[0]]||"",oninput:function(){S.plan[p[0]]=ta.value; save();}});
+    card.appendChild(h("label",{for:id,text:p[1]})); card.appendChild(ta);
+  });
+  main.appendChild(card);
+
+  var count=h("p",{class:"score",text:"Đã làm "+daysDone()+" / 28 lượt"});
+  var tbl=h("table"), hr=h("tr",null,[h("th",{text:"Việc làm"})]);
+  DAYS.forEach(function(d){hr.appendChild(h("th",{text:d}));}); tbl.appendChild(hr);
+  Q.forEach(function(name,r){
+    var tr=h("tr",null,[h("td",{text:(r+1)+". "+name})]);
+    DAYS.forEach(function(d,c){
+      var idx=r*7+c, cb=h("input",{type:"checkbox",checked:!!S.days[idx],"aria-label":name+", "+d,onchange:function(){S.days[idx]=cb.checked; save(); count.textContent="Đã làm "+daysDone()+" / 28 lượt";}});
+      tr.appendChild(h("td",null,[cb]));
+    });
+    tbl.appendChild(tr);
+  });
+  main.appendChild(h("div",{class:"card sand"},[
+    h("h3",{text:"Thử thách 7 ngày"}),
+    h("p",{class:"soft",text:"Mỗi tối, em mở lại trang này và đánh dấu những việc đã làm được."}),
+    h("div",{class:"scroll"},[tbl]),count
+  ]));
+}
+
+function viewEval(){
+  main.appendChild(h("p",{class:"eyebrow",text:"BƯỚC 4 · SGK TRANG 25"}));
+  main.appendChild(h("h2",{text:"Tự đánh giá cuối chủ đề"}));
+  EV.forEach(function(text,i){
+    var opts=h("div",{class:"opts two"});
+    [[true,"Đạt"],[false,"Chưa đạt"]].forEach(function(p){
+      opts.appendChild(h("button",{text:p[1],"aria-pressed":S.ev[i]===p[0]?"true":"false",onclick:function(){S.ev[i]=p[0]; save(); go(3,true);}}));
+    });
+    var card=h("div",{class:"card"},[h("p",{style:"margin:0",text:(i+1)+". "+text}),opts]);
+    if(S.ev[i]===false){
+      var id="ev_"+i, ta=h("textarea",{id:id,value:S.evNote[i]||"",oninput:function(){S.evNote[i]=ta.value; save();}});
+      card.appendChild(h("label",{for:id,text:"Một việc em sẽ làm trong tuần tới"})); card.appendChild(ta);
+    }
+    main.appendChild(card);
+  });
+}
+
+function summaryText(){
+  var L=[];
+  L.push("HĐ8 – Kết quả của "+S.name+(S.cls?" – lớp "+S.cls:"")+" – Đội "+S.team);
+  L.push("Check in: "+S.time);
+  L.push("Trò chơi 1: "+(S.g1done?s1()+"/4":"chưa nộp")+"; Trò chơi 2: "+(S.g2done?s2()+"/8":"chưa nộp")+"; Trò chơi 6: "+(S.g6done?s6()+"/4":"chưa nộp"));
+  L.push("Tổng điểm trò chơi: "+((S.g1done?s1():0)+(S.g2done?s2():0)+(S.g6done?s6():0))+"/16");
+  L.push("Phiếu kế hoạch:");
+  PLAN.forEach(function(p){ L.push("- "+p[1]+": "+((S.plan[p[0]]||"").trim()||"(chưa điền)")); });
+  L.push("Thử thách 7 ngày: "+daysDone()+"/28 lượt");
+  L.push("Tự đánh giá: Đạt "+evDat()+"/6");
+  EV.forEach(function(t,i){ if(S.ev[i]===false) L.push("- Chưa đạt tiêu chí "+(i+1)+(S.evNote[i].trim()?": sẽ làm – "+S.evNote[i].trim():"")); });
+  return L.join("\n");
+}
+
+function viewResult(){
+  main.appendChild(h("p",{class:"eyebrow",text:"BƯỚC 5"}));
+  main.appendChild(h("h2",{text:"Kết quả của em"}));
+  main.appendChild(h("p",{class:"soft",text:"Giơ màn hình này cho thầy cô xem."}));
+  var total=(S.g1done?s1():0)+(S.g2done?s2():0)+(S.g6done?s6():0);
+  function row(a,b){return h("div",{class:"row"},[h("span",{text:a}),h("b",{text:b})]);}
+  main.appendChild(h("div",{class:"result"},[
+    h("div",{class:"name",text:S.name}),
+    h("p",{style:"margin:4px 0 10px",text:(S.cls?"Lớp "+S.cls+" · ":"")+"Đội "+S.team+" · Check in "+S.time}),
+    h("div",{class:"total",text:total+" / 16"}),
+    h("p",{style:"margin:2px 0 10px",text:"điểm trò chơi"}),
+    row("Trò chơi 1: Giải mã từ khoá",S.g1done?s1()+" / 4":"Chưa nộp"),
+    row("Trò chơi 2: Hai phẩm chất",S.g2done?s2()+" / 8":"Chưa nộp"),
+    row("Trò chơi 6: Đúng hay sai",S.g6done?s6()+" / 4":"Chưa nộp"),
+    row("Phiếu kế hoạch đã điền",planFilled()+" / 6 mục"),
+    row("Thử thách 7 ngày",daysDone()+" / 28 lượt"),
+    row("Tự đánh giá: Đạt",evDat()+" / 6"+(evAnswered()<6?" (còn "+(6-evAnswered())+" chưa chọn)":""))
+  ]));
+  var ta=h("textarea",{id:"sum",readonly:"readonly",style:"min-height:200px;font-size:15px",value:summaryText()});
+  var note=h("p",{class:"ok",role:"status"});
+  main.appendChild(h("div",{class:"card"},[
+    h("label",{for:"sum",text:"Bản tóm tắt để gửi thầy cô (khi có mạng, dán vào Zalo)"}),ta,
+    h("button",{class:"primary",style:"margin-top:10px",text:"Sao chép bản tóm tắt",onclick:function(){
+      var done=false; ta.focus(); ta.select();
+      try{ done=document.execCommand("copy"); }catch(e){}
+      if(!done && navigator.clipboard){ try{ navigator.clipboard.writeText(ta.value).then(function(){note.textContent="Đã sao chép.";},function(){note.textContent="Máy không cho sao chép tự động. Em giữ vào phần chữ và chọn Sao chép.";}); return; }catch(e){} }
+      note.textContent = done ? "Đã sao chép." : "Máy không cho sao chép tự động. Em giữ vào phần chữ và chọn Sao chép.";
+    }}),note
+  ]));
+}
+
+/* ---------- Điều hướng ---------- */
+var VIEWS=[["Check in",viewCheckin],["Trò chơi",viewGames],["Kế hoạch",viewPlan],["Đánh giá",viewEval],["Kết quả",viewResult]];
+var navBtns=[];
+VIEWS.forEach(function(v,i){
+  var b=h("button",{role:"tab",text:v[0],onclick:function(){go(i);}});
+  document.getElementById("nav").appendChild(b); navBtns.push(b);
+});
+function go(i,keepScroll){
+  if(!S.time) i=0;
+  tab=i;
+  var y=window.pageYOffset;
+  main.innerHTML="";
+  VIEWS[i][1]();
+  navBtns.forEach(function(b,k){ b.setAttribute("aria-selected",k===i?"true":"false"); b.disabled=(!S.time && k>0); });
+  document.getElementById("who").textContent = S.time ? (S.name+(S.cls?" · "+S.cls:"")+" · Đội "+S.team) : "Chưa check in";
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+go(0);
+</script>
+</body>
+</html>

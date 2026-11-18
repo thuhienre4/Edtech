@@ -52,7 +52,7 @@ const captive = createCaptive(HOTSPOT_IP, () => broadcast());
 /* Wi-Fi học sinh cần vào: Wi-Fi lớp do laptop phát khi đang bật, nếu không thì Wi-Fi thầy cô tự nhập. */
 const classWifi = () => (hotspot.state.on ? { ssid: settings.hsSsid, pass: settings.hsPass } : { ssid: settings.wifiSsid, pass: settings.wifiPass });
 /* Mấy công cụ offline của bản 1.x, mở được ngay trong chương trình. */
-const TOOLS = ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom'];
+const TOOLS = ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom', 'phieu-hd8'];
 
 /* ---------- kho bài giảng ---------- */
 function lessonFile(id) { return path.join(DIRS.lessons, `${id}.lophoc`); }

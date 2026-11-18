@@ -157,8 +157,8 @@ test('lophoc.vn DNS answers with the laptop and phones are sent to the class pag
   assert.equal((await fetch(base + '/generate_204', { redirect: 'manual' })).status, 404);   // not redirected when the hotspot is off
 });
 
-test('the four offline tools open inside the app', async () => {
-  for (const name of ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom']) {
+test('the offline tools open inside the app', async () => {
+  for (const name of ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom', 'phieu-hd8']) {
     const r = await call('GET', `/cong-cu/${name}.html`);
     assert.equal(r.status, 200, name);
     assert.match(r.text, /<title>/);
