@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp học chung · Giáo viên</title>
+<style>
+/* Bố cục: thư viện bài (lưới thẻ) → trình soạn (danh sách slide | biểu mẫu) → màn dạy (sân khấu 16:9 | cột điều khiển) */
+:root{
+  --bg:#E9EDE6; --surface:#FFFFFF; --surface2:#F4F6F1; --fg:#16202A; --muted:#55616C; --line:#D4DBD1;
+  --paper:#F4F6F1; --night:#1B2A4A; --night2:#24365E; --sun:#F2B705; --sky:#0F7C8C; --coral:#D9534F; --leaf:#3E9B5A;
+  --ok:#2C7A4B; --ok-soft:#DDF1E3; --bad:#C2412D; --bad-soft:#FBE3DE; --warn-soft:#FCE9D2;
+  --display:"Avenir Next","Segoe UI","Helvetica Neue",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --num:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a,input,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+.muted{color:var(--muted)}.small{font-size:12px}.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{flex:1}
+.cb{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-weight:600;white-space:nowrap}
+.cb:hover{border-color:var(--fg)}
+.cb.pri{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+.cb.sky{background:var(--sky);color:#fff;border-color:var(--sky)}
+.cb.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.cb.confirm{background:var(--bad);border-color:var(--bad);color:#fff}
+.cb:disabled{opacity:.4;cursor:default}
+.cb.big{padding:11px 18px;font-size:15px}
+input[type=text],input[type=time],input[type=password],select,textarea{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 9px;min-width:0}
+textarea{resize:vertical;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-family:var(--display);font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--sun);display:inline-block}
+.conn{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.conn i{width:9px;height:9px;border-radius:50%;background:var(--bad);display:inline-block}.conn.on i{background:var(--ok)}
+.netbox{border-radius:10px;padding:10px 12px;background:#FBE3DE;color:#7A1F12;border:1px solid #C2412D;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.netbox.ok{background:#DDF1E3;color:#1D5A35;border-color:#2C7A4B}
+.netbox.busy{background:#FCE9D2;color:#6B3B00;border-color:#B35C00}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:#fff;padding:10px 16px;border-radius:10px;z-index:90;max-width:90vw}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.tag.g{background:#E3EEF6;border-color:#B9D2E6;color:#1F4E79}
+
+/* Thư viện */
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.lcard h3{font-size:18px}
+.lcard .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.help{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.help ol{margin:4px 0 0;padding-left:18px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center}
+
+/* Trình soạn */
+.ed{display:grid;grid-template-columns:320px minmax(0,1fr);height:calc(100vh - 53px)}
+@media (max-width:860px){.ed{grid-template-columns:minmax(0,1fr);height:auto}}
+.slist{border-right:1px solid var(--line);overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--surface2)}
+.si{display:grid;grid-template-columns:22px 64px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer}
+.si.cur{border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky)}
+.si .n{font-family:var(--num);font-size:11px;color:var(--muted);text-align:center}
+.si .th{width:64px;height:36px;border-radius:4px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);overflow:hidden;text-align:center;line-height:1.1}
+.si .th img{width:100%;height:100%;object-fit:cover}
+.si .t{overflow:hidden;font-size:13px}
+.si .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.si .t span{font-size:11px;color:var(--muted)}
+.si .t .warn{color:var(--bad)}
+.si .ia{display:grid;grid-template-columns:auto auto}
+.ib{border:0;background:transparent;color:var(--muted);border-radius:6px;padding:1px 6px;line-height:1.2}
+.ib:hover{background:var(--surface2);color:var(--fg)}
+.ib.confirm{background:var(--bad);color:#fff}
+.addbox{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.addgrid button{text-align:left;font-size:12px;padding:6px 8px}
+.form{overflow:auto;padding:18px 22px 60px;display:flex;flex-direction:column;gap:14px;max-width:900px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld>label{font-weight:700;font-size:13px}
+.optrow{display:grid;grid-template-columns:28px 26px minmax(0,1fr) auto;gap:8px;align-items:center}
+.optrow .k{width:26px;height:26px;border-radius:6px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.pairrow{display:grid;grid-template-columns:24px minmax(0,1fr) 16px minmax(0,1fr) auto;gap:8px;align-items:center}
+.imgbox{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.imgbox img{max-width:360px;max-height:200px;border-radius:8px;border:1px solid var(--line)}
+.prev{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);aspect-ratio:16/9;max-width:640px;position:relative}
+.note{background:var(--warn-soft);border-radius:10px;padding:10px 12px;font-size:13px}
+
+/* Màn dạy */
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:calc(100vh - 53px)}
+@media (max-width:980px){.pr{grid-template-columns:minmax(0,1fr);height:auto}}
+.left{display:flex;flex-direction:column;min-height:0;padding:12px 14px;gap:10px}
+#vp{position:relative;flex:1;min-height:260px}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(22,32,42,.18);color:#16202A}
+.notes{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+.side{background:var(--surface);border-left:1px solid var(--line);overflow:auto}
+.sec{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.sec h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stu{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.stu .d{width:9px;height:9px;border-radius:50%;background:#C3C9D2}.stu .d.on{background:var(--ok)}
+.stu .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.stu .s{font-family:var(--num);font-size:12px;color:var(--muted);white-space:nowrap}
+.stu .s.ok{color:var(--ok);font-weight:700}.stu .s.no{color:var(--bad);font-weight:700}
+.rk{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;font-size:13px;padding:3px 0}
+.rk .p{font-family:var(--num);font-weight:700}
+body.present .top,body.present .side,body.present .notes{display:none!important}
+body.present .pr{height:100vh}
+body.present .left{padding:0}
+body.present{background:#000}
+body.present #stage{border-radius:0;box-shadow:none}
+
+/* Sân khấu */
+.sl{position:absolute;inset:0;padding:48px 64px 40px;display:flex;flex-direction:column;gap:18px}
+.sl.dark{background:var(--night);color:#F4F6F1}
+.eb{font-family:var(--num);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-weight:700}
+.dark .eb{color:var(--sun)}
+.sl h1{font-family:var(--display);font-size:64px;font-weight:800;margin:0;line-height:1.08;text-wrap:balance}
+.sl h2{font-family:var(--display);font-size:42px;font-weight:800;margin:0;line-height:1.12;text-wrap:balance}
+.lead{font-size:24px;line-height:1.45;color:#4E5A66}.dark .lead{color:#C9D3E6}
+.bul{margin:0;padding-left:30px;font-size:28px;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.imgfull{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center}
+.imgfull img{max-width:100%;max-height:100%;object-fit:contain}
+.imgfull .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font-size:26px;padding:12px 24px;font-family:var(--display);font-weight:700}
+.qimg{max-height:260px;max-width:440px;border-radius:12px;object-fit:contain;align-self:center}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{border-radius:14px;color:#fff;padding:14px 18px;font-size:24px;font-weight:700;display:flex;align-items:center;gap:14px;min-height:76px;position:relative;overflow:hidden}
+.tile .k{font-family:var(--num);border:2px solid rgba(255,255,255,.7);border-radius:8px;padding:0 9px;font-size:18px;flex:none}
+.tile .c{margin-left:auto;font-family:var(--num);font-size:26px}
+.tile.dim{opacity:.3}.tile.right{box-shadow:0 0 0 6px #fff,0 0 0 10px var(--ok)}
+.hudr{display:flex;align-items:center;gap:18px}
+.ringbox{position:relative;width:110px;height:110px;flex:none}.ringbox svg{position:absolute;inset:0;width:100%;height:100%}
+.ringbox span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:30px;font-weight:700}
+.bigcount{font-family:var(--num);font-size:56px;font-weight:700;line-height:1}
+.pbar{display:grid;grid-template-columns:minmax(0,340px) 1fr 80px;gap:14px;align-items:center;font-size:22px}
+.pbar .b{height:38px;border-radius:8px;background:#E7EBE4;overflow:hidden}.pbar .b i{display:block;height:100%;transition:width .4s}
+.pbar .v{font-family:var(--num);text-align:right;font-weight:700}
+.cloud{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 22px;padding:10px}
+.cloud span{font-family:var(--display);font-weight:800;line-height:1.05}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;min-height:0}
+.chip{background:#fff;border:1px solid #D4DBD1;border-radius:12px;padding:12px 16px;font-size:22px;display:flex;gap:12px;align-items:center}
+.chip .k{font-family:var(--num);font-weight:700;color:#55616C}
+.chip .pc{margin-left:auto;font-family:var(--num);font-weight:700}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft)}
+.lobby{display:grid;grid-template-columns:1fr auto;gap:30px;flex:1;min-height:0;align-items:start}
+.names{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;overflow:hidden}
+.names span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:19px}
+.qrbox{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#16202A}
+.qrbox svg{width:250px;height:250px}.qrbox b{font-size:18px}.qrbox span{font-family:var(--num);font-size:16px}
+.wheelwrap{flex:1;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;min-height:0}
+.wheelwrap svg{height:580px;width:auto}
+.wheelrot{transition:transform 3.2s cubic-bezier(.12,.75,.15,1)}
+.winner{font-family:var(--display);font-size:70px;font-weight:800;line-height:1.05}
+.lb{display:flex;flex-direction:column;gap:10px}
+.lbr{display:grid;grid-template-columns:60px minmax(0,1fr) 160px;gap:16px;align-items:center;font-size:28px;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 18px}
+.lbr .r{font-family:var(--num);font-weight:700;color:var(--sun)}.lbr .p{font-family:var(--num);text-align:right;font-weight:700}
+.pin{max-width:380px;margin:12vh auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.joinov{position:fixed;inset:0;z-index:60;background:#fff;color:#16202A;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:18px;padding:20px 16px}
+.joinov h2{font-family:var(--display);font-size:clamp(24px,4vw,40px);margin:0}
+.joinov .qs{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.joinov .q{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.joinov .q svg{width:min(80vw,46vh,400px);height:auto;border:1px solid #D4DBD1;border-radius:12px}
+.joinov .u{font-family:var(--num);font-size:22px;font-weight:700}
+.cardsov{justify-content:flex-start}
+.vcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:820px}
+.vcard{border:1.5px dashed #8A94A6;border-radius:12px;padding:10px;display:flex;gap:10px;justify-content:center;break-inside:avoid;background:#fff;color:#16202A}
+.vcard>div{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:12px}
+.vcard svg{width:120px;height:120px}.vcard b{font-size:15px}
+@media print{body>*:not(.joinov){display:none!important}.joinov{position:static}.joinov .noprint{display:none}.vcards{gap:6mm}.vcard svg{width:38mm;height:38mm}}
+@media (prefers-reduced-motion:reduce){.wheelrot{transition:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="/qrkit.js"></script>
+<script src="/common.js"></script>
+<script>
+(function(){
+const H=window.LH,esc=H.esc,T=H.TYPES,$=s=>document.querySelector(s),root=$('#root');
+let pin=new URLSearchParams(location.search).get('pin')||(()=>{try{return sessionStorage.getItem('lhc-pin')}catch(e){return null}})()||'';
+let S=null,off=0,conn=null,view='lib',ED=null;
+const pq=()=>pin?'pin='+encodeURIComponent(pin):'';
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
+function twoStep(btn,fn,label2){const label=btn.innerHTML;let armed=false,t;btn.addEventListener('click',e=>{e.stopPropagation();
+  if(armed){clearTimeout(t);armed=false;btn.innerHTML=label;btn.classList.remove('confirm');fn();return}
+  armed=true;btn.textContent=label2||'Bấm lần nữa';btn.classList.add('confirm');t=setTimeout(()=>{armed=false;btn.innerHTML=label;btn.classList.remove('confirm')},3500)})}
+const act=(type,data)=>H.post('/api/t',Object.assign({pin,type},data||{})).catch(e=>{toast(e.message);throw e});
+async function getJSON(url){const r=await fetch(url+(url.includes('?')?'&':'?')+pq(),{cache:'no-store'});if(!r.ok)throw new Error((await r.text()).trim()||('Lỗi '+r.status));return r.json()}
+const lessonPost=b=>H.post('/api/lesson',Object.assign({pin},b),120000);
+
+/* ---------- PIN (chỉ khi mở từ máy khác) ---------- */
+async function checkPin(p){try{const r=await fetch('/api/check?pin='+encodeURIComponent(p));return(await r.json()).ok}catch(e){return false}}
+function pinView(msg){root.innerHTML=`<div class="pin"><h2>Màn hình giáo viên</h2><p class="muted" style="margin:0">Bạn đang mở từ một máy khác. Nhập mã PIN hiện trong cửa sổ đen của chương trình trên laptop.</p>
+  <input type="password" id="pi" inputmode="numeric" style="font-size:22px;padding:10px"><span style="color:var(--bad)">${esc(msg||'')}</span><button class="cb pri" id="pg">Vào</button></div>`;
+  const go=async()=>{const p=$('#pi').value.trim();if(await checkPin(p)){pin=p;try{sessionStorage.setItem('lhc-pin',p)}catch(e){}history.replaceState(null,'','/gv');boot()}else pinView('Mã PIN chưa đúng.')};
+  $('#pg').onclick=go;$('#pi').onkeydown=e=>{if(e.key==='Enter')go()};$('#pi').focus()}
+
+/* ---------- Khởi động ---------- */
+function boot(){
+  if(location.search)history.replaceState(null,'','/gv');
+  conn=H.connect('/events?gv=1&'+pq(),onState,on=>{document.querySelectorAll('.conn').forEach(c=>{c.classList.toggle('on',on);c.querySelector('span').textContent=on?'Đang chạy':'Mất kết nối với chương trình'})});
+  showLib();
+}
+let firstState=true;
+function onState(st){off=st.now-Date.now();const first=firstState;firstState=false;S=st;
+  if(st.session&&first&&view==='lib'){showPresent();return}
+  if(!st.session&&view==='pr'){showLib();return}
+  if(view==='pr')renderPresent();
+  if(view==='lib'){const b=$('#resume');if(b)b.hidden=!st.session;paintNet('#libNet')}
+}
+
+/* ---------- Kiểm tra kết nối cho điện thoại học sinh ---------- */
+function netBox(){return fwBox()+hsBox()}
+function hsBox(){if(!S||!S.hotspot)return'';const h=S.hotspot;
+  if(h.busy)return `<div class="netbox busy"><b>${esc(h.msg||'Đang bật Wi-Fi lớp…')}</b></div>`;
+  if(h.on)return `<div class="netbox ok"><b>✓ Laptop đang phát Wi-Fi lớp</b><span>Tên: <b>${esc(h.ssid)}</b> · Mật khẩu: <b>${esc(h.pass)}</b> · Địa chỉ cố định: <b>192.168.137.1</b></span><span>Điện thoại đã vào một lần sẽ tự nối lại ở buổi sau.</span><div class="row"><button class="cb pri" data-cards>In thẻ vào lớp</button><button class="cb" data-hsoff>Tắt Wi-Fi lớp</button></div></div>`;
+  if(h.off)return `<div class="netbox ok"><b>Wi-Fi lớp từ laptop đang tắt</b><span>Học sinh vào cùng Wi-Fi với laptop (Wi-Fi trường hoặc điện thoại của cô).</span><div class="row"><button class="cb" data-hson>Bật Wi-Fi lớp từ laptop</button></div></div>`;
+  return h.msg?`<div class="netbox"><b>Wi-Fi lớp chưa bật</b><span>${esc(h.msg)}</span><div class="row"><button class="cb pri" data-hson>Thử bật lại</button><button class="cb" data-hsset>Mở Cài đặt điểm phát sóng</button></div>${h.ssid?`<span class="small">Nếu bật tay, đặt Tên mạng <b>${esc(h.ssid)}</b>, mật khẩu <b>${esc(h.pass)}</b> để thẻ in sẵn vẫn dùng được.</span>`:''}</div>`:''}
+function fwBox(){if(!S)return'';const fw=S.fw||{ready:true},bad=!fw.ready||S.netWarn||fw.old;
+  if(fw.busy)return `<div class="netbox busy"><b>Đang mở đường cho điện thoại học sinh…</b><span>Windows sẽ hiện hộp hỏi quyền (có thể nằm dưới thanh tác vụ, biểu tượng khiên nhấp nháy): hãy bấm <b>Có / Yes</b>.</span></div>`;
+  if(!bad)return fw.msg?`<div class="netbox ok"><b>✓ ${esc(fw.msg)}</b></div>`:'';
+  const why=[!fw.ready?'Tường lửa Windows chưa cho phép LopHocChung.':'',S.netWarn||'',fw.old||''].filter(Boolean);
+  return `<div class="netbox"><b>Điện thoại học sinh có thể không vào được lớp</b>${why.map(w=>`<span>• ${esc(w)}</span>`).join('')}${fw.msg&&(!fw.ready||S.netWarn)?`<span>${esc(fw.msg)}</span>`:''}
+    ${(!fw.ready||S.netWarn)?'<button class="cb pri" data-fixnet>Sửa lỗi kết nối (bấm Có / Yes khi Windows hỏi)</button>':''}</div>`}
+function paintNet(sel){const el=$(sel);if(!el)return;const h=netBox();if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;el.hidden=!h;
+  const on=(sel,fn)=>{const x=el.querySelector(sel);if(x)x.onclick=fn};
+  on('[data-hson]',()=>act('hotspot',{on:true}).then(()=>toast('Đang bật Wi-Fi lớp…')));
+  on('[data-hsoff]',()=>act('hotspot',{on:false}));on('[data-hsset]',()=>act('hotspotSettings'));on('[data-cards]',printCards);
+  const b=el.querySelector('[data-fixnet]');if(b)b.onclick=async()=>{b.disabled=true;try{await H.post('/api/fixnet',{});toast('Windows sẽ hỏi quyền: hãy bấm Có / Yes')}catch(e){toast(e.message);b.disabled=false}}}}
+
+/* ================= THƯ VIỆN ================= */
+async function showLib(){view='lib';document.body.classList.remove('present');
+  root.innerHTML=`<div class="top"><div class="brand"><i></i>Lớp học chung</div><span class="conn"><i></i><span>Đang kết nối</span></span><span class="sp"></span>
+    <button class="cb sky" id="resume" hidden>Đang có lớp: tiếp tục dạy</button>
+    <a class="cb" href="/tien-do" style="text-decoration:none;color:inherit">Tiến độ học sinh</a>
+    <label class="cb" style="display:inline-flex;align-items:center">Nhập file bài giảng<input type="file" id="imp" accept=".lophoc,.json,application/json" multiple hidden></label>
+    <button class="cb pri" id="newL">+ Soạn bài mới</button></div>
+  <div class="wrap"><div id="libNet" hidden></div><div class="row"><h2 style="font-size:26px">Thư viện bài giảng</h2><span class="sp"></span><span class="muted small" id="libDir"></span></div>
+    <div id="libList" class="libgrid"><p class="muted">Đang đọc thư viện…</p></div>
+    <div class="help">
+      <div><h3>Đưa slide PowerPoint vào bài</h3><ol class="small"><li>Trong PowerPoint: <b>File → Export (Xuất) → Change File Type → PNG</b>, chọn <b>All Slides</b>.</li><li>Ở đây: Soạn bài mới → <b>+ Thêm ảnh slide</b> → chọn tất cả ảnh vừa xuất (Ctrl+A).</li><li>Chèn trò chơi vào giữa các slide.</li></ol></div>
+      <div><h3>Chia sẻ bài cho đồng nghiệp</h3><ol class="small"><li>Bấm <b>Xuất file</b> trên thẻ bài → được file <b>.lophoc</b>.</li><li>Gửi qua USB, Zalo hoặc email.</li><li>Đồng nghiệp bấm <b>Nhập file bài giảng</b>, hoặc chép file vào thư mục kho bài.</li></ol></div>
+      <div><h3>Cho học sinh tự học ở nhà</h3><ol class="small"><li>Bấm <b>Bài tự học</b> trên thẻ bài → được 1 file HTML, gửi cho học sinh qua Zalo (hoặc học sinh bấm tải ngay trên điện thoại khi đang trong lớp).</li><li>Học sinh mở file bằng trình duyệt, học và làm bài <b>không cần mạng</b>.</li><li>Kết quả tự gửi về khi điện thoại vào Wi-Fi lớp, hoặc học sinh gửi file kết quả để thầy cô nhập ở <b>Tiến độ học sinh</b>.</li></ol></div>
+      <div><h3>Dạy trên lớp, không cần Internet</h3><ol class="small"><li>Laptop tự phát Wi-Fi lớp khi mở chương trình (hoặc dùng bộ phát / Wi-Fi điện thoại). Bấm <b>In thẻ vào lớp</b> một lần, dùng cả năm.</li><li>Bấm <b>Dạy bài này</b>, chiếu mã QR, học sinh quét để vào lớp.</li><li>Kết quả tự lưu thành file Excel trong thư mục KetQua.</li></ol></div>
+    </div></div>`;
+  $('#newL').onclick=()=>openEditor(null);
+  $('#resume').onclick=showPresent;$('#resume').hidden=!(S&&S.session);
+  $('#imp').onchange=async e=>{let ok=0;for(const f of e.target.files){try{const l=JSON.parse(await f.text());await lessonPost({action:'import',lesson:l});ok++}catch(err){toast('“'+f.name+'”: '+(err.message.includes('JSON')?'không phải file bài giảng .lophoc.':err.message))}}
+    if(ok)toast(`Đã nhập ${ok} bài giảng`);e.target.value='';loadLib()};
+  loadLib();paintNet('#libNet');
+}
+async function loadLib(){let d;try{d=await getJSON('/api/lessons')}catch(e){$('#libList').innerHTML=`<p style="color:var(--bad)">${esc(e.message)}</p>`;return}
+  $('#libDir').textContent='Kho bài: '+d.dir;
+  const box=$('#libList');if(!box)return;
+  if(!d.lessons.length){box.outerHTML='<div class="empty" id="libList"><h3>Chưa có bài giảng nào</h3><p class="muted">Bấm “+ Soạn bài mới”, hoặc nhập file .lophoc đồng nghiệp gửi.</p></div>';return}
+  box.innerHTML=d.lessons.map(l=>{const games=Object.entries(l.types).filter(([k])=>T[k]&&T[k].game).map(([k,n])=>`<span class="tag g">${esc(T[k].n)} ×${n}</span>`).join('');
+    return `<div class="lcard" data-id="${esc(l.id)}"><div><h3>${esc(l.title)}</h3><div class="muted small">${esc([l.subject,l.author].filter(Boolean).join(' · ')||'—')}</div></div>
+      <div class="row small"><span class="tag">${l.n} slide</span>${games}</div>
+      <div class="muted small">Sửa lần cuối ${H.date(l.updated)} · ${(l.size/1024/1024).toFixed(1)} MB</div>
+      <div class="acts"><button class="cb pri" data-a="teach">Dạy bài này</button><button class="cb" data-a="edit">Sửa</button><a class="cb" data-a="dl" href="/api/lesson?id=${encodeURIComponent(l.id)}&download=1&${pq()}" style="text-decoration:none;color:inherit">Xuất file</a><a class="cb" href="/api/selfstudy?id=${encodeURIComponent(l.id)}&${pq()}" style="text-decoration:none;color:inherit" title="File HTML học sinh mở trên điện thoại, học và làm bài không cần mạng">Bài tự học</a><button class="cb" data-a="dup">Nhân bản</button><button class="cb" data-a="del">Xoá</button></div></div>`}).join('');
+  box.querySelectorAll('.lcard').forEach(c=>{const id=c.dataset.id;
+    c.querySelector('[data-a=teach]').onclick=()=>startTeach(id);
+    c.querySelector('[data-a=edit]').onclick=()=>openEditor(id);
+    c.querySelector('[data-a=dup]').onclick=async()=>{await lessonPost({action:'duplicate',id});toast('Đã nhân bản');loadLib()};
+    twoStep(c.querySelector('[data-a=del]'),async()=>{await lessonPost({action:'delete',id});toast('Đã chuyển vào thư mục _da-xoa');loadLib()},'Xoá thật?')})}
+async function startTeach(id){try{await act('start',{id});showPresent()}catch(e){}}
+
+/* ================= TRÌNH SOẠN ================= */
+const blank=type=>{const s={id:H.uid(),type,title:'',text:'',image:'',opts:[],ans:0,time:0,pairs:[],items:[],note:''};
+  if(type==='quiz'){s.opts=['','','',''];s.time=20}if(type==='tf'){s.opts=['Đúng','Sai'];s.time=15}if(type==='poll')s.opts=['',''];
+  if(type==='match')s.pairs=[['',''],['',''],['','']];if(type==='order')s.items=['','',''];return s};
+function problems(s){const p=[];const has=x=>String(x||'').trim();
+  if(s.type==='image'&&!s.image)p.push('chưa có ảnh');
+  if(['text','quiz','tf','poll','cloud','match','order','wheel'].includes(s.type)&&!has(s.title))p.push('chưa có tiêu đề/câu hỏi');
+  if(s.type==='quiz'||s.type==='poll'){if(s.opts.filter(has).length<2)p.push('cần ít nhất 2 đáp án');if(s.type==='quiz'&&!has(s.opts[s.ans]))p.push('đáp án đúng đang trống')}
+  if(s.type==='match'&&s.pairs.filter(x=>has(x[0])&&has(x[1])).length<2)p.push('cần ít nhất 2 cặp');
+  if(s.type==='order'&&s.items.filter(has).length<2)p.push('cần ít nhất 2 ý');return p}
+async function openEditor(id){view='ed';document.body.classList.remove('present');
+  let L;if(id){try{L=await getJSON('/api/lesson?id='+encodeURIComponent(id))}catch(e){toast(e.message);return showLib()}}
+  else L={id:'',title:'Bài giảng mới',author:H.get('lhc-author')||'',subject:'',slides:[]};
+  L.slides.forEach(s=>{s.opts=s.opts||[];s.pairs=s.pairs||[];s.items=s.items||[]});
+  ED={L,cur:0,saveT:null,saving:false,dirty:false};
+  root.innerHTML=`<div class="top"><button class="cb" id="back">← Thư viện</button>
+    <input type="text" id="lt" value="${esc(L.title)}" placeholder="Tên bài giảng" style="font-weight:700;font-size:16px;flex:1 1 260px" aria-label="Tên bài giảng">
+    <input type="text" id="lsub" value="${esc(L.subject)}" placeholder="Môn học" style="width:140px" aria-label="Môn học">
+    <input type="text" id="lau" value="${esc(L.author)}" placeholder="Giáo viên soạn" style="width:160px" aria-label="Giáo viên soạn">
+    <span class="small muted" id="saveSt" style="min-width:110px"></span><button class="cb pri" id="teachNow">Dạy bài này</button></div>
+  <div class="ed"><div class="slist">
+      <div class="addbox"><label class="cb sky" style="text-align:center">+ Thêm ảnh slide (chọn nhiều ảnh)<input type="file" id="addImgs" accept="image/*" multiple hidden></label>
+        <div class="small muted" id="imgProg">Ảnh xuất từ PowerPoint được xếp theo tên file (Slide1, Slide2…).</div>
+        <div class="small" style="font-weight:700;margin-top:4px">Thêm slide hoặc trò chơi:</div>
+        <div class="addgrid">${Object.entries(T).filter(([k])=>k!=='image').map(([k,t])=>`<button class="cb" data-add="${k}" title="${esc(t.d)}">${esc(t.n)}</button>`).join('')}</div>
+        <div class="small muted">Slide mới được chèn ngay sau slide đang chọn.</div></div><div id="sl" style="display:flex;flex-direction:column;gap:6px"></div></div>
+    <div class="form" id="form"></div></div>`;
+  $('#back').onclick=async()=>{await saveNow();showLib()};
+  $('#teachNow').onclick=async()=>{const bad=ED.L.slides.map((s,i)=>[i,problems(s)]).filter(x=>x[1].length);if(!ED.L.slides.length)return toast('Bài chưa có slide nào.');
+    if(bad.length)toast(`Lưu ý: slide ${bad.map(x=>x[0]+1).join(', ')} chưa hoàn chỉnh.`);await saveNow();if(ED.L.id)startTeach(ED.L.id)};
+  $('#lt').oninput=e=>{L.title=e.target.value;queueSave()};$('#lsub').oninput=e=>{L.subject=e.target.value;queueSave()};
+  $('#lau').oninput=e=>{L.author=e.target.value;H.put('lhc-author',e.target.value);queueSave()};
+  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const s=blank(b.dataset.add);L.slides.splice(ED.cur+1,0,s);ED.cur=Math.min(ED.cur+1,L.slides.length-1);if(L.slides.length===1)ED.cur=0;renderList();renderForm();queueSave()});
+  $('#addImgs').onchange=async e=>{const files=[...e.target.files].sort((a,b)=>H.natCmp(a.name,b.name));let at=L.slides.length?ED.cur+1:0,n=0;
+    for(const f of files){$('#imgProg').textContent=`Đang thêm ảnh ${n+1}/${files.length}…`;try{const img=await H.resizeImage(f);const s=blank('image');s.image=img;L.slides.splice(at+n,0,s);n++}catch(err){toast(err.message)}}
+    $('#imgProg').textContent=n?`Đã thêm ${n} ảnh slide.`:'Ảnh xuất từ PowerPoint được xếp theo tên file (Slide1, Slide2…).';ED.cur=at;e.target.value='';renderList();renderForm();queueSave()};
+  renderList();renderForm();if(!id)queueSave();
+}
+function queueSave(){ED.dirty=true;$('#saveSt').textContent='Chưa lưu…';clearTimeout(ED.saveT);ED.saveT=setTimeout(saveNow,900)}
+async function saveNow(){if(!ED||!ED.dirty)return;clearTimeout(ED.saveT);ED.dirty=false;$('#saveSt').textContent='Đang lưu…';
+  try{const r=await lessonPost({action:'save',lesson:ED.L});ED.L.id=r.id;$('#saveSt').textContent='Đã lưu lúc '+H.hhmm(Date.now())}
+  catch(e){ED.dirty=true;$('#saveSt').innerHTML='<span style="color:var(--bad)">Lưu lỗi, thử lại…</span>';ED.saveT=setTimeout(saveNow,3000)}}
+window.addEventListener('beforeunload',e=>{if(ED&&ED.dirty&&view==='ed'){saveNow();e.preventDefault();e.returnValue=''}});
+function thumb(s){if(s.image)return `<img src="${s.image}" alt="">`;return esc(T[s.type].n)}
+function renderList(){const L=ED.L;
+  $('#sl').innerHTML=L.slides.length?L.slides.map((s,i)=>{const p=problems(s);return `<div class="si${i===ED.cur?' cur':''}" data-i="${i}"><span class="n">${i+1}</span><span class="th">${thumb(s)}</span>
+    <span class="t"><b>${esc(s.title||(s.type==='image'?'(ảnh slide)':'(chưa có tiêu đề)'))}</b><span${p.length?' class="warn"':''}>${esc(T[s.type].n)}${p.length?' · '+esc(p[0]):''}</span></span>
+    <span class="ia"><button class="ib" data-m="-1" title="Lên" aria-label="Chuyển slide lên">↑</button><button class="ib" data-m="1" title="Xuống" aria-label="Chuyển slide xuống">↓</button><button class="ib" data-c="1" title="Nhân bản" aria-label="Nhân bản slide">⧉</button><button class="ib" data-x="1" title="Xoá" aria-label="Xoá slide">✕</button></span></div>`}).join('')
+    :'<p class="muted small" style="padding:8px">Bài chưa có slide. Thêm ảnh slide hoặc chọn một loại bên dưới.</p>';
+  $('#sl').querySelectorAll('.si').forEach(el=>{const i=+el.dataset.i;
+    el.onclick=e=>{if(e.target.closest('button'))return;ED.cur=i;renderList();renderForm()};
+    el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const j=i+ +b.dataset.m;if(j<0||j>=L.slides.length)return;[L.slides[i],L.slides[j]]=[L.slides[j],L.slides[i]];ED.cur=j;renderList();renderForm();queueSave()});
+    el.querySelector('[data-c]').onclick=()=>{const c=JSON.parse(JSON.stringify(L.slides[i]));c.id=H.uid();L.slides.splice(i+1,0,c);ED.cur=i+1;renderList();renderForm();queueSave()};
+    const x=el.querySelector('[data-x]');x.onclick=()=>{if(!x.classList.contains('confirm')){x.classList.add('confirm');x.textContent='Xoá?';setTimeout(()=>{x.classList.remove('confirm');x.textContent='✕'},3000);return}
+      L.slides.splice(i,1);ED.cur=Math.max(0,Math.min(ED.cur,L.slides.length-1));renderList();renderForm();queueSave()}})}
+function renderForm(){const f=$('#form'),L=ED.L,s=L.slides[ED.cur];
+  if(!s){f.innerHTML='<div class="note">Chọn <b>+ Thêm ảnh slide</b> để đưa slide PowerPoint vào, hoặc thêm slide chữ và trò chơi ở cột bên trái.</div>';return}
+  const t=T[s.type],ttl={image:'Chú thích (không bắt buộc)',text:'Tiêu đề',quiz:'Câu hỏi',tf:'Nhận định (học sinh chọn Đúng hoặc Sai)',poll:'Câu hỏi biểu quyết',cloud:'Câu hỏi gợi ý',match:'Yêu cầu',order:'Yêu cầu',wheel:'Câu hỏi cho bạn được gọi'}[s.type];
+  let h=`<div class="row"><h2 style="font-size:22px">Slide ${ED.cur+1} · ${esc(t.n)}</h2><span class="muted small">${esc(t.d)}</span></div>`;
+  h+=`<div class="fld"><label for="f-title">${ttl}</label><textarea id="f-title" rows="2">${esc(s.title)}</textarea></div>`;
+  if(s.type==='text')h+=`<div class="fld"><label for="f-text">Nội dung (mỗi dòng một ý)</label><textarea id="f-text" rows="7">${esc(s.text)}</textarea></div>`;
+  if(s.type!=='wheel'&&s.type!=='cloud')h+=`<div class="fld"><label>${s.type==='image'?'Ảnh slide':'Ảnh minh hoạ (không bắt buộc)'}</label><div class="imgbox">${s.image?`<img src="${s.image}" alt="Ảnh slide">`:''}
+    <div class="row"><label class="cb">${s.image?'Đổi ảnh':'Chọn ảnh'}<input type="file" id="f-img" accept="image/*" hidden></label>${s.image&&s.type!=='image'?'<button class="cb" id="f-imgx">Bỏ ảnh</button>':''}</div></div></div>`;
+  if(s.type==='quiz'||s.type==='poll'){h+=`<div class="fld"><label>Các đáp án ${s.type==='quiz'?'(chọn nút tròn ở đáp án đúng)':''}</label><div id="opts" style="display:flex;flex-direction:column;gap:6px">${s.opts.map((o,j)=>`<div class="optrow">${s.type==='quiz'?`<input type="radio" name="ans" value="${j}"${s.ans===j?' checked':''} aria-label="Đáp án ${H.LET[j]} đúng">`:'<span></span>'}<span class="k" style="background:${H.TILE[j]}">${H.LET[j]}</span><input type="text" data-o="${j}" value="${esc(o)}" placeholder="Đáp án ${H.LET[j]}"><button class="ib" data-ox="${j}" aria-label="Xoá đáp án"${s.opts.length<=2?' disabled':''}>✕</button></div>`).join('')}</div>
+    ${s.opts.length<6?'<button class="cb" id="addOpt" style="align-self:flex-start">+ Thêm đáp án</button>':''}</div>`}
+  if(s.type==='tf')h+=`<div class="fld"><label>Đáp án đúng</label><div class="row"><label class="cb"><input type="radio" name="ans" value="0"${s.ans===0?' checked':''}> Đúng</label><label class="cb"><input type="radio" name="ans" value="1"${s.ans===1?' checked':''}> Sai</label></div></div>`;
+  if(s.type==='quiz'||s.type==='tf')h+=`<div class="fld"><label for="f-time">Thời gian trả lời</label><select id="f-time" style="width:180px">${[10,15,20,30,45,60,90,120].map(x=>`<option value="${x}"${(s.time||20)===x?' selected':''}>${x} giây</option>`).join('')}</select><span class="small muted">Trả lời đúng: 500–1000 điểm, càng nhanh càng nhiều.</span></div>`;
+  if(s.type==='match')h+=`<div class="fld"><label>Các cặp đúng (học sinh thấy vế phải bị xáo trộn)</label><div style="display:flex;flex-direction:column;gap:6px">${s.pairs.map((p,j)=>`<div class="pairrow"><span class="small muted">${j+1}</span><input type="text" data-pl="${j}" value="${esc(p[0])}" placeholder="Vế trái"><span>→</span><input type="text" data-pr="${j}" value="${esc(p[1])}" placeholder="Vế phải"><button class="ib" data-px="${j}" aria-label="Xoá cặp"${s.pairs.length<=2?' disabled':''}>✕</button></div>`).join('')}</div>
+    ${s.pairs.length<8?'<button class="cb" id="addPair" style="align-self:flex-start">+ Thêm cặp</button>':''}<span class="small muted">Chấm điểm: đúng mỗi cặp được một phần của 1000 điểm.</span></div>`;
+  if(s.type==='order')h+=`<div class="fld"><label>Các ý theo ĐÚNG thứ tự (học sinh sẽ thấy bị xáo trộn)</label><div style="display:flex;flex-direction:column;gap:6px">${s.items.map((p,j)=>`<div class="pairrow" style="grid-template-columns:24px minmax(0,1fr) auto auto auto"><span class="small muted">${j+1}</span><input type="text" data-it="${j}" value="${esc(p)}" placeholder="Ý thứ ${j+1}"><button class="ib" data-iu="${j}" aria-label="Lên">↑</button><button class="ib" data-id="${j}" aria-label="Xuống">↓</button><button class="ib" data-ix="${j}" aria-label="Xoá"${s.items.length<=2?' disabled':''}>✕</button></div>`).join('')}</div>
+    ${s.items.length<8?'<button class="cb" id="addItem" style="align-self:flex-start">+ Thêm ý</button>':''}<span class="small muted">Chấm điểm: mỗi ý đặt đúng vị trí được một phần của 1000 điểm.</span></div>`;
+  if(s.type==='wheel')h+='<div class="note">Khi dạy, bấm <b>Quay</b> để gọi ngẫu nhiên một bạn đã vào lớp. Bạn đã được gọi sẽ không bị gọi lại cho đến khi cả lớp đều đã được gọi.</div>';
+  if(s.type==='cloud')h+='<div class="note">Mỗi học sinh gõ tối đa 3 từ hoặc cụm từ. Từ nào nhiều bạn gõ sẽ hiện to hơn trên màn chiếu.</div>';
+  h+=`<div class="fld"><label for="f-note">Ghi chú cho giáo viên (chỉ hiện trên màn hình giáo viên)</label><textarea id="f-note" rows="2">${esc(s.note||'')}</textarea></div>`;
+  h+='<div class="note" id="probs" style="background:var(--bad-soft)" hidden></div>';
+  f.innerHTML=h;
+  const showProbs=()=>{const p=problems(s),el=$('#probs');el.hidden=!p.length;el.textContent=p.length?'Slide chưa hoàn chỉnh: '+p.join(', ')+'.':''};showProbs();
+  const upd=(rerenderForm)=>{renderList();if(rerenderForm)renderForm();else showProbs();queueSave()};
+  $('#f-title').oninput=e=>{s.title=e.target.value;upd()};$('#f-note').oninput=e=>{s.note=e.target.value;queueSave()};
+  const ft=$('#f-text');if(ft)ft.oninput=e=>{s.text=e.target.value;queueSave()};
+  const fi=$('#f-img');if(fi)fi.onchange=async e=>{const file=e.target.files[0];if(!file)return;try{s.image=await H.resizeImage(file);upd(true)}catch(err){toast(err.message)}};
+  const fx=$('#f-imgx');if(fx)fx.onclick=()=>{s.image='';upd(true)};
+  const tm=$('#f-time');if(tm)tm.onchange=e=>{s.time=+e.target.value;queueSave()};
+  f.querySelectorAll('input[name=ans]').forEach(r=>r.onchange=()=>{s.ans=+r.value;upd()});
+  f.querySelectorAll('[data-o]').forEach(i=>i.oninput=()=>{s.opts[+i.dataset.o]=i.value;upd()});
+  f.querySelectorAll('[data-ox]').forEach(b=>b.onclick=()=>{const j=+b.dataset.ox;s.opts.splice(j,1);if(s.ans>=s.opts.length||s.ans===j)s.ans=0;else if(s.ans>j)s.ans--;upd(true)});
+  const ao=$('#addOpt');if(ao)ao.onclick=()=>{s.opts.push('');upd(true)};
+  f.querySelectorAll('[data-pl]').forEach(i=>i.oninput=()=>{s.pairs[+i.dataset.pl][0]=i.value;upd()});
+  f.querySelectorAll('[data-pr]').forEach(i=>i.oninput=()=>{s.pairs[+i.dataset.pr][1]=i.value;upd()});
+  f.querySelectorAll('[data-px]').forEach(b=>b.onclick=()=>{s.pairs.splice(+b.dataset.px,1);upd(true)});
+  const ap=$('#addPair');if(ap)ap.onclick=()=>{s.pairs.push(['','']);upd(true)};
+  f.querySelectorAll('[data-it]').forEach(i=>i.oninput=()=>{s.items[+i.dataset.it]=i.value;upd()});
+  f.querySelectorAll('[data-iu]').forEach(b=>b.onclick=()=>{const j=+b.dataset.iu;if(j>0){[s.items[j-1],s.items[j]]=[s.items[j],s.items[j-1]];upd(true)}});
+  f.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const j=+b.dataset.id;if(j<s.items.length-1){[s.items[j+1],s.items[j]]=[s.items[j],s.items[j+1]];upd(true)}});
+  f.querySelectorAll('[data-ix]').forEach(b=>b.onclick=()=>{s.items.splice(+b.dataset.ix,1);upd(true)});
+  const ai=$('#addItem');if(ai)ai.onclick=()=>{s.items.push('');upd(true)};
+}
+
+/* ================= MÀN DẠY ================= */
+let built=false,lastStage='',lastSlideKey='',spinShown={},boardOn=false,shownLocal=0;
+function showPresent(){view='pr';built=false;lastStage='';
+  root.innerHTML=`<div class="top"><button class="cb" id="toLib" title="Về thư viện (lớp vẫn tiếp tục)">← Thư viện</button><span class="conn"><i></i><span>Đang chạy</span></span>
+    <b id="ltitle" style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b><span class="sp"></span>
+    <button class="cb" id="prev" title="Slide trước (←)">◀</button><select id="sel" aria-label="Chọn slide" style="max-width:260px"></select><button class="cb" id="next" title="Slide tiếp (→)">▶</button>
+    <span class="num muted" id="clock"></span>
+    <button class="cb" id="board" title="Bảng xếp hạng (B)">Bảng xếp hạng</button><button class="cb" id="joinBtn" title="Mã QR vào lớp (Q)">Mã QR vào lớp</button><button class="cb pri" id="pres" title="Chiếu toàn màn hình (F)">Chiếu</button></div>
+  <div class="pr"><div class="left"><div id="vp"><div id="stage"></div></div><div class="notes" id="notes"></div></div>
+    <aside class="side">
+      <div class="sec" id="ctl"></div>
+      <div class="sec"><div class="row"><h3>Học sinh</h3><span class="sp"></span><span class="num small" id="scount"></span></div><div id="slist"></div></div>
+      <div class="sec"><h3>Bảng xếp hạng</h3><div id="rank"></div></div>
+      <div class="sec"><h3>Vào lớp</h3>
+        <div id="netWarn" hidden></div>
+        <div class="small muted">Địa chỉ cho học sinh (cùng Wi-Fi):</div><div class="num" id="urls" style="font-size:13px;word-break:break-all"></div>
+        <div class="small muted">Wi-Fi của lớp (để tạo mã QR vào Wi-Fi):</div>
+        <div class="row"><input type="text" id="ssid" placeholder="Tên Wi-Fi" style="flex:1"><input type="text" id="wpass" placeholder="Mật khẩu" style="flex:1"></div>
+        <button class="cb" id="wsave">Lưu Wi-Fi</button></div>
+      <div class="sec"><h3>Kết quả</h3><div class="row"><button class="cb" id="exp">Sao chép bảng kết quả</button></div>
+        <textarea id="expfb" hidden readonly style="min-height:80px;font-family:var(--num);font-size:11px"></textarea>
+        <p class="small muted" style="margin:0">Kết thúc buổi học: kết quả tự lưu thành file Excel (CSV) trong thư mục KetQua.</p>
+        <button class="cb" id="endBtn">Kết thúc buổi học</button></div>
+    </aside></div>`;
+  $('#toLib').onclick=showLib;
+  $('#prev').onclick=()=>go(S.session.slide-1);$('#next').onclick=()=>go(S.session.slide+1);$('#sel').onchange=e=>go(+e.target.value);
+  $('#pres').onclick=()=>present(true);$('#joinBtn').onclick=showJoin;$('#board').onclick=()=>{boardOn=!boardOn;lastStage='';renderPresent()};
+  $('#wsave').onclick=()=>act('wifi',{ssid:$('#ssid').value,pass:$('#wpass').value}).then(()=>toast('Đã lưu Wi-Fi, mã QR đã cập nhật'));
+  $('#exp').onclick=async e=>{const b=e.target,l=b.textContent;try{const r=await act('export');const fb=()=>{const t=$('#expfb');t.hidden=false;t.value=r.tsv;t.focus();t.select();b.textContent='Bấm Ctrl+C'};
+    try{await navigator.clipboard.writeText(r.tsv);b.textContent='Đã sao chép, dán vào Excel';setTimeout(()=>b.textContent=l,2200)}catch(err){fb()}if(r.file)toast('Đã lưu: '+r.file)}catch(err){}};
+  twoStep($('#endBtn'),async()=>{const r=await act('end');if(r.file)toast('Kết quả đã lưu: '+r.file);showLib()},'Bấm lần nữa để kết thúc');
+  $('#slist').addEventListener('click',e=>{const b=e.target.closest('[data-kick]');if(!b)return;if(b.classList.contains('confirm')){act('kick',{id:b.dataset.kick});return}b.classList.add('confirm');b.textContent='Xoá?';setTimeout(()=>{b.classList.remove('confirm');b.textContent='✕'},3000)});
+  window.addEventListener('resize',fit);try{new ResizeObserver(fit).observe($('#vp'))}catch(e){}
+  built=true;if(S)renderPresent();fit();
+}
+function go(i){if(!S||!S.session)return;i=Math.max(-1,Math.min(S.session.lesson.n-1,i));act('goto',{v:i})}
+function present(on){document.body.classList.toggle('present',on);try{if(on)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}setTimeout(fit,60)}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.body.classList.remove('present');fit()}});
+document.addEventListener('keydown',e=>{if(view!=='pr'||!S||!S.session)return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(S.session.slide+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(S.session.slide-1)}
+  else if(e.key==='f'||e.key==='F')present(!document.body.classList.contains('present'));else if(e.key==='q'||e.key==='Q')showJoin();
+  else if(e.key==='b'||e.key==='B'){boardOn=!boardOn;lastStage='';renderPresent()}
+  else if(e.key==='Enter'){const r=$('#revealBtn')||$('#spinBtn');if(r)r.click()}
+  else if(e.key==='Escape'){const j=document.querySelector('.joinov');if(j)j.remove();else if(boardOn){boardOn=false;lastStage='';renderPresent()}else present(false)}});
+function fit(){const vp=$('#vp');if(!vp)return;const w=vp.clientWidth,h=vp.clientHeight,s=Math.min(w/1280,h/720),st=$('#stage');
+  st.style.transform=`scale(${s})`;st.style.left=((w-1280*s)/2)+'px';st.style.top=((h-720*s)/2)+'px'}
+const qrCache={};function qrSVG(t,o){const k=t+JSON.stringify(o||{});return qrCache[k]||(qrCache[k]=QRKit.toSVG(t,o))}
+const capOn=()=>!!(S.captive&&S.captive.dns&&S.captive.http80);
+const joinURL=()=>S.urls[0]||(location.origin+'/');
+const wifiCode=()=>S.wifi.ssid?`WIFI:T:${S.wifi.pass?'WPA':'nopass'};S:${S.wifi.ssid.replace(/([\\;,:"])/g,'\\$1')};P:${(S.wifi.pass||'').replace(/([\\;,:"])/g,'\\$1')};;`:null;
+function joinQRs(){const w=wifiCode(),box=(t,label,sub)=>`<div class="qrbox">${qrSVG(t,{label})}<b>${label}</b><span>${esc(sub)}</span></div>`;
+  return (w?box(w,'① Vào Wi-Fi',S.wifi.ssid):'')+box(joinURL(),(w?'② ':'')+'Mở bài học',joinURL().replace('http://','').replace(/\/$/,''))}
+function showJoin(){const old=document.querySelector('.joinov');if(old){old.remove();return}const w=wifiCode(),url=joinURL();
+  const ov=document.createElement('div');ov.className='joinov';ov.setAttribute('role','dialog');
+  ov.innerHTML=`<div class="row noprint"><button class="cb pri" data-p>In mã QR</button><button class="cb" data-c>Đóng (Esc)</button></div><h2>Quét mã để vào lớp</h2>
+    <div class="qs">${w?`<div class="q">${qrSVG(w,{label:'Vào Wi-Fi'})}<b style="font-size:22px">① Vào Wi-Fi</b><span class="u">${esc(S.wifi.ssid)}</span>${S.wifi.pass?`<span>Mật khẩu: <b>${esc(S.wifi.pass)}</b></span>`:''}</div>`:''}
+    <div class="q">${qrSVG(url,{label:'Mở bài học'})}<b style="font-size:22px">${w?'② ':''}Mở bài học</b><span class="u">${esc(url.replace('http://','').replace(/\/$/,''))}</span></div></div>
+    <p class="muted" style="max-width:60ch;text-align:center">Mở camera điện thoại, hướng vào mã, chạm vào đường link hiện ra, nhập họ tên là vào lớp.${capOn()?' Lỡ đóng trang: mở Chrome, gõ <b>lophoc.vn</b>.':''}</p>`;
+  document.body.appendChild(ov);ov.querySelector('[data-c]').onclick=()=>ov.remove();ov.querySelector('[data-p]').onclick=()=>{try{window.print()}catch(e){}}}
+
+/* Thẻ vào lớp in sẵn: Wi-Fi và địa chỉ cố định, in một lần dùng cả năm */
+function printCards(){const old=document.querySelector('.joinov');if(old)old.remove();const w=wifiCode(),url=S.hotspot&&S.hotspot.on?joinURL().replace(/\/\/[^/:]+/,'//192.168.137.1'):joinURL();
+  const card=`<div class="vcard">${w?`<div>${qrSVG(w,{label:'Vào Wi-Fi'})}<b>① Wi-Fi</b><span>${esc(S.wifi.ssid)}</span><span>MK: ${esc(S.wifi.pass||'')}</span></div>`:''}<div>${qrSVG(url,{label:'Mở bài học'})}<b>${w?'② ':''}Vào lớp</b><span>${esc(url.replace('http://','').replace(/\/$/,''))}</span></div></div>`;
+  const ov=document.createElement('div');ov.className='joinov cardsov';ov.setAttribute('role','dialog');
+  ov.innerHTML=`<div class="row noprint"><button class="cb pri" data-p>In (8 thẻ một trang A4)</button><button class="cb" data-c>Đóng (Esc)</button><span class="muted">Cắt rời, dán lên bàn hoặc phát cho từng em. Đổi tên/mật khẩu Wi-Fi thì phải in lại.</span></div><div class="vcards">${card.repeat(8)}</div>`;
+  document.body.appendChild(ov);ov.querySelector('[data-c]').onclick=()=>ov.remove();ov.querySelector('[data-p]').onclick=()=>{try{window.print()}catch(e){}}}
+
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const R={};
+R.lobby=()=>`<div class="sl dark"><span class="eb">Sảnh chờ · ${esc(S.session.lesson.title)}</span><div class="lobby">
+  <div style="display:flex;flex-direction:column;gap:18px;min-height:0"><h1>Quét mã để vào lớp</h1><p class="lead">Không cần Internet. Vào Wi-Fi của lớp, quét mã, nhập họ tên. <b style="color:var(--sun)">${S.students.length}</b> bạn đã vào.</p>
+  <div class="names">${S.students.slice(-36).reverse().map(s=>`<span>${esc(s.name)}</span>`).join('')}${S.students.length>36?`<span style="background:none;color:#C9D3E6">+ ${S.students.length-36} bạn khác</span>`:''}</div></div><div style="display:flex;gap:14px">${joinQRs()}</div></div></div>`;
+R.image=sl=>`<div class="imgfull">${sl.img?`<img src="${sl.img}&${pq()}" alt="${esc(sl.title||'Slide')}">`:'<p style="color:#fff">Slide chưa có ảnh</p>'}${sl.title?`<div class="cap">${esc(sl.title)}</div>`:''}</div>`;
+R.text=sl=>`<div class="sl"><h2>${esc(sl.title)}</h2><div style="display:flex;gap:30px;flex:1;min-height:0;align-items:flex-start"><ul class="bul" style="flex:1">${H.lines(sl.text).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${sl.img?`<img class="qimg" style="max-height:480px;max-width:520px" src="${sl.img}&${pq()}" alt="">`:''}</div></div>`;
+function hud(sl){const res=sl.result,n=S.students.length;return `<div class="hudr"><div><div class="bigcount">${res.n}<span style="font-size:28px;color:#55616C">/${n}</span></div><div class="lead" style="font-size:18px">đã trả lời</div></div>
+  ${(sl.type==='quiz'||sl.type==='tf')&&!sl.reveal?`<div class="ringbox" id="tring"></div>`:''}</div>`}
+R.quiz=sl=>{const res=sl.result,tot=res.n||1,rv=sl.reveal;return `<div class="sl"><div style="display:flex;gap:24px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;gap:10px"><span class="eb">${esc(T[sl.type].n)}${rv?' · Đáp án':''}</span><h2>${esc(sl.title)}</h2></div>${hud(sl)}</div>
+  ${sl.img?`<img class="qimg" src="${sl.img}&${pq()}" alt="">`:''}<div class="tiles" style="${sl.opts.length<=2?'grid-template-columns:1fr 1fr':''}">${sl.opts.map((o,k)=>`<div class="tile${rv&&k!==sl.ans?' dim':''}${rv&&k===sl.ans?' right':''}" style="background:${H.TILE[k]}"><span class="k">${H.LET[k]}</span><span>${esc(o)}</span>${rv?`<span class="c">${res.counts[k]} · ${pct(res.counts[k],tot)}%</span>`:''}</div>`).join('')}</div></div>`};
+R.tf=R.quiz;
+R.poll=sl=>{const c=sl.result.counts,tot=c.reduce((a,b)=>a+b,0),mx=Math.max(...c);return `<div class="sl"><div style="display:flex;gap:24px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;gap:10px"><span class="eb">Biểu quyết trực tiếp</span><h2>${esc(sl.title)}</h2></div>${hud(sl)}</div>
+  <div style="display:flex;flex-direction:column;gap:16px">${sl.opts.map((o,k)=>`<div class="pbar"><span>${esc(o)}</span><span class="b"><i style="width:${pct(c[k],tot)}%;background:${c[k]&&c[k]===mx?'#F2B705':'#0F7C8C'}"></i></span><span class="v">${c[k]}</span></div>`).join('')}</div></div>`};
+R.cloud=sl=>{const w=sl.result.words||[],mx=w.length?w[0].c:1,cols=['#1B2A4A','#0F7C8C','#D9534F','#3E9B5A','#B5649B','#C9820A'];
+  return `<div class="sl"><div style="display:flex;gap:24px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;gap:10px"><span class="eb">Mây từ khoá</span><h2>${esc(sl.title)}</h2></div>${hud(sl)}</div>
+  <div class="cloud">${w.length?w.map((x,i)=>`<span style="font-size:${Math.round(22+50*x.c/mx)}px;color:${cols[i%cols.length]}" title="${x.c} bạn">${esc(x.w)}</span>`).join(''):'<p class="lead">Các từ học sinh gửi sẽ hiện ở đây.</p>'}</div></div>`};
+R.match=sl=>{const res=sl.result,rv=sl.reveal,n=res.n||1;return `<div class="sl"><div style="display:flex;gap:24px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;gap:10px"><span class="eb">Ghép đôi${rv?` · ${res.full} bạn ghép đúng hết · trung bình ${res.avg||0}%`:''}</span><h2>${esc(sl.title)}</h2></div>${hud(sl)}</div>
+  ${rv?`<div style="display:flex;flex-direction:column;gap:10px">${sl.pairs.map((p,i)=>`<div class="chip ok"><b>${esc(p[0])}</b><span>→</span><span>${esc(p[1])}</span><span class="pc">${pct(res.per[i],n)}%</span></div>`).join('')}</div>`
+  :`<div class="cols2"><div style="display:flex;flex-direction:column;gap:10px">${sl.left.map((x,i)=>`<div class="chip"><span class="k">${i+1}</span>${esc(x)}</div>`).join('')}</div><div style="display:flex;flex-direction:column;gap:10px">${sl.right.map((x,i)=>`<div class="chip"><span class="k">${H.LET[i]}</span>${esc(x.text)}</div>`).join('')}</div></div>`}</div>`};
+R.order=sl=>{const res=sl.result,rv=sl.reveal,n=res.n||1;return `<div class="sl"><div style="display:flex;gap:24px;align-items:flex-start"><div style="flex:1;display:flex;flex-direction:column;gap:10px"><span class="eb">Sắp xếp${rv?` · ${res.full} bạn xếp đúng hết · trung bình ${res.avg||0}%`:''}</span><h2>${esc(sl.title)}</h2></div>${hud(sl)}</div>
+  <div style="display:flex;flex-direction:column;gap:10px">${rv?sl.itemsKey.map((x,i)=>`<div class="chip ok"><span class="k">${i+1}</span>${esc(x)}<span class="pc">${pct(res.per[i],n)}%</span></div>`).join(''):sl.items.map(x=>`<div class="chip">${esc(x.text)}</div>`).join('')}</div></div>`};
+R.wheel=sl=>{const names=S.students.map(s=>s.name),w=sl.wheel;let rot=0;
+  if(w){const k=S.students.findIndex(s=>s.id===w.sid);if(k>=0)rot=360*(5+w.seq)-(k+0.5)/names.length*360}
+  return `<div class="sl dark"><span class="eb">Vòng quay gọi tên · ${names.length} bạn</span><h2>${esc(sl.title)}</h2><div class="wheelwrap"><div id="wheelBox">${names.length?H.wheelSVG(names,spinShown[sl.id]===(w&&w.seq)?rot:(rot-0)):'<p class="lead">Chưa có học sinh nào vào lớp.</p>'}</div>
+  <div id="winBox">${w?`<div class="lead">Mời bạn</div><div class="winner" id="winName" style="opacity:0">${esc(w.name)}</div>`:'<p class="lead">Bấm <b>Quay</b> (hoặc phím Enter) ở cột bên phải để gọi tên.</p>'}</div></div></div>`};
+R.board=()=>{const r=S.rank.slice(0,10);return `<div class="sl dark"><span class="eb">Bảng xếp hạng · ${esc(S.session.lesson.title)}</span><h2>Ai đang dẫn đầu?</h2><div class="lb">${r.length?r.map((x,i)=>`<div class="lbr"><span class="r">#${i+1}</span><span>${esc(x.name)}</span><span class="p">${H.vn(x.pts)}</span></div>`).join(''):'<p class="lead">Chưa có điểm. Điểm có sau các câu trắc nghiệm, đúng/sai, ghép đôi, sắp xếp.</p>'}</div></div>`};
+function stageHTML(){const ses=S.session;if(boardOn)return R.board();if(ses.slide<0||!S.slide)return R.lobby();return (R[S.slide.type]||R.text)(S.slide)}
+function renderPresent(){if(!built||!S.session)return;const ses=S.session;
+  $('#ltitle').textContent=ses.lesson.title;
+  const sel=$('#sel'),opts=['<option value="-1">0. Sảnh chờ (mã QR)</option>',...S.slides.map((s,i)=>`<option value="${i}">${i+1}. ${esc(T[s.type].n)}${s.title?': '+esc(s.title.slice(0,40)):''}</option>`)].join('');
+  if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts}sel.value=ses.slide;
+  $('#prev').disabled=ses.slide<=-1;$('#next').disabled=ses.slide>=ses.lesson.n-1;$('#board').classList.toggle('on',boardOn);
+  const key=ses.slide+':'+ses.shown;if(key!==lastSlideKey){lastSlideKey=key;shownLocal=Date.now()}
+  const h=stageHTML();if(h!==lastStage){lastStage=h;$('#stage').innerHTML=h;afterStage()}
+  const sl=S.slide;$('#notes').innerHTML=sl&&sl.note?`<b>Ghi chú:</b> ${esc(sl.note)}`:`<span class="muted">Phím tắt: ← → chuyển slide · Enter công bố đáp án / quay · B bảng xếp hạng · Q mã QR · F chiếu</span>`;
+  renderCtl();renderSide();tick()}
+function afterStage(){const sl=S.slide;if(!sl||boardOn||sl.type!=='wheel'||!sl.wheel)return;const w=sl.wheel,g=document.querySelector('.wheelrot'),nm=$('#winName');if(!g)return;
+  if(spinShown[sl.id]===w.seq){if(nm)nm.style.opacity=1;return}
+  const target=g.style.transform;g.style.transition='none';g.style.transform='rotate(0deg)';void g.getBoundingClientRect();g.style.transition='';
+  requestAnimationFrame(()=>{g.style.transform=target});let n=0;const tk=setInterval(()=>{H.beep(500+(n++%2)*120,.05,.08);if(n>18)clearInterval(tk)},170);
+  setTimeout(()=>{spinShown[sl.id]=w.seq;if(nm)nm.style.opacity=1;H.beep(880,.2);setTimeout(()=>H.beep(1320,.35),180)},3300)}
+function renderCtl(){const sl=S.slide,c=$('#ctl');let h='<h3>Hoạt động</h3>';
+  if(!sl){h+=`<div>Sảnh chờ: chiếu mã QR để học sinh vào lớp.</div><button class="cb pri big" id="startBtn"${S.session.lesson.n?'':' disabled'}>Bắt đầu bài giảng →</button>`}
+  else if(sl.type==='image'||sl.type==='text')h+='<div class="muted small">Slide trình chiếu. Dùng ◀ ▶ hoặc phím mũi tên để chuyển.</div>';
+  else if(sl.type==='wheel')h+=`<button class="cb pri big" id="spinBtn"${S.students.length?'':' disabled'}>Quay</button><div class="small muted">Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp.</div>`;
+  else{const done=sl.result.n,n=S.students.length,scored=T[sl.type].scored;
+    h+=`<div><b>${done}/${n}</b> bạn đã trả lời</div>`;
+    if(scored||sl.type==='poll'||sl.type==='cloud')h+=`<button class="cb ${sl.reveal?'':'pri'} big" id="revealBtn">${sl.reveal?'Ẩn kết quả, mở lại câu hỏi':(scored?'Công bố đáp án':'Khoá câu trả lời')}</button>`;
+    h+='<button class="cb" id="resetBtn">Làm lại câu này (xoá câu trả lời)</button>'}
+  if(c.dataset.h!==h){c.innerHTML=h;c.dataset.h=h;
+    const sb=$('#startBtn');if(sb)sb.onclick=()=>go(0);
+    const rb=$('#revealBtn');if(rb)rb.onclick=()=>act('reveal',{v:!S.slide.reveal});
+    const sp=$('#spinBtn');if(sp)sp.onclick=()=>act('spin');
+    const rs=$('#resetBtn');if(rs)twoStep(rs,()=>act('resetSlide'),'Bấm lần nữa để xoá')}}
+function renderSide(){const st=S.students,on=st.filter(s=>s.online).length,sl=S.slide,ask=sl&&['quiz','tf','poll','cloud','match','order'].includes(sl.type);
+  $('#scount').textContent=`${st.length} vào lớp · ${on} trực tuyến`;
+  const sh=st.length?st.map(s=>{let t=H.hhmm(s.joined),cls='';if(ask){if(s.answered){t='✓ đã trả lời';cls='ok';if(s.ok===false){t=s.frac>0?`đúng ${Math.round(s.frac*100)}%`:'✕ sai';cls='no'}}else t='chưa trả lời'}
+    return `<div class="stu"><span class="d${s.online?' on':''}" title="${s.online?'Đang kết nối':'Mất kết nối'}"></span><span class="nm" title="${esc(s.name)}">${esc(s.name)}</span><span class="s ${cls}">${esc(t)}</span><button class="ib" data-kick="${s.id}" aria-label="Xoá ${esc(s.name)}">✕</button></div>`}).join('')
+    :'<p class="muted small" style="margin:0">Chưa có học sinh. Chiếu sảnh chờ hoặc bấm “Mã QR vào lớp”.</p>';
+  const sl2=$('#slist');if(sl2.dataset.h!==sh){sl2.innerHTML=sh;sl2.dataset.h=sh}
+  const rk=S.rank.slice(0,10).map((r,i)=>`<div class="rk"><span class="num muted">${i+1}</span><span>${esc(r.name)}</span><span class="p">${H.vn(r.pts)}</span></div>`).join('')||'<p class="muted small" style="margin:0">Chưa có điểm.</p>';
+  if($('#rank').dataset.h!==rk){$('#rank').innerHTML=rk;$('#rank').dataset.h=rk}
+  paintNet('#netWarn');
+  $('#urls').innerHTML=S.urls.length?S.urls.map(esc).join('<br>'):'<span style="color:var(--bad)">Laptop chưa vào Wi-Fi nào.</span>';
+  if(document.activeElement!==$('#ssid')&&!$('#ssid').value)$('#ssid').value=S.wifi.ssid||'';
+  if(document.activeElement!==$('#wpass')&&!$('#wpass').value)$('#wpass').value=S.wifi.pass||''}
+function tick(){if(view!=='pr'||!S||!S.session)return;const c=$('#clock');if(c)c.textContent=H.mmss(Date.now()+off-S.session.started);
+  const sl=S.slide,r=$('#tring');if(sl&&r&&!sl.reveal){const left=sl.limit-(Date.now()-shownLocal),f=Math.max(0,left/sl.limit);
+    r.innerHTML=H.ring(f,left<5000?'#D9534F':'#0F7C8C','#E7EBE4')+`<span>${left>0?Math.ceil(left/1000):'0'}</span>`;
+    const rb=$('#revealBtn');if(rb&&left<=0&&!rb.dataset.flash){rb.dataset.flash=1;rb.textContent='Hết giờ · Công bố đáp án';H.beep(660,.4)}}}
+setInterval(tick,250);
+
+(async()=>{if(await checkPin(pin))return boot();if(pin&&await checkPin('')){pin='';return boot()}pinView(pin?'Mã PIN chưa đúng.':'')})();
+})();
+</script>
+</body>
+</html>

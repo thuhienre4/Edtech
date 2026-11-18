@@ -1,0 +1,122 @@
+{
+ "format": "lophoc-1",
+ "id": "mau24h01",
+ "title": "Bài mẫu: Làm chủ 24 giờ của bạn",
+ "author": "Bài mẫu",
+ "subject": "Kỹ năng sống",
+ "updated": 1793664000000,
+ "slides": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "Làm chủ 24 giờ của bạn",
+   "text": "Ai cũng có 1.440 phút mỗi ngày.\nKhác nhau là cách mình dùng chúng.",
+   "note": "Bài mẫu: xem cách soạn từng loại slide, rồi bấm \"Nhân bản\" để làm bài của riêng mình."
+  },
+  {
+   "id": "s02",
+   "type": "poll",
+   "title": "Cuối ngày, bạn thường cảm thấy thế nào?",
+   "opts": [
+    "Làm được nhiều việc, thấy hài lòng",
+    "Bận rộn nhưng không rõ đã làm được gì",
+    "Lãng phí nhiều thời gian vào điện thoại",
+    "Mệt mỏi và thiếu ngủ"
+   ],
+   "note": "Hỏi 1–2 bạn chọn phương án phổ biến nhất: vì sao?"
+  },
+  {
+   "id": "s03",
+   "type": "cloud",
+   "title": "Một từ mô tả thứ lấy nhiều thời gian nhất của bạn mỗi ngày?",
+   "note": "Từ nào được nhiều bạn gõ sẽ to hơn trên màn chiếu."
+  },
+  {
+   "id": "s04",
+   "type": "text",
+   "title": "Ma trận Eisenhower",
+   "text": "Làm ngay: quan trọng và khẩn cấp\nLên lịch: quan trọng, chưa khẩn cấp\nLàm nhanh hoặc nhờ người khác: khẩn cấp, ít quan trọng\nLoại bỏ: không quan trọng, không khẩn cấp"
+  },
+  {
+   "id": "s05",
+   "type": "quiz",
+   "title": "\"Ôn thi cho kỳ thi tháng sau\" thuộc ô nào của ma trận?",
+   "opts": [
+    "Làm ngay",
+    "Lên lịch",
+    "Làm nhanh / nhờ người khác",
+    "Loại bỏ"
+   ],
+   "ans": 1,
+   "time": 20
+  },
+  {
+   "id": "s06",
+   "type": "tf",
+   "title": "Học sinh 13–18 tuổi được khuyến nghị ngủ 8–10 giờ mỗi đêm.",
+   "ans": 0,
+   "time": 15,
+   "note": "Nguồn: Viện Hàn lâm Y học Giấc ngủ Hoa Kỳ (AASM), 2016."
+  },
+  {
+   "id": "s07",
+   "type": "quiz",
+   "title": "Kỹ thuật Pomodoro cơ bản gồm những gì?",
+   "opts": [
+    "Làm 60 phút, nghỉ 30 phút",
+    "Làm 25 phút, nghỉ 5 phút",
+    "Làm 10 phút, nghỉ 10 phút",
+    "Làm liên tục đến khi xong"
+   ],
+   "ans": 1,
+   "time": 20
+  },
+  {
+   "id": "s08",
+   "type": "match",
+   "title": "Nối mỗi nguyên tắc với ý nghĩa của nó",
+   "pairs": [
+    [
+     "Quy tắc 2 phút",
+     "Việc dưới 2 phút thì làm ngay"
+    ],
+    [
+     "Ăn con ếch",
+     "Làm việc khó nhất đầu tiên"
+    ],
+    [
+     "Pareto 80/20",
+     "Ít việc thường tạo ra phần lớn kết quả"
+    ],
+    [
+     "Định luật Parkinson",
+     "Việc kéo dài theo thời gian cho phép"
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "type": "order",
+   "title": "Sắp xếp các bước lập kế hoạch cho một buổi tự học",
+   "items": [
+    "Liệt kê các việc cần làm",
+    "Chọn việc quan trọng nhất",
+    "Chia thời gian theo khối 25 phút",
+    "Tắt thông báo và bắt đầu",
+    "Đánh dấu việc đã xong"
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "wheel",
+   "title": "Ai sẽ chia sẻ cam kết của mình?",
+   "note": "Bấm Quay để gọi ngẫu nhiên một bạn. Bạn đã được gọi sẽ không bị gọi lại cho đến khi hết lượt cả lớp."
+  },
+  {
+   "id": "s11",
+   "type": "text",
+   "title": "Bài về nhà",
+   "text": "Ghi nhật ký thời gian 3 ngày: trưa, chiều, tối\nMỗi buổi tự học: làm \"con ếch\" đầu tiên\nBuổi sau: mang nhật ký đến lớp"
+  }
+ ]
+}

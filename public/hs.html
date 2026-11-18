@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp học chung</title>
+<style>
+/* Bố cục: một cột cho điện thoại; thanh trên có tên, điểm và hạng; mỗi slide là một thẻ */
+:root{
+  --bg:#F1F4EF; --surface:#FFFFFF; --surface2:#F6F8F4; --fg:#16202A; --muted:#55616C; --line:#D5DBD2;
+  --night:#1B2A4A; --sun:#F2B705; --accent:#0F7C8C; --ok:#2C7A4B; --ok-soft:#DDF1E3; --bad:#C2412D; --bad-soft:#FBE3DE;
+  --display:"Avenir Next","Segoe UI","Helvetica Neue",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --num:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0F1519; --surface:#172027; --surface2:#1D2830; --fg:#E7ECEF; --muted:#9BA8B2; --line:#2B3842;
+  --accent:#4FC1CF; --ok:#62C98A; --ok-soft:#173A27; --bad:#F2846F; --bad-soft:#3D1F1A; color-scheme:dark }}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:16px;line-height:1.5;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a,input,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:28px;font-weight:800}h2{font-size:22px;font-weight:800}
+p{margin:0}.muted{color:var(--muted)}.small{font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--night);color:#F4F6F1;margin-left:calc(-1*max(14px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(14px,env(safe-area-inset-right,0px)));
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;font-size:14px}
+.bar .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.dot{width:10px;height:10px;border-radius:50%;background:#F2846F;flex:none}.dot.on{background:#62C98A}
+.pts{font-family:var(--num);background:rgba(242,183,5,.18);color:var(--sun);border-radius:999px;padding:2px 10px;font-weight:700;white-space:nowrap}
+main{max-width:560px;margin:0 auto;padding-top:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-family:var(--num);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.btn{border:2px solid var(--fg);background:var(--surface);border-radius:12px;padding:14px 16px;min-height:52px;font-weight:700;font-size:17px}
+.btn.pri{background:var(--fg);color:var(--bg)}.btn:disabled{opacity:.45;cursor:default}
+input[type=text]{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;font-size:18px;width:100%}
+input:focus{border-color:var(--accent);outline:none}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+.slimg{width:100%;border-radius:12px;display:block;background:#000}
+.bul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:17px}
+.qtimer{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.qtimer i{display:block;height:100%;background:var(--accent)}.qtimer.low i{background:var(--bad)}
+.tiles{display:grid;gap:10px}
+.tile{border:0;border-radius:14px;background:var(--tc);color:#fff;min-height:62px;padding:12px 16px;font-size:17px;font-weight:700;text-align:left;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);display:flex;gap:10px;align-items:center}
+.tile .k{font-family:var(--num);border:1.5px solid rgba(255,255,255,.6);border-radius:6px;padding:0 6px;font-size:13px;flex:none}
+.tile.dim{opacity:.35}.tile.pick{outline:4px solid var(--fg);outline-offset:2px;opacity:1}.tile.right{outline:4px solid var(--ok);outline-offset:2px;opacity:1}.tile.wrong{outline:4px solid var(--bad);outline-offset:2px}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 16px;text-align:left;font-size:17px;font-weight:600;display:flex;gap:10px;align-items:center}
+.opt.sel{border-color:var(--accent)}.opt .ck{margin-left:auto;color:var(--accent);font-weight:800}
+.fb{border-radius:14px;padding:12px 14px;font-weight:700}.fb.ok{background:var(--ok-soft);color:var(--ok)}.fb.bad{background:var(--bad-soft);color:var(--bad)}.fb.wait{background:var(--surface2)}
+.pr{display:grid;grid-template-columns:1fr 40px;gap:4px 10px;align-items:center;font-size:14px}
+.pr .b{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pr .b i{display:block;height:100%;background:var(--accent)}
+.pr .n{text-align:right;font-family:var(--num)}
+.mrow{display:grid;grid-template-columns:1fr;gap:6px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.mrow b{font-size:16px}
+.mrow select{border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);font-size:16px;width:100%}
+.mrow.ok{border-color:var(--ok);background:var(--ok-soft)}.mrow.no{border-color:var(--bad);background:var(--bad-soft)}
+.orow{display:grid;grid-template-columns:30px minmax(0,1fr) 44px 44px;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.orow .n{font-family:var(--num);font-weight:700;color:var(--muted);text-align:center}
+.orow button{border:1px solid var(--line);background:var(--surface2);border-radius:10px;height:40px;font-size:18px;font-weight:700}
+.orow.ok{border-color:var(--ok);background:var(--ok-soft)}.orow.no{border-color:var(--bad);background:var(--bad-soft)}
+.words{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.words span{font-family:var(--display);font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td{padding:6px 4px;border-bottom:1px solid var(--line)}td.r{text-align:right}tr.me td{font-weight:800;color:var(--accent)}
+.winner{font-family:var(--display);font-size:34px;font-weight:800;text-align:center}
+.spin{width:64px;height:64px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--accent);animation:sp 1s linear infinite;align-self:center}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.net{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#3A2A16;color:#FCE9D2;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));font-size:14px;text-align:center}
+.net.sync{background:#173A27;color:#DDF1E3}
+body.hasnet main{padding-bottom:80px}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" hidden><span class="dot" id="dot"></span><span class="nm" id="nm"></span><span class="pts" id="pts"></span></div>
+<main id="main"></main>
+<div class="net" id="net" hidden aria-live="polite"></div>
+<script src="/common.js"></script>
+<script>
+(function(){
+const H=window.LH,esc=H.esc,$=s=>document.querySelector(s),main=$('#main');
+let token=H.get('lhc-token'),S=null,off=0,conn=null,online=false,downSince=Date.now(),fails=0,mounted='';
+const cid=H.get('lhc-cid')||(()=>{const c=H.uid()+Date.now().toString(36);H.put('lhc-cid',c);return c})();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#16202A;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw';document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
+
+/* ---------- Hàng đợi câu trả lời: lưu trên máy, tự gửi lại khi mạng chập chờn ---------- */
+const Q={list:(()=>{try{return JSON.parse(H.get('lhc-outbox'))||[]}catch(e){return[]}})(),busy:false};
+const saveQ=()=>H.put('lhc-outbox',JSON.stringify(Q.list));
+function answer(slide,v,cms){Q.list=Q.list.filter(i=>i.slide!==slide);Q.list.push({op:H.uid()+Date.now().toString(36),slide,v,cms:cms||0});saveQ();flush();net();refresh()}
+const pending=id=>Q.list.find(i=>i.slide===id);
+async function flush(){if(Q.busy||!Q.list.length||!token)return;Q.busy=true;
+  while(Q.list.length&&token){const it=Q.list[0];
+    try{await H.post('/api/s',{token,type:'answer',op:it.op,slide:it.slide,v:it.v,cms:it.cms},8000);Q.list.shift();saveQ();fails=0}
+    catch(e){if(e.status===401){Q.list=[];saveQ();break}if(e.status&&e.status<500){Q.list.shift();saveQ();toast(e.message);continue}fails++;break}}
+  Q.busy=false;net();refresh();if(Q.list.length)setTimeout(flush,Math.min(6000,700*2**Math.min(fails,3)))}
+function net(){const n=$('#net'),q=Q.list.length;let msg='',cls='';
+  if(token&&(!online||(q&&fails>0))){const s=Math.round((Date.now()-downSince)/1000);msg=`<b>Mạng yếu</b> · đang kết nối lại${!online&&s>3?` (${s} giây)`:''}…${q?` · ${q} câu trả lời chờ gửi`:''}<br><span style="font-size:12px">Đừng tải lại trang. Câu trả lời đã lưu trên máy và sẽ tự gửi.</span>`}
+  else if(token&&q){msg='Đang gửi câu trả lời…';cls='sync'}
+  n.hidden=!msg;n.className='net '+cls;document.body.classList.toggle('hasnet',!!msg);if(n.dataset.m!==msg){n.dataset.m=msg;n.innerHTML=msg}}
+setInterval(net,1000);
+
+/* ---------- Vào lớp ---------- */
+function joinView(msg){$('#bar').hidden=true;mounted='';
+  const last=($('#jn')&&$('#jn').value)||H.get('lhc-name')||H.get('lophoc-name')||'';
+  main.innerHTML=`<div class="card"><span class="eyebrow">Lớp học · không cần Internet</span><h1>Vào lớp</h1><p class="muted">Nhập họ tên để vào lớp. Bạn được điểm danh tự động.</p>
+    <label for="jn"><b>Họ và tên</b></label><input type="text" id="jn" value="${esc(last)}" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" enterkeyhint="go">
+    <div class="err" id="jerr">${esc(msg||'')}</div><button class="btn pri" id="jgo">Vào lớp</button></div>`;
+  const jn=$('#jn');if(!last)jn.focus();
+  const go=async()=>{const n=jn.value.trim();if(n.length<2){$('#jerr').textContent='Hãy nhập đầy đủ họ tên.';return}$('#jgo').disabled=true;
+    for(let a=1;a<=40;a++){$('#jerr').textContent=a>1?`Mạng yếu, đang thử lại (lần ${a})…`:'Đang vào lớp…';
+      try{const r=await H.post('/api/s',{type:'join',name:n,token,cid},8000);token=r.token;H.put('lhc-token',token);H.put('lhc-name',n);H.beep(880,.12);start();return}
+      catch(e){if(e.status&&e.status<500){$('#jerr').textContent=e.message;$('#jgo').disabled=false;return}await sleep(Math.min(4000,600*a))}}
+    $('#jerr').textContent='Chưa kết nối được. Kiểm tra bạn đã vào đúng Wi-Fi của lớp rồi bấm lại.';$('#jgo').disabled=false};
+  $('#jgo').onclick=go;jn.onkeydown=e=>{if(e.key==='Enter')go()}}
+function start(){if(conn)conn.close();conn=H.connect('/events?token='+encodeURIComponent(token),onState,on=>{if(on&&!online)flush();if(!on&&online)downSince=Date.now();online=on;$('#dot').classList.toggle('on',on);net()});flush()}
+
+function onState(st){off=st.now-Date.now();const prev=S;S=st;
+  if(!st.session){$('#bar').hidden=true;mounted='wait';main.innerHTML='<div class="card"><span class="eyebrow">Lớp học</span><h2>Chờ thầy cô mở lớp</h2><p class="muted">Màn hình tự vào lớp khi thầy cô bấm “Dạy bài này”.</p><div class="spin"></div></div>';return}
+  if(!st.me){if(token&&prev&&prev.me){toast('Thầy cô đã bắt đầu buổi học mới. Hãy vào lại.')}if(conn&&token){conn.close();conn=null;H.put('lhc-token',null);token=null;Q.list=[];saveQ()}if(mounted!=='join'){joinView();mounted='join'}if(!conn)conn=H.connect('/events',onState,()=>{});return}
+  $('#bar').hidden=false;$('#nm').textContent=st.me.name;$('#pts').textContent=st.me.pts!=null?`${H.vn(st.me.pts)} điểm · #${st.me.rank}`:'';
+  refresh()}
+
+/* ---------- Dựng slide ---------- */
+const V={};
+function refresh(){if(!S||!S.me)return;const sl=S.slide,key=sl?sl.id+':'+S.session.shown:'lobby';
+  if(key!==mounted){mounted=key;main.innerHTML='<div id="sv" style="display:flex;flex-direction:column;gap:14px"></div>';window.scrollTo(0,0);V.k=null}
+  const box=$('#sv');if(!box)return;
+  if(!sl){if(V.k!=='lobby'){V.k='lobby';box.innerHTML=`<div class="card"><span class="eyebrow">${esc(S.session.lesson.title)}</span><h2>Bạn đã vào lớp</h2><p>Chào <b>${esc(S.me.name)}</b>! Màn hình sẽ tự chuyển theo bài giảng của thầy cô.</p><p class="muted small">Lớp đang có ${S.session.present} bạn.</p></div><div class="card"><b>Học lại ở nhà, không cần mạng</b><p class="small muted">Tải bài này về điện thoại, mở bằng trình duyệt để xem lại slide và làm bài. Kết quả tự gửi cho thầy cô khi em vào lại Wi-Fi lớp.</p><a class="btn" href="/api/selfstudy?id=${encodeURIComponent(S.session.lesson.id)}" download style="text-align:center;text-decoration:none">Tải bài này để tự học</a></div>`}return}
+  (V[sl.type]||V.text)(box,sl)}
+const head=sl=>`<span class="eyebrow">${esc(H.TYPES[sl.type].n)} · slide ${S.session.slide+1}/${S.session.lesson.n}</span>${sl.title?`<h2>${esc(sl.title)}</h2>`:''}${sl.img?`<img class="slimg" src="${sl.img}" alt="" loading="lazy">`:''}`;
+function setOnce(box,key,html,bind){if(V.k===key)return false;V.k=key;box.innerHTML=html;bind&&bind();return true}
+function topTable(){const t=S.top||[];return t.length?`<div class="card"><h3>Bảng xếp hạng</h3><table>${t.map((r,i)=>`<tr class="${r.id===S.me.id?'me':''}"><td>${i+1}</td><td>${esc(r.name)}</td><td class="r">${H.vn(r.pts)}</td></tr>`).join('')}</table>${S.me.rank>5?`<p class="small muted">Bạn đang hạng ${S.me.rank}/${S.me.of}.</p>`:''}</div>`:''}
+
+V.image=(box,sl)=>setOnce(box,'img'+sl.img+sl.title,`<div class="card" style="padding:10px">${sl.img?`<img class="slimg" src="${sl.img}" alt="${esc(sl.title||'Slide bài giảng')}">`:''}${sl.title?`<p style="padding:4px 6px"><b>${esc(sl.title)}</b></p>`:''}</div><p class="small muted" style="text-align:center">Slide ${S.session.slide+1}/${S.session.lesson.n} · xoay ngang điện thoại để xem to hơn</p>`);
+V.text=(box,sl)=>setOnce(box,'txt'+sl.title+sl.text+sl.img,`<div class="card"><span class="eyebrow">Slide ${S.session.slide+1}/${S.session.lesson.n}</span><h2>${esc(sl.title)}</h2><ul class="bul">${H.lines(sl.text).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${sl.img?`<img class="slimg" src="${sl.img}" alt="">`:''}</div>`);
+
+/* đồng hồ câu hỏi đo trên máy học sinh: mạng chậm không bị trừ điểm */
+const shownMap=(()=>{try{return JSON.parse(H.get('lhc-shown'))||{}}catch(e){return{}}})();
+const shownAt=k=>{if(!shownMap[k]){shownMap[k]=Date.now();const ks=Object.keys(shownMap);if(ks.length>60)delete shownMap[ks[0]];H.put('lhc-shown',JSON.stringify(shownMap))}return shownMap[k]};
+const qkey=sl=>sl.id+':'+S.session.shown;
+
+V.quiz=(box,sl)=>{const pend=pending(sl.id),mine=sl.mine,rv=sl.reveal;
+  const state=rv?'rv':(mine?'sent':(pend?'pend':'ask'));
+  setOnce(box,'q'+state,`<div class="card">${head(sl)}</div>${state==='ask'?'<div class="qtimer" id="qt"><i></i></div>':''}<div class="tiles" id="tl">${sl.opts.map((o,k)=>`<button class="tile" data-k="${k}" style="--tc:${H.TILE[k]}"><span class="k">${H.LET[k]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="fb"></div><div id="tops"></div>`,
+    ()=>{$('#tl').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||pending(sl.id)||S.slide.mine||S.slide.reveal)return;H.beep(700,.06);answer(sl.id,+b.dataset.k,Date.now()-shownAt(qkey(sl)))};if(state==='ask')shownAt(qkey(sl))});
+  const pick=mine?mine.v:(pend?pend.v:null),tiles=[...document.querySelectorAll('#tl .tile')];
+  tiles.forEach(t=>{const k=+t.dataset.k;t.disabled=state!=='ask';t.className='tile';
+    if(rv){const a=sl.result.ans;if(k===a)t.classList.add('right');else if(k===pick)t.classList.add('wrong');else t.classList.add('dim')}
+    else if(pick!=null){if(k===pick)t.classList.add('pick');else t.classList.add('dim')}});
+  const fb=$('#fb');let h='';
+  if(rv){if(!mine)h='<div class="fb bad">Bạn chưa trả lời câu này.</div>';else h=mine.ok?`<div class="fb ok">Chính xác! +${mine.pts} điểm</div>`:`<div class="fb bad">${pick===-1?'Hết giờ.':'Chưa đúng.'} Đáp án: ${esc(sl.opts[sl.result.ans])}</div>`}
+  else if(pend)h='<div class="fb wait">Đã chọn. Đang gửi… Thời gian đã được ghi lại, mạng chậm không bị trừ điểm.</div>';
+  else if(mine)h=`<div class="fb wait">${pick===-1?'Hết giờ.':'Đã gửi câu trả lời.'} Chờ thầy cô công bố đáp án.</div>`;
+  if(fb.dataset.h!==h){fb.dataset.h=h;fb.innerHTML=h}
+  const tp=rv?topTable():'';if($('#tops').dataset.h!==tp){$('#tops').dataset.h=tp;$('#tops').innerHTML=tp}};
+V.tf=V.quiz;
+function bars(sl){const c=sl.result&&sl.result.counts;if(!c)return'';const tot=c.reduce((a,b)=>a+b,0)||1;return `<div class="card"><h3>Cả lớp đang chọn</h3>${sl.opts.map((o,k)=>`<div class="pr"><span>${esc(o)}</span><span class="n">${c[k]}</span><span class="b"><i style="width:${c[k]/tot*100}%"></i></span></div>`).join('')}</div>`}
+V.poll=(box,sl)=>{setOnce(box,'p'+sl.reveal,`<div class="card">${head(sl)}<div style="display:flex;flex-direction:column;gap:10px" id="po">${sl.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}<span class="ck"></span></button>`).join('')}</div><p class="small muted" id="ph"></p></div><div id="res"></div>`,
+    ()=>{$('#po').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||S.slide.reveal)return;H.beep(700,.06);answer(sl.id,+b.dataset.k)}});
+  const pend=pending(sl.id),v=pend?pend.v:(sl.mine?sl.mine.v:null);
+  document.querySelectorAll('#po .opt').forEach(b=>{const s=+b.dataset.k===v;b.classList.toggle('sel',s);b.querySelector('.ck').textContent=s?'✓':'';b.disabled=sl.reveal});
+  $('#ph').textContent=sl.reveal?'Thầy cô đã khoá biểu quyết.':(v!=null?(pend?'Đang gửi…':'Đã chọn. Bạn có thể đổi ý.'):'Chạm để chọn.');
+  const r=bars(sl);if($('#res').dataset.h!==r){$('#res').dataset.h=r;$('#res').innerHTML=r}};
+function wordsHTML(sl){const w=sl.result&&sl.result.words;if(!w||!w.length)return'';const mx=w[0].c;return `<div class="card"><h3>Từ khoá của cả lớp</h3><div class="words">${w.slice(0,30).map(x=>`<span style="font-size:${Math.round(14+20*x.c/mx)}px">${esc(x.w)}</span>`).join('')}</div></div>`}
+V.cloud=(box,sl)=>{const mine=sl.mine?sl.mine.v:[];setOnce(box,'c'+sl.reveal,`<div class="card">${head(sl)}
+    ${sl.reveal?'<p class="muted small">Thầy cô đã khoá câu trả lời.</p>':`<p class="small muted">Gõ tối đa 3 từ hoặc cụm từ ngắn.</p>${[0,1,2].map(i=>`<input type="text" id="w${i}" maxlength="30" placeholder="Từ ${i+1}${i?' (không bắt buộc)':''}" value="${esc(mine[i]||'')}">`).join('')}<button class="btn pri" id="ws">Gửi</button><p class="small muted" id="wh"></p>`}</div><div id="res"></div>`,
+    ()=>{const b=$('#ws');if(b)b.onclick=()=>{const ws=[0,1,2].map(i=>$('#w'+i).value.trim()).filter(Boolean);if(!ws.length){$('#wh').textContent='Hãy nhập ít nhất một từ.';$('#w0').focus();return}H.beep(700,.06);answer(sl.id,ws)}});
+  const wh=$('#wh');if(wh&&!wh.textContent.startsWith('Hãy'))wh.textContent=pending(sl.id)?'Đang gửi…':(sl.mine?'Đã gửi ✓ Bạn có thể sửa và gửi lại.':'');
+  const r=wordsHTML(sl);if($('#res').dataset.h!==r){$('#res').dataset.h=r;$('#res').innerHTML=r}};
+V.match=(box,sl)=>{const pend=pending(sl.id),mine=sl.mine,rv=sl.reveal,state=rv?'rv':(mine?'sent':(pend?'pend':'ask'));
+  const chosen=mine?mine.v:(pend?pend.v:null);
+  setOnce(box,'m'+state,`<div class="card">${head(sl)}<p class="small muted">${state==='ask'?'Chọn vế phải phù hợp cho từng ý, mỗi lựa chọn chỉ dùng một lần.':''}</p>
+    <div style="display:flex;flex-direction:column;gap:8px">${sl.left.map((l,i)=>{const v=chosen?chosen[i]:'';const okc=rv&&chosen?(v===i?' ok':' no'):'';
+      return `<div class="mrow${okc}"><b>${i+1}. ${esc(l)}</b>${state==='ask'?`<select data-i="${i}" aria-label="Ghép với ý ${i+1}"><option value="">— chọn —</option>${sl.right.map(r=>`<option value="${r.k}">${esc(r.text)}</option>`).join('')}</select>`
+        :`<span>→ ${esc(chosen?(sl.right.find(r=>r.k===v)||{}).text||'':'(chưa trả lời)')}</span>${rv&&chosen&&v!==i?`<span class="small"><b>Đúng:</b> ${esc(sl.result.pairs[i][1])}</span>`:''}`}</div>`}).join('')}</div>
+    ${state==='ask'?'<div class="err" id="me"></div><button class="btn pri" id="ms">Gửi bài ghép</button>':''}</div><div id="fb"></div><div id="tops"></div>`,
+    ()=>{const b=$('#ms');if(b)b.onclick=()=>{const v=[...document.querySelectorAll('.mrow select')].map(s=>s.value===''?null:+s.value);
+      if(v.some(x=>x===null)){$('#me').textContent='Hãy chọn đủ cho tất cả các ý.';return}if(new Set(v).size!==v.length){$('#me').textContent='Mỗi lựa chọn bên phải chỉ được dùng một lần.';return}H.beep(700,.06);answer(sl.id,v)};
+      document.querySelectorAll('.mrow select').forEach(s=>s.onchange=()=>{const m=$('#me');if(m)m.textContent=''})});
+  scoreFeedback(sl,pend,mine,rv)};
+function scoreFeedback(sl,pend,mine,rv){const fb=$('#fb');let h='';
+  if(rv){h=!mine?'<div class="fb bad">Bạn chưa gửi bài.</div>':mine.ok?`<div class="fb ok">Chính xác hoàn toàn! +${mine.pts} điểm</div>`:`<div class="fb ${mine.frac>0?'wait':'bad'}">Đúng ${Math.round(mine.frac*100)}% · +${mine.pts} điểm</div>`}
+  else if(pend)h='<div class="fb wait">Đang gửi…</div>';else if(mine)h='<div class="fb wait">Đã gửi. Chờ thầy cô công bố đáp án.</div>';
+  if(fb&&fb.dataset.h!==h){fb.dataset.h=h;fb.innerHTML=h}
+  const t=$('#tops'),tp=rv?topTable():'';if(t&&t.dataset.h!==tp){t.dataset.h=tp;t.innerHTML=tp}}
+let orderDraft={};
+V.order=(box,sl)=>{const pend=pending(sl.id),mine=sl.mine,rv=sl.reveal,state=rv?'rv':(mine?'sent':(pend?'pend':'ask'));
+  const byK=k=>(sl.items.find(x=>x.k===k)||{}).text||'';
+  if(!orderDraft[sl.id])orderDraft[sl.id]=sl.items.map(x=>x.k);
+  const draw=()=>{const cur=state==='ask'?orderDraft[sl.id]:(mine?mine.v:(pend?pend.v:orderDraft[sl.id]));
+    $('#ol').innerHTML=cur.map((k,i)=>{const okc=rv&&mine?(k===i?' ok':' no'):'';return `<div class="orow${okc}"><span class="n">${i+1}</span><span>${esc(byK(k))}${rv&&mine&&k!==i?`<br><span class="small"><b>Đúng:</b> ${esc(sl.result.items[i])}</span>`:''}</span>${state==='ask'?`<button data-u="${i}" aria-label="Chuyển lên"${i===0?' disabled':''}>↑</button><button data-d="${i}" aria-label="Chuyển xuống"${i===cur.length-1?' disabled':''}>↓</button>`:'<span></span><span></span>'}</div>`}).join('')};
+  if(setOnce(box,'o'+state,`<div class="card">${head(sl)}<p class="small muted">${state==='ask'?'Dùng ↑ ↓ để xếp các ý theo đúng thứ tự, rồi bấm Gửi.':''}</p><div id="ol" style="display:flex;flex-direction:column;gap:8px"></div>${state==='ask'?'<button class="btn pri" id="os">Gửi thứ tự</button>':''}</div><div id="fb"></div><div id="tops"></div>`,
+    ()=>{$('#ol').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=orderDraft[sl.id],i=+(b.dataset.u??b.dataset.d),j=b.dataset.u!=null?i-1:i+1;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];draw()};
+      const s=$('#os');if(s)s.onclick=()=>{H.beep(700,.06);answer(sl.id,orderDraft[sl.id].slice())}}))draw();
+  scoreFeedback(sl,pend,mine,rv)};
+V.wheel=(box,sl)=>{const w=sl.wheel,ready=w&&Date.now()+off>=w.at+3300,k='w'+(w?w.seq:0)+(ready?'r':'');
+  if(setOnce(box,k,`<div class="card" style="text-align:center;align-items:center">${head(sl)}${!w?'<p class="muted">Chờ thầy cô quay tên…</p>':ready?`<p class="muted">Mời bạn</p><div class="winner">${esc(w.name)}</div>${w.me?'<div class="fb ok" style="align-self:stretch">Đến lượt bạn!</div>':''}`:'<div class="spin"></div><p class="muted">Đang quay…</p>'}</div>`)&&ready&&w.me){H.beep(880,.2);setTimeout(()=>H.beep(1320,.35),180);try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}}};
+
+setInterval(()=>{if(!S||!S.slide)return;const sl=S.slide;
+  if((sl.type==='quiz'||sl.type==='tf')&&!sl.reveal&&!sl.mine&&!pending(sl.id)){const bar=document.querySelector('#qt i');if(!bar)return;const left=shownAt(qkey(sl))+sl.limit-Date.now();
+    bar.style.width=Math.max(0,left/sl.limit*100)+'%';$('#qt').classList.toggle('low',left<5000);if(left<=0)answer(sl.id,-1,sl.limit)}
+  if(sl.type==='wheel'&&sl.wheel)refresh()},250);
+token?start():(conn=H.connect('/events',onState,on=>{online=on}),joinView());
+})();
+</script>
+</body>
+</html>

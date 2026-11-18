@@ -1,0 +1,9 @@
+{
+ "name": "lophoc-chung",
+ "version": "2.0.0",
+ "private": true,
+ "description": "Lop hoc chung: day hoc qua Wi-Fi lop khong can Internet, tu hoc offline va theo doi tien do",
+ "main": "server.js",
+ "scripts": { "start": "node server.js", "test": "node --test test/run.test.js", "build": "node build.js" },
+ "engines": { "node": ">=22" }
+}

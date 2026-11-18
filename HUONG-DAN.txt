@@ -1,0 +1,67 @@
+LỚP HỌC CHUNG 2.0 – DẠY VÀ HỌC KHÔNG CẦN INTERNET
+===================================================
+
+Một chương trình cho cả thầy cô và học sinh:
+  - Trên lớp: thầy cô chiếu bài, học sinh trả lời trên điện thoại qua Wi-Fi của lớp.
+  - Ở nhà: học sinh tải bài tự học về điện thoại, học và làm bài không cần mạng.
+  - Theo dõi: thầy cô xem tiến độ từng em qua mọi buổi học và bài tự học.
+
+
+1. CÀI ĐẶT (mỗi thầy cô làm một lần)
+-------------------------------------
+  1) Chép cả thư mục LopHocChung vào một chỗ cố định, ví dụ D:\LopHocChung.
+  2) Bấm đúp LopHocChung.exe.
+       - Windows báo "Windows protected your PC": bấm More info → Run anyway.
+       - Tường lửa hỏi: tích Private networks → Allow access.
+  3) Trình duyệt tự mở màn hình giáo viên, có sẵn một BÀI MẪU.
+  4) Giữ cửa sổ đen mở trong suốt giờ học. Đóng nó là tắt chương trình.
+
+  Thư mục tự tạo cạnh chương trình:
+    BaiGiang\   kho bài giảng (file .lophoc)
+    KetQua\     kết quả từng buổi học (file .csv mở bằng Excel) và tiến độ học sinh
+    TuHoc\      bài tự học học sinh gửi về
+
+
+2. DẠY TRÊN LỚP
+---------------
+  - Laptop và điện thoại học sinh vào cùng một Wi-Fi (Wi-Fi trường, bộ phát hoặc điểm phát
+    sóng của điện thoại thầy cô). Không cần Internet.
+  - Bấm "Dạy bài này" → chiếu Sảnh chờ có mã QR → học sinh quét mã, nhập họ tên là vào lớp.
+  - Dùng ◀ ▶ (hoặc phím mũi tên) chuyển slide; Enter để công bố đáp án; B bảng xếp hạng;
+    Q mã QR; F chiếu toàn màn hình.
+  - Bấm "Kết thúc buổi học": kết quả lưu vào KetQua và cập nhật Tiến độ học sinh.
+  - Nếu điện thoại không vào được: bấm "Sửa lỗi kết nối" trên màn hình giáo viên và chọn
+    Có / Yes khi Windows hỏi.
+
+  Mở màn hình giáo viên từ máy khác (ví dụ máy tính bảng): dùng địa chỉ học sinh + /gv,
+  nhập mã PIN hiện trong cửa sổ đen.
+
+
+3. CHO HỌC SINH TỰ HỌC Ở NHÀ (không cần mạng)
+---------------------------------------------
+  Cách 1: Trên thẻ bài, bấm "Bài tự học" → được 1 file .html. Gửi file cho học sinh qua Zalo.
+  Cách 2: Khi đang trong lớp, học sinh bấm "Tải bài này để tự học" ngay trên điện thoại.
+
+  Học sinh mở file bằng trình duyệt (Chrome/Safari), nhập họ tên, học từng trang và làm bài.
+  Bài làm tự lưu trên điện thoại. Làm xong:
+    - Kết quả tự gửi cho thầy cô khi điện thoại vào lại Wi-Fi lớp lúc chương trình đang chạy.
+    - Hoặc học sinh bấm "Lưu file kết quả" rồi gửi file qua Zalo; thầy cô mở
+      "Tiến độ học sinh" → "Nhập file kết quả tự học".
+
+
+4. THEO DÕI TIẾN ĐỘ
+-------------------
+  Màn hình giáo viên → "Tiến độ học sinh" (hoặc mở http://localhost/tien-do):
+    - Từng em: tỉ lệ đúng, mức tham gia trả lời, số buổi trên lớp, số bài tự học,
+      tổng điểm, các lần học gần đây và những câu hay sai.
+    - Em có tỉ lệ đúng thấp nhất xếp lên đầu; lọc "Cần giúp đỡ" hoặc "Chưa làm bài tự học".
+    - Theo bài: tỉ lệ đúng của cả lớp và câu nhiều em sai nhất.
+    - "Xuất Excel" để lưu bảng tiến độ.
+  Học sinh được nhận theo họ tên: dặn các em nhập tên giống nhau ở mọi buổi.
+
+
+5. SOẠN BÀI VÀ CHIA SẺ
+----------------------
+  Giống bản trước: "+ Soạn bài mới", thêm ảnh slide xuất từ PowerPoint (File → Export → PNG →
+  All Slides), chèn 9 loại slide/trò chơi. "Xuất file" để gửi bài .lophoc cho đồng nghiệp,
+  "Nhập file bài giảng" để nhận bài. Các file .lophoc của bản cũ dùng được ngay: chép vào BaiGiang.

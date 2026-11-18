@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiến độ học sinh · Lớp học chung</title>
+<style>
+:root{--ink:#16202A;--muted:#5B6672;--line:#DCE2E8;--bg:#F4F6F8;--pri:#2563C9;--ok:#0E8F7F;--bad:#D93A43;--warn:#C9820A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px;background:#1B2A4A;color:#fff}
+.top b{font-size:18px}.sp{flex:1}
+.cb{border:1px solid #C9D3E6;background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+.cb.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi span{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700}.kpi b{display:block;font-size:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+h2{margin:0 0 10px;font-size:19px}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);background:#F8FAFC;cursor:pointer;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:800;font-size:13px}
+.good{background:#DDF5EF;color:#06604F}.mid{background:#FFF3D6;color:#7A5300}.low{background:#FBE3E5;color:#9D1C24}.none{background:#EEF1F4;color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:13px}
+input[type=search]{padding:9px 12px;border-radius:10px;border:1px solid var(--line);min-width:220px;font-size:14px}
+.empty{text-align:center;padding:40px 20px}
+.spark{display:inline-flex;gap:2px;align-items:flex-end;height:22px;vertical-align:middle}.spark i{width:6px;border-radius:2px;background:var(--pri)}.spark i.s{background:var(--warn)}
+</style>
+</head>
+<body>
+<div class="top"><b>Tiến độ học sinh</b><span class="small" style="opacity:.8">Theo dõi qua các buổi học trên lớp và bài tự học</span><span class="sp"></span>
+  <a class="cb" href="/gv">← Màn hình giáo viên</a>
+  <label class="cb">Nhập file kết quả tự học<input type="file" id="imp" accept=".json,application/json" multiple hidden></label>
+  <a class="cb pri" id="csv" href="/api/progress.csv">Xuất Excel</a></div>
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><h2 style="margin:0">Từng học sinh</h2><span class="sp"></span>
+    <input type="search" id="q" placeholder="Tìm theo tên…"><select id="f" class="cb"><option value="">Tất cả</option><option value="low">Cần giúp đỡ (&lt; 50% đúng)</option><option value="noself">Chưa làm bài tự học</option></select></div>
+    <div id="students"></div>
+    <p class="small muted">Sắp xếp: em có tỉ lệ đúng thấp nhất lên đầu để thầy cô ưu tiên hỗ trợ. Học sinh được nhận theo họ tên, nên các em cần nhập tên giống nhau ở mọi buổi.</p></div>
+  <div class="card"><h2>Theo bài học</h2><div id="lessons"></div></div>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pin='';try{pin=sessionStorage.getItem('lhc-pin')||''}catch(e){}
+const pq=()=>pin?'pin='+encodeURIComponent(pin):'';
+$('#csv').href='/api/progress.csv?'+pq();
+const pill=v=>v==null?'<span class="pill none">—</span>':`<span class="pill ${v>=80?'good':v>=50?'mid':'low'}">${v}%</span>`;
+const when=t=>t?new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+let D=null;
+async function load(){const r=await fetch('/api/progress?'+pq(),{cache:'no-store'});if(r.status===403){location.href='/gv';return}D=await r.json();render()}
+function render(){const st=D.students,acc=st.filter(s=>s.accuracy!=null);
+  $('#kpis').innerHTML=[['Học sinh',st.length],['Buổi học / bài tự học đã ghi',D.records],['Tỉ lệ đúng trung bình',acc.length?Math.round(acc.reduce((a,s)=>a+s.accuracy,0)/acc.length)+'%':'—'],
+    ['Cần giúp đỡ (< 50%)',acc.filter(s=>s.accuracy<50).length],['Đã làm bài tự học',st.filter(s=>s.self>0).length]].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${v}</b></div>`).join('');
+  const q=$('#q').value.trim().toLowerCase(),f=$('#f').value;
+  const list=st.filter(s=>(!q||s.name.toLowerCase().includes(q))&&(!f||(f==='low'?s.accuracy!=null&&s.accuracy<50:s.self===0)));
+  $('#students').innerHTML=!st.length?'<div class="empty"><h3>Chưa có dữ liệu</h3><p class="muted">Tiến độ được ghi khi thầy cô bấm “Kết thúc buổi học” hoặc “Sao chép bảng kết quả”, và khi học sinh gửi bài tự học.</p></div>'
+    :`<table><thead><tr><th>Họ và tên</th><th>Tỉ lệ đúng</th><th>Tham gia trả lời</th><th>Buổi trên lớp</th><th>Bài tự học</th><th>Tổng điểm</th><th>Gần nhất</th><th>Các lần học</th><th>Câu hay sai</th></tr></thead><tbody>
+    ${list.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${pill(s.accuracy)}</td><td>${pill(s.participation)}</td><td class="n">${s.classes}</td><td class="n">${s.self||'<span class="pill low">0</span>'}</td>
+      <td class="n">${s.pts.toLocaleString('vi-VN')}</td><td class="small">${when(s.last)}</td>
+      <td><span class="spark" title="Xanh: trên lớp · Cam: tự học">${s.history.map(h=>`<i class="${h.kind==='self'?'s':''}" style="height:${h.scored?Math.max(3,Math.round(h.correct/h.scored*22)):3}px" title="${esc(h.lesson)}: ${h.correct}/${h.scored}"></i>`).join('')}</span></td>
+      <td class="small">${s.weak.map(w=>`${esc(w.title)} <span class="muted">×${w.n}</span>`).join('<br>')||'<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`;
+  $('#lessons').innerHTML=!D.lessons.length?'<p class="muted">Chưa có bài nào được ghi.</p>':`<table><thead><tr><th>Bài học</th><th>Hình thức</th><th>Số lần</th><th>Lượt học sinh</th><th>Tỉ lệ đúng</th><th>Câu nhiều em sai nhất</th></tr></thead><tbody>
+    ${D.lessons.map(l=>`<tr><td><b>${esc(l.lesson)}</b></td><td>${l.kind==='self'?'Tự học':'Trên lớp'}</td><td class="n">${l.times}</td><td class="n">${l.learners}</td><td>${pill(l.accuracy)}</td>
+      <td class="small">${l.hard.map(h=>`${esc(h.title)} <span class="muted">(${h.n} em)</span>`).join('<br>')||'<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`}
+$('#q').oninput=render;$('#f').onchange=render;
+$('#imp').onchange=async e=>{let results=[];for(const f of e.target.files){try{const d=JSON.parse(await f.text());results=results.concat(d.results||[d])}catch(err){alert('“'+f.name+'” không phải file kết quả tự học.')}}
+  if(results.length){const r=await fetch('/api/selfstudy/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin,results})});
+    const d=await r.json().catch(()=>({added:0}));alert(r.ok?`Đã nhập ${d.added} bài tự học mới${d.added<results.length?` (${results.length-d.added} bài đã có từ trước)`:''}.`:'Không nhập được file.');load()}e.target.value=''};
+load();setInterval(load,15000);
+})();
+</script>
+</body>
+</html>
