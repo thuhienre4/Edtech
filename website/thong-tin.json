@@ -1,0 +1,18 @@
+{
+  "_huong_dan": "Điền thông tin rồi chạy: node xuat-web.js. Ô để trống sẽ hiện khung đỏ 'điền ...' trên web. zalo: số điện thoại (sẽ CÔNG KHAI trên web). zaloLink: link Zalo không lộ số (Zalo OA, nhóm Zalo). Để trống cả hai thì web ẩn nút Zalo.",
+  "thuongHieu": "",
+  "tenNguoiBan": "",
+  "zalo": "",
+  "zaloLink": "",
+  "email": "",
+  "fanpage": "",
+  "video": "",
+  "giaGiaoVien": "",
+  "giaTo": "",
+  "soGvTo": "",
+  "giaTruong": "",
+  "kyHan": "",
+  "engineGiaGiaoVien": "",
+  "engineGiaTruong": "",
+  "engineKyHan": ""
+}
