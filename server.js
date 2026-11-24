@@ -293,6 +293,10 @@ function studentState(token, rank) {
 const clients = new Set();         // { res, kind: 'gv'|'hs', token, sid }
 const online = new Set();
 function refreshOnline() { online.clear(); for (const c of clients) if (c.sid) online.add(c.sid); }
+const isOnline = id => { for (const c of clients) if (c.sid === id && !c.res.destroyed) return true; return false; };
+const answeredCount = id => Object.values(session.resp).filter(box => box[id]).length;
+/* So tên khi vào lại: không phân biệt hoa thường, dấu, khoảng trắng thừa ("nguyen van an" = "Nguyễn  Văn An"). */
+const nameKey = s => clean(s, 60).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
 /* Với 40+ điện thoại, sóng Wi-Fi là thứ khan nhất. Vì vậy:
  *  - thao tác của thầy cô đẩy đi sau 40 ms; học sinh vào lớp / trả lời / mất kết nối được gộp trong 250 ms;
  *  - mỗi màn hình chỉ nhận gói mới khi nội dung của nó thật sự đổi (cả lớp đang trả lời trắc nghiệm thì
@@ -532,10 +536,23 @@ const routes = {
       if (!session) throw httpError(409, 'Thầy cô chưa mở lớp.');
       const name = clean(b.name, 60);
       if (name.length < 2) throw httpError(400, 'Hãy nhập đầy đủ họ tên.');
+      const key = nameKey(name), list = Object.values(session.students);
       let sid = session.tokens[b.token];
-      if (!sid) sid = Object.values(session.students).find(s => s.cid && s.cid === b.cid && s.name === name)?.id;   // vào lại trên cùng máy
+      const rename = !!sid;                      // còn token: đổi tên như cũ; vào lại theo tên thì giữ tên ban đầu (danh sách, file Excel không đổi)
+      if (!sid) sid = list.find(s => s.cid && s.cid === b.cid && nameKey(s.name) === key)?.id;   // vào lại trên cùng máy
+      // Vào lại từ máy/trình duyệt khác (hết pin mượn máy bạn, quét QR bằng Zalo rồi mở Chrome…): học sinh đã xác nhận đúng là mình.
+      const same = b.same && session.students[b.same];
+      if (!sid && same && nameKey(same.name) === key) sid = same.id;
+      // Đã có bạn cùng tên trong lớp: hỏi lại trước, để hai bạn trùng tên không bị gộp làm một.
+      // Vẫn hỏi cả khi bạn đó còn kết nối: tab Zalo/Chrome cũ chạy ngầm vẫn giữ kết nối dù học sinh đã chuyển máy.
+      if (!sid && !b.fresh) {
+        const twins = list.filter(s => nameKey(s.name) === key);
+        const twin = twins.find(s => !isOnline(s.id)) || twins[0];
+        if (twin) return send(res, 200, { ask: { id: twin.id, name: twin.name, joined: twin.joined, answered: answeredCount(twin.id), online: isOnline(twin.id) } });
+      }
       if (!sid) { sid = uid(8); session.students[sid] = { id: sid, name, cid: clean(b.cid, 40), joined: now() }; }
-      session.students[sid].name = name;
+      if (rename) session.students[sid].name = name;
+      if (b.cid) session.students[sid].cid = clean(b.cid, 40);      // lần sau vào lại trên máy này không phải hỏi
       const token = uid(16); session.tokens[token] = sid;
       games.arrive(currentSlide());
       persistSoon(); broadcast(SLOW);

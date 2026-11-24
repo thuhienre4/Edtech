@@ -517,6 +517,55 @@ test('a class left open for more than 8 hours closes itself and keeps the result
   assert.equal(app._test.notice(), '');
 });
 
+test('a student who drops out rejoins from any phone or browser and keeps every answer', async () => {
+  const lesson = { title: 'Vào lại', slides: [
+    { id: 'rj-q1', type: 'quiz', title: 'Câu 1', opts: ['A', 'B'], ans: 0, time: 30 },
+    { id: 'rj-q2', type: 'tf', title: 'Câu 2', opts: ['Đúng', 'Sai'], ans: 1, time: 30 }] };
+  const id = (await call('POST', '/api/lesson', { action: 'save', lesson })).data.id;
+  await call('POST', '/api/t', { type: 'start', id });
+  const join = b => call('POST', '/api/s', Object.assign({ type: 'join' }, b));
+  const count = () => Object.keys(app._test.state().students).length;
+
+  const a = (await join({ name: 'Nguyễn Văn An', cid: 'phone-A' })).data.token;
+  await call('POST', '/api/t', { type: 'goto', v: 0 });
+  assert.equal((await call('POST', '/api/s', { type: 'answer', token: a, op: 'r1', slide: 'rj-q1', v: 0, cms: 1500 })).status, 200);
+  await call('POST', '/api/t', { type: 'reveal', v: true });
+  const pts = app._test.studentState(a).me.pts;
+  assert.ok(pts > 0);
+
+  // cùng máy, mất token (xoá dữ liệu trình duyệt không xoá cid), gõ tên khác hoa thường, dấu, khoảng trắng
+  const a2 = (await join({ name: '  nguyen van  AN ', cid: 'phone-A' })).data.token;
+  assert.ok(a2, 'same phone rejoins without a question');
+  assert.equal(count(), 1);
+  assert.equal(app._test.studentState(a2).me.pts, pts);
+
+  // máy khác (mượn máy bạn, mở bằng Chrome thay vì Zalo): được hỏi trước, xác nhận thì giữ nguyên điểm và đáp án
+  const ask = (await join({ name: 'Nguyen Van An', cid: 'phone-B' })).data;
+  assert.equal(ask.token, undefined);
+  assert.equal(ask.ask.name, 'Nguyễn Văn An'); assert.equal(ask.ask.answered, 1);
+  const b = (await join({ name: 'Nguyen Van An', cid: 'phone-B', same: ask.ask.id })).data.token;
+  assert.equal(count(), 1, 'no duplicate student');
+  const sb = app._test.studentState(b);
+  assert.equal(sb.me.pts, pts); assert.equal(sb.slide.mine.v, 0); assert.equal(sb.slide.mine.ok, true);
+  await call('POST', '/api/t', { type: 'goto', v: 1 });
+  assert.equal((await call('POST', '/api/s', { type: 'answer', token: b, op: 'r2', slide: 'rj-q2', v: 1, cms: 1500 })).status, 200);
+  assert.equal(Object.keys(app._test.state().resp['rj-q1']).length, 1);
+  assert.ok(app._test.state().resp['rj-q2'][ask.ask.id], 'answers from the new phone go to the same student');
+  // lần sau trên máy B không phải hỏi nữa
+  assert.ok((await join({ name: 'Nguyễn Văn An', cid: 'phone-B' })).data.token);
+
+  // bạn khác trùng tên: chọn "mình là bạn khác" thì thành học sinh mới, không lấy điểm của bạn kia
+  const twin = await join({ name: 'Nguyễn Văn An', cid: 'phone-C' });
+  assert.ok(twin.data.ask);
+  const c = (await join({ name: 'Nguyễn Văn An', cid: 'phone-C', fresh: true })).data.token;
+  assert.equal(count(), 2);
+  assert.equal(app._test.studentState(c).me.pts, 0);
+  // không thể nhận nhầm vào một bạn khác tên
+  const lan = (await join({ name: 'Trần Thị Lan', cid: 'phone-D', same: ask.ask.id })).data;
+  assert.ok(lan.token); assert.equal(count(), 3); assert.equal(app._test.studentState(lan.token).me.pts, 0);
+  await call('POST', '/api/t', { type: 'end' });
+});
+
 test('licence: signed keys work offline, forged or expired keys do not, trial lasts 30 days', () => {
   const { createLicense, sign, verify } = require('../license');
   const { publicKey, privateKey } = require('crypto').generateKeyPairSync('ed25519');

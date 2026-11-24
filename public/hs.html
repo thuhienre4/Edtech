@@ -143,12 +143,28 @@ function joinView(msg){$('#bar').hidden=true;mounted='';
     <label for="jn"><b>Họ và tên</b></label><input type="text" id="jn" value="${esc(last)}" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" enterkeyhint="go">
     <div class="err" id="jerr">${esc(msg||'')}</div><button class="btn pri" id="jgo">Vào lớp</button></div>`;
   langCorner();const jn=$('#jn');if(!last)jn.focus();
-  const go=async()=>{const n=jn.value.trim();if(n.length<2){$('#jerr').textContent='Hãy nhập đầy đủ họ tên.';return}$('#jgo').disabled=true;
-    for(let a=1;a<=40;a++){$('#jerr').textContent=a>1?`Mạng yếu, đang thử lại (lần ${a})…`:'Đang vào lớp…';
-      try{const r=await H.post('/api/s',{type:'join',name:n,token,cid},8000);token=r.token;H.put('lhc-token',token);H.put('lhc-name',n);H.beep(880,.12);start();return}
-      catch(e){if(e.status&&e.status<500){$('#jerr').textContent=e.message;$('#jgo').disabled=false;return}await sleep(Math.min(4000,600*a))}}
-    $('#jerr').textContent='Chưa kết nối được. Kiểm tra bạn đã vào đúng Wi-Fi của lớp rồi bấm lại.';$('#jgo').disabled=false};
+  const go=()=>{const n=jn.value.trim();if(n.length<2){$('#jerr').textContent='Hãy nhập đầy đủ họ tên.';return}joinAs(n)};
   $('#jgo').onclick=go;jn.onkeydown=e=>{if(e.key==='Enter')go()}}
+/* Gửi yêu cầu vào lớp. extra: {same:id} = xác nhận vào lại đúng bạn cũ, {fresh:true} = là bạn khác trùng tên. */
+async function joinAs(n,extra){const btns=main.querySelectorAll('button');btns.forEach(b=>b.disabled=true);
+  const err=m=>{const e=$('#jerr');if(e)e.textContent=m};
+  for(let a=1;a<=40;a++){err(a>1?`Mạng yếu, đang thử lại (lần ${a})…`:'Đang vào lớp…');
+    try{const r=await H.post('/api/s',Object.assign({type:'join',name:n,token,cid},extra||{}),8000);
+      if(r.ask){H.put('lhc-name',n);askView(n,r.ask);return}
+      token=r.token;H.put('lhc-token',token);H.put('lhc-name',n);H.beep(880,.12);start();return}
+    catch(e){if(e.status&&e.status<500){err(e.message);btns.forEach(b=>b.disabled=false);return}await sleep(Math.min(4000,600*a))}}
+  err('Chưa kết nối được. Kiểm tra bạn đã vào đúng Wi-Fi của lớp rồi bấm lại.');btns.forEach(b=>b.disabled=false)}
+/* Trong lớp đã có bạn cùng tên (thường là chính mình vào lại từ máy hoặc trình duyệt khác): hỏi trước khi gộp. */
+function askView(n,a){mounted='';const t=new Date(a.joined-(off||0)),hm=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+  main.innerHTML=`<div class="card"><span class="eyebrow">Vào lại lớp</span><h1>Bạn đã vào lớp trước đó?</h1>
+    <p style="font-size:17px">${esc(`Trong lớp đã có ${a.name}, vào lúc ${hm}, đã trả lời ${a.answered} câu${a.online?', và bạn này đang ở trong lớp trên một máy khác':''}.`)}</p>
+    <p class="muted">Chọn "Đúng là mình" để vào lại, giữ nguyên điểm và câu trả lời.</p>
+    <div class="err" id="jerr"></div>
+    <button class="btn pri" id="jsame">Đúng là mình, vào lại</button>
+    <button class="btn" id="jfresh" style="margin-top:10px">Không, mình là bạn khác</button>
+    <button class="btn" id="jback" style="margin-top:10px;background:none;box-shadow:none">← Nhập lại tên</button></div>`;
+  langCorner();
+  $('#jsame').onclick=()=>joinAs(n,{same:a.id});$('#jfresh').onclick=()=>joinAs(n,{fresh:true});$('#jback').onclick=()=>joinView()}
 function start(){if(conn)conn.close();conn=H.connect('/events?token='+encodeURIComponent(token),onState,on=>{if(on&&!online)flush();if(!on&&online)downSince=Date.now();online=on;$('#dot').classList.toggle('on',on);net()});flush()}
 
 function onState(st){off=st.now-Date.now();const prev=S;S=st;

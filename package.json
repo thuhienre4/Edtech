@@ -1,6 +1,6 @@
 {
  "name": "lophoc-chung",
- "version": "2.0.0",
+ "version": "2.0.1",
  "private": true,
  "description": "Lop hoc chung: day hoc qua Wi-Fi lop khong can Internet, tu hoc offline va theo doi tien do",
  "main": "server.js",
