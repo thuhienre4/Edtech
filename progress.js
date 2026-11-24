@@ -103,9 +103,12 @@ function selfStudyHTML(assets, lesson, sendTo) {
     if (s.type === 'match') out.pairs = s.pairs;
     if (s.type === 'order') out.items = s.items;
     return out;
-  }).filter(s => s.type !== 'wheel');           // vòng quay gọi tên chỉ dùng trên lớp
+  }).filter(s => !['wheel', 'race', 'react', 'reveal'].includes(s.type));   // vòng quay và trò chơi khởi động chỉ chơi trên lớp
   const data = { id: lesson.id, title: lesson.title, subject: lesson.subject || '', author: lesson.author || '', slides, sendTo, made: Date.now() };
-  return assets.page('tu-hoc.html').replace('/*__BAI_HOC__*/null', JSON.stringify(data).replace(/</g, '\\u003c'));
+  // File chạy offline trên điện thoại: nhúng luôn phần đa ngôn ngữ (dùng hàm thay thế để ký tự $ trong mã không bị hiểu nhầm).
+  const i18n = (assets.page('i18n.js') + '\n' + assets.page('i18n-en.js')).replace(/<\/script/gi, '<\\/script');
+  return assets.page('tu-hoc.html').replace('/*__I18N__*/', () => i18n)
+    .replace('/*__BAI_HOC__*/null', () => JSON.stringify(data).replace(/</g, '\\u003c'));
 }
 
 function routes({ DIRS, needPin, readBody, send, httpError, loadLesson, assets, slug, clean }) {

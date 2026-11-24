@@ -1,0 +1,284 @@
+{
+ "format": "lophoc-1",
+ "id": "kns05",
+ "title": "KNS 5 · Cảm xúc và căng thẳng: hiểu mình, giữ bình tĩnh",
+ "author": "Lớp học chung",
+ "subject": "Kỹ năng sống · Khởi động",
+ "updated": 1795400004000,
+ "slides": [
+  {
+   "id": "kns5-01",
+   "type": "text",
+   "title": "Hiểu mình, giữ bình tĩnh",
+   "text": "Nhiệt kế cảm xúc của lớp\nPhản xạ nhanh: giữ bình tĩnh\nĐúng hay sai về cảm xúc\nGhép cảm xúc với cách ứng phó\nLật ô bí mật\nVòng quay thử thách",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Bài mẫu khởi động về nhận biết và điều chỉnh cảm xúc. Nếu có em chia sẻ điều nghiêm trọng (bị bạo lực, muốn làm hại bản thân…), trao đổi riêng sau giờ và kết nối với GVCN, phòng tư vấn tâm lí hoặc Tổng đài 111.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns5-02",
+   "type": "poll",
+   "title": "Nhiệt kế cảm xúc: tuần này mức căng thẳng của em là bao nhiêu?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "1 · Thoải mái",
+    "2 · Hơi căng",
+    "3 · Khá căng thẳng",
+    "4 · Rất căng thẳng"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Nói: \"Căng thẳng vừa phải giúp mình cố gắng; quá nhiều thì cần chia sẻ và nghỉ ngơi.\" Không hỏi em nào chọn mức nào trước lớp.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns5-03",
+   "type": "react",
+   "title": "Phản xạ nhanh: ai giữ được bình tĩnh?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Chạm khi còn đỏ là bị loại. Chốt: \"Khi cảm xúc dâng lên, chờ một nhịp rồi mới phản ứng.\"",
+   "mode": "",
+   "goal": 5,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns5-04",
+   "type": "race",
+   "title": "Đua tên lửa: 4 đội sức mạnh tinh thần",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Bình tĩnh",
+    "Lạc quan",
+    "Thấu cảm",
+    "Kiên cường"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Sau cuộc đua, hỏi: \"Đội thua cảm thấy thế nào? Mình nói gì để động viên nhau?\"",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns5-05",
+   "type": "tf",
+   "title": "Con trai thì không nên khóc.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Ai cũng có cảm xúc. Khóc là một cách giải toả bình thường; điều quan trọng là thể hiện cảm xúc không làm tổn thương mình và người khác.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns5-06",
+   "type": "tf",
+   "title": "Ngủ đủ giấc giúp em kiểm soát cảm xúc và học tốt hơn.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐÚNG. Học sinh tuổi teen cần khoảng 8–10 giờ ngủ mỗi đêm. Thiếu ngủ dễ cáu gắt, khó tập trung.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns5-07",
+   "type": "quiz",
+   "title": "Trước giờ kiểm tra, tim em đập nhanh, tay lạnh. Em nên làm gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Uống thật nhiều nước tăng lực",
+    "Hít thở chậm vài lần, nhắc mình \"Mình đã chuẩn bị rồi\"",
+    "Lướt điện thoại cho quên",
+    "Xin về nhà"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Hít thở chậm giúp cơ thể dịu lại. Lo lắng trước kiểm tra là bình thường.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns5-08",
+   "type": "match",
+   "title": "Ghép cảm xúc với cách ứng phó phù hợp",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Tức giận",
+     "Dừng lại, đếm chậm từ 1 đến 10, rời chỗ một lát"
+    ],
+    [
+     "Lo lắng",
+     "Thở hộp 4-4-4, chia việc thành từng bước nhỏ"
+    ],
+    [
+     "Buồn",
+     "Chia sẻ với người em tin tưởng"
+    ],
+    [
+     "Áp lực học tập",
+     "Lập kế hoạch, học 25 phút nghỉ 5 phút"
+    ]
+   ],
+   "items": [],
+   "note": "Không có cách duy nhất đúng; khuyến khích các em bổ sung cách của riêng mình.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns5-09",
+   "type": "reveal",
+   "title": "Đoán từ khoá: hiểu cảm xúc của người khác",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Hít vào 4 giây, giữ 4 giây, thở ra 4 giây gọi là kiểu thở gì?",
+     "Thở hộp"
+    ],
+    [
+     "Học 25 phút, nghỉ 5 phút là phương pháp gì?",
+     "Pomodoro"
+    ],
+    [
+     "Tổng đài quốc gia bảo vệ trẻ em: số mấy?",
+     "111"
+    ],
+    [
+     "Vận động bao nhiêu phút mỗi ngày là tốt cho tuổi học sinh?",
+     "Khoảng 60 phút"
+    ],
+    [
+     "Bước đầu tiên để điều chỉnh cảm xúc là gì?",
+     "Gọi đúng tên cảm xúc"
+    ],
+    [
+     "Kể một người em có thể tâm sự khi buồn (không cần nói tên).",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "Ô 6 là câu thảo luận, không bắt buộc em nào trả lời. Từ khoá: Thấu cảm.",
+   "mode": "",
+   "goal": 0,
+   "word": "Thấu cảm",
+   "drop": false
+  },
+  {
+   "id": "kns5-10",
+   "type": "wheel",
+   "title": "Ai nhận thử thách tinh thần?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp. Bạn được gọi nhận thử thách ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns5-11",
+   "type": "wheel",
+   "title": "Vòng quay thử thách tinh thần",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Dẫn cả lớp làm 3 hơi thở hộp",
+    "Kể 1 việc làm em vui lên nhanh nhất",
+    "Nói 1 câu động viên bạn sắp thi",
+    "Kể tên 5 cảm xúc trong 10 giây",
+    "Kể 3 điều em biết ơn hôm nay",
+    "Miễn thử thách + tràng pháo tay"
+   ],
+   "note": "Ô đã trúng không quay lại.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  },
+  {
+   "id": "kns5-12",
+   "type": "cloud",
+   "title": "Một cách giúp em bình tĩnh lại khi căng thẳng? (vài từ)",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Gom các cách hay thành \"hộp công cụ cảm xúc\" của lớp.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

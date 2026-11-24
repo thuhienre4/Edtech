@@ -1,0 +1,329 @@
+{
+ "format": "lophoc-1",
+ "id": "thpt04",
+ "title": "THPT 4 · Dùng AI thông minh, trung thực trong học tập",
+ "author": "Lớp học chung",
+ "subject": "Kỹ năng sống · THPT",
+ "updated": 1795600003000,
+ "slides": [
+  {
+   "id": "thpt4-01",
+   "type": "text",
+   "title": "Dùng AI thông minh, trung thực trong học tập",
+   "text": "Mục tiêu 1: hiểu AI làm được gì và hay sai ở đâu\nMục tiêu 2: dùng AI để học hiểu, không để làm thay\nMục tiêu 3: biết kiểm chứng thông tin AI đưa ra\nMục tiêu 4: bảo vệ dữ liệu cá nhân, giữ trung thực học thuật",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "45 phút. Không cấm đoán; hướng tới dùng có trách nhiệm. Nếu có máy chiếu Internet, có thể minh hoạ trực tiếp một câu trả lời sai của chatbot.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-02",
+   "type": "poll",
+   "title": "Khởi động · Em đã dùng AI (ChatGPT, Gemini, Copilot…) cho việc học chưa?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Thường xuyên",
+    "Thỉnh thoảng",
+    "Chưa bao giờ",
+    "Chưa biết cách dùng"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-03",
+   "type": "race",
+   "title": "Khởi động · Đua tên lửa công dân số",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Kiểm chứng",
+    "Trung thực",
+    "Sáng tạo",
+    "Bảo mật"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 3 phút.",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-04",
+   "type": "tf",
+   "title": "Câu trả lời của AI luôn chính xác vì nó đã \"đọc\" gần hết Internet.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. AI có thể \"ảo giác\": bịa số liệu, trích dẫn bài báo không tồn tại nhưng nghe rất thuyết phục. Kiến thức của AI cũng có thể đã cũ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-05",
+   "type": "tf",
+   "title": "Chép nguyên văn bài AI viết rồi nộp như bài của mình là vi phạm trung thực học thuật.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐÚNG. Giống như chép bài của người khác. Làm theo quy định của thầy cô về việc được dùng AI đến đâu, và ghi rõ khi có dùng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-06",
+   "type": "tf",
+   "title": "Có thể dán ảnh căn cước, điểm số, thông tin cá nhân của bạn bè vào chatbot mà không cần lo.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Dữ liệu nhập vào có thể được lưu lại. Không đưa thông tin cá nhân của mình và người khác vào công cụ AI.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-07",
+   "type": "quiz",
+   "title": "Khám phá · Cách dùng AI nào giúp em HỌC tốt hơn?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Chụp đề, chép đáp án AI đưa",
+    "Nhờ AI giải thích lại phần chưa hiểu, rồi tự làm bài và tự kiểm tra",
+    "Nhờ AI viết hộ cả bài văn",
+    "Dùng AI trong giờ kiểm tra"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "AI tốt nhất khi là \"gia sư\": giải thích, gợi ý, ra câu hỏi luyện tập, nhận xét bài em đã tự làm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-08",
+   "type": "quiz",
+   "title": "Luyện tập · AI đưa một số liệu và tên một bài báo làm dẫn chứng. Em làm gì trước khi dùng?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Dùng luôn vì có nguồn",
+    "Tìm lại số liệu, bài báo đó ở nguồn gốc đáng tin cậy",
+    "Hỏi lại AI \"có chắc không\"",
+    "Bỏ tên bài báo đi cho gọn"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Hỏi lại AI không phải là kiểm chứng. Nguồn tin cậy: SGK, trang cơ quan nhà nước, báo chính thống, tạp chí khoa học.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-09",
+   "type": "match",
+   "title": "Luyện tập · Ghép thuật ngữ với ý nghĩa",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Ảo giác AI",
+     "AI tạo thông tin sai nhưng nghe rất thuyết phục"
+    ],
+    [
+     "Deepfake",
+     "Ảnh, video, giọng nói giả do AI tạo ra"
+    ],
+    [
+     "Câu lệnh (prompt)",
+     "Yêu cầu em viết cho AI"
+    ],
+    [
+     "Đạo văn",
+     "Dùng sản phẩm của người khác (hoặc của AI) như của mình"
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 2 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-10",
+   "type": "order",
+   "title": "Luyện tập · Học một chủ đề mới cùng AI: sắp xếp đúng thứ tự",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Tự đọc tài liệu và thử làm trước",
+    "Hỏi AI phần chưa hiểu",
+    "Kiểm chứng với SGK hoặc nguồn tin cậy",
+    "Tự viết lại bằng lời của mình",
+    "Ghi rõ đã dùng AI ở đâu (nếu thầy cô yêu cầu)"
+   ],
+   "note": "⏱ 2 phút. Chốt: AI hỗ trợ, em là người học và chịu trách nhiệm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-11",
+   "type": "wheel",
+   "title": "Vận dụng · Ai nhận thử thách AI?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp. Bạn được gọi nhận tình huống ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-12",
+   "type": "wheel",
+   "title": "Vận dụng · Vòng quay thử thách AI",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Viết một câu lệnh nhờ AI giải thích (không làm hộ) một bài toán",
+    "Nêu 2 dấu hiệu nhận ra ảnh do AI tạo",
+    "Kể 1 nghề sẽ thay đổi vì AI và kĩ năng cần có",
+    "Nêu 1 việc em sẽ không nhờ AI làm thay",
+    "Đóng vai: góp ý cho bạn chép bài AI",
+    "Nêu 1 thông tin không bao giờ đưa vào chatbot"
+   ],
+   "note": "⏱ 8 phút. Câu lệnh tốt gợi ý: \"Hãy giải thích từng bước, đừng cho đáp án cuối, hỏi lại tớ sau mỗi bước.\"",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  },
+  {
+   "id": "thpt4-13",
+   "type": "text",
+   "title": "Ghi nhớ",
+   "text": "AI là gia sư, không phải người làm bài hộ\nLuôn kiểm chứng: AI có thể sai một cách rất tự tin\nKhông đưa dữ liệu cá nhân vào chatbot\nTrung thực: ghi rõ khi có dùng AI\nKĩ năng tự học, tư duy phản biện là thứ AI không thay em được",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Giao việc: mỗi em thử nhờ AI giải thích một khái niệm khó, rồi kiểm chứng với SGK; ghi lại một chỗ AI đúng hoặc sai.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-14",
+   "type": "cloud",
+   "title": "Một việc em sẽ KHÔNG nhờ AI làm thay? (vài từ)",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 2 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-15",
+   "type": "poll",
+   "title": "Tự đánh giá · Em tự tin dùng AI đúng cách cho việc học ở mức nào?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "⭐ Chưa tự tin",
+    "⭐⭐ Hơi tự tin",
+    "⭐⭐⭐ Khá tự tin",
+    "⭐⭐⭐⭐ Rất tự tin"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Tự đánh giá, không chấm điểm. Em nào chọn 1–2 sao: gợi ý xem lại phần Ghi nhớ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

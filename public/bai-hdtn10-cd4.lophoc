@@ -1,0 +1,501 @@
+{
+ "format": "lophoc-1",
+ "id": "hdtn10cd4",
+ "title": "HĐTN 10 · Chủ đề 4: Chủ động, tự tin trong học tập và giao tiếp",
+ "author": "HĐTN, HN 10 – Kết nối tri thức",
+ "subject": "HĐTN, HN 10 · Chủ đề 4 · 4 tiết",
+ "updated": 1795392000000,
+ "slides": [
+  {
+   "id": "hdtn10cd4-01",
+   "type": "text",
+   "title": "Chủ động, tự tin trong học tập và giao tiếp",
+   "text": "HĐTN, HN 10 · Kết nối tri thức · Chủ đề 4\nMục tiêu 1: thể hiện sự chủ động trong các môi trường học tập, giao tiếp khác nhau\nMục tiêu 2: tự tin khi giao tiếp, ứng xử; thân thiện với bạn bè, thầy cô\nMục tiêu 3: ứng xử phù hợp trong các tình huống giao tiếp ở gia đình\nMục tiêu 4: lập và thực hiện kế hoạch rèn luyện tính chủ động, tự tin",
+   "note": "Mở Sảnh chờ (phím Q) cho học sinh quét mã vào lớp. Thi đua 4 tổ suốt 4 tiết; có thể dùng thêm công cụ “HĐTN 10 · Chủ đề 4” ở mục Công cụ offline để trình chiếu và chấm điểm tổ."
+  },
+  {
+   "id": "hdtn10cd4-02",
+   "type": "poll",
+   "title": "Check in: em thuộc tổ nào?",
+   "opts": [
+    "Tổ 1",
+    "Tổ 2",
+    "Tổ 3",
+    "Tổ 4"
+   ],
+   "note": "⏱ 1 phút. Điểm cá nhân cộng dồn suốt buổi; cuối giờ xem Bảng xếp hạng (phím B)."
+  },
+  {
+   "id": "hdtn10cd4-03",
+   "type": "quiz",
+   "title": "Tiết 1 · Khởi động – Chủ động hay bị động? 1. Tự đặt câu hỏi khi chưa hiểu bài",
+   "opts": [
+    "Chủ động",
+    "Bị động"
+   ],
+   "ans": 0,
+   "time": 10,
+   "note": "⏱ 5 giây mỗi câu. Mời 1 bạn giải thích lựa chọn."
+  },
+  {
+   "id": "hdtn10cd4-04",
+   "type": "quiz",
+   "title": "2. Chờ cô nhắc mới làm bài tập",
+   "opts": [
+    "Chủ động",
+    "Bị động"
+   ],
+   "ans": 1,
+   "time": 10,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-05",
+   "type": "quiz",
+   "title": "3. Tự lập thời gian biểu ôn thi",
+   "opts": [
+    "Chủ động",
+    "Bị động"
+   ],
+   "ans": 0,
+   "time": 10,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-06",
+   "type": "quiz",
+   "title": "4. Chép lời giải của bạn trong nhóm chat",
+   "opts": [
+    "Chủ động",
+    "Bị động"
+   ],
+   "ans": 1,
+   "time": 10,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-07",
+   "type": "quiz",
+   "title": "5. Xung phong thuyết trình cho nhóm",
+   "opts": [
+    "Chủ động",
+    "Bị động"
+   ],
+   "ans": 0,
+   "time": 10,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-08",
+   "type": "quiz",
+   "title": "6. Im lặng dù có ý kiến khác trong nhóm",
+   "opts": [
+    "Chủ động",
+    "Bị động"
+   ],
+   "ans": 1,
+   "time": 10,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-09",
+   "type": "quiz",
+   "title": "7. Chủ động chào hỏi bạn mới chuyển đến",
+   "opts": [
+    "Chủ động",
+    "Bị động"
+   ],
+   "ans": 0,
+   "time": 10,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-10",
+   "type": "quiz",
+   "title": "8. Chỉ học khi sắp kiểm tra",
+   "opts": [
+    "Chủ động",
+    "Bị động"
+   ],
+   "ans": 1,
+   "time": 10,
+   "note": "Tổ có nhiều bạn đúng nhất được +1 điểm thi đua."
+  },
+  {
+   "id": "hdtn10cd4-11",
+   "type": "text",
+   "title": "Tiết 1 · Hoạt động 1: Tìm biểu hiện của sự chủ động",
+   "text": "Kĩ thuật “Khăn trải bàn” · nhóm 6–8 HS\nNhóm 1: Trên lớp học – em chủ động thế nào trong giờ học?\nNhóm 2: Ở nhà, tự học – em tự học, ôn bài ra sao?\nNhóm 3: CLB, tập thể – em tham gia, đóng góp thế nào?\nNhóm 4: Môi trường mạng – em học và giao tiếp online ra sao?\n3 phút viết cá nhân → 4 phút thống nhất ô giữa → 1 phút trình bày",
+   "note": "Hoàn thành khi: mỗi thành viên có ít nhất 2 ý; ô giữa có 4–5 biểu hiện cụ thể."
+  },
+  {
+   "id": "hdtn10cd4-12",
+   "type": "cloud",
+   "title": "Một việc làm chủ động em đã làm trong tuần này? (vài từ)",
+   "note": "⏱ 2 phút. Gom các từ nổi bật để dẫn sang phần chốt."
+  },
+  {
+   "id": "hdtn10cd4-13",
+   "type": "match",
+   "title": "Chốt: Người chủ động không chờ nhắc nhở",
+   "pairs": [
+    [
+     "Trên lớp",
+     "Chuẩn bị bài; mạnh dạn hỏi; xung phong phát biểu"
+    ],
+    [
+     "Ở nhà",
+     "Tự lập thời gian biểu; tự giác ôn bài; tìm thêm tài liệu"
+    ],
+    [
+     "CLB, tập thể",
+     "Tự đăng kí tham gia; đề xuất ý tưởng; kết nối thành viên"
+    ],
+    [
+     "Trên mạng",
+     "Chọn nguồn học liệu tin cậy; học nhóm online; giao tiếp văn minh"
+    ]
+   ],
+   "note": "Kết luận: Chủ động = tự đặt mục tiêu → tự lập kế hoạch → tự giác thực hiện → chịu trách nhiệm về kết quả."
+  },
+  {
+   "id": "hdtn10cd4-14",
+   "type": "text",
+   "title": "Tiết 1 · Hoạt động 2: Giải mã ngôn ngữ cơ thể",
+   "text": "Phần 1: 2 bạn diễn không lời cảnh bước vào phòng và chào thầy cô – một người tự tin, một người rụt rè.\nPhần 2 (cặp đôi, 5 phút): biểu hiện của người tự tin, thân thiện về lời nói · cử chỉ, ánh mắt · thái độ.\nTự tin khác tự cao ở điểm nào?",
+   "note": "Thẻ bí mật (chỉ đưa 2 bạn diễn xem): Thẻ A – đi thẳng lưng, nhìn thầy cô, mỉm cười, chào rõ ràng. Thẻ B – cúi đầu, đi nép, tránh ánh mắt, chào lí nhí."
+  },
+  {
+   "id": "hdtn10cd4-15",
+   "type": "tf",
+   "title": "Nói rõ ràng, vừa đủ nghe là biểu hiện của sự tự tin.",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 20,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-16",
+   "type": "tf",
+   "title": "Ngắt lời, coi thường người khác là biểu hiện của người tự tin.",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 20,
+   "note": "Đó là tự cao. Người tự tin tôn trọng, lắng nghe người khác."
+  },
+  {
+   "id": "hdtn10cd4-17",
+   "type": "tf",
+   "title": "Dám nói “không” đúng lúc là biểu hiện của sự tự tin.",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 20,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-18",
+   "type": "tf",
+   "title": "Khoanh tay, quay mặt đi khi bạn đang nói là thân thiện.",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 20,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-19",
+   "type": "match",
+   "title": "Quy tắc “3T” khi giao tiếp tự tin",
+   "pairs": [
+    [
+     "Tư thế",
+     "Đứng hoặc ngồi thẳng, vai thả lỏng"
+    ],
+    [
+     "Tầm mắt",
+     "Nhìn vào người đối diện, vào cả lớp"
+    ],
+    [
+     "Tiếng nói",
+     "Rõ ràng, vừa đủ nghe, không quá nhanh"
+    ]
+   ],
+   "note": "Tự tin ≠ tự cao: người tự tin tôn trọng, lắng nghe người khác; người tự cao coi thường người khác.\nVề nhà: tự chấm cột “Đầu chủ đề” trong Phiếu tự đánh giá; chuẩn bị phần tự giới thiệu 1 phút."
+  },
+  {
+   "id": "hdtn10cd4-20",
+   "type": "wheel",
+   "title": "Tiết 2 · Khởi động: Một phút tự giới thiệu",
+   "note": "⏱ 5 phút. Quay 3 bạn: tên · sở thích · một điểm mạnh, nhớ “3T”. Cả lớp khen 1 điểm tốt, góp ý 1 điểm."
+  },
+  {
+   "id": "hdtn10cd4-21",
+   "type": "text",
+   "title": "Tiết 2 · Hoạt động 3: Trạm tình huống – Em sẽ chủ động thế nào?",
+   "text": "Trạm 1 · Bài thuyết trình nhóm: ai cũng chờ người khác nhận việc trước.\nTrạm 2 · Kiểm tra giữa kì: em học chưa tốt môn Toán, tuần sau kiểm tra.\nTrạm 3 · CLB Tiếng Anh: em muốn tham gia nhưng không quen ai.\nTrạm 4 · Nhóm học online: nhiều bạn chỉ “thả tim”, không góp ý kiến.\n4 nhóm xoay vòng · 3 phút/trạm · ghi ít nhất 2 cách làm chủ động",
+   "note": "Gợi ý: T1 – xung phong làm nhóm trưởng, chia việc theo thế mạnh. T2 – xác định phần yếu, lập lịch ôn, nhờ bạn/thầy cô. T3 – chủ động đăng kí, tự giới thiệu, nhận một việc nhỏ. T4 – đặt câu hỏi gợi mở, nhắc tên từng bạn, đề xuất nội quy nhóm."
+  },
+  {
+   "id": "hdtn10cd4-22",
+   "type": "order",
+   "title": "Công thức của sự chủ động: sắp xếp đúng thứ tự",
+   "items": [
+    "Nhận ra vấn đề",
+    "Đề xuất cách làm, nhờ ai hỗ trợ",
+    "Bắt tay làm ngay và tự kiểm tra kết quả"
+   ],
+   "note": "⏱ 1 phút."
+  },
+  {
+   "id": "hdtn10cd4-23",
+   "type": "text",
+   "title": "Tiết 2 · Hoạt động 4: Đóng vai – Giao tiếp với bạn bè",
+   "text": "1 · Bạn mới: một bạn mới chuyển đến lớp, ngồi một mình giờ ra chơi.\n2 · Mất vở: bạn thân mượn vở rồi làm mất, em rất bực.\n3 · Khác ý kiến: em không đồng ý với ý kiến của nhóm trưởng.\n4 · Nhờ chép bài: một bạn nhờ em cho chép bài trong giờ kiểm tra.\n5 · Trên mạng: một bạn bị chế ảnh, phát tán trong nhóm chat lớp.\nChuẩn bị 4 phút · diễn 2 phút · tiêu chí: lời nói tôn trọng, đủ “3T”, giải quyết hợp lí",
+   "note": "Mẫu câu: “Mình cảm thấy buồn khi vở bị mất. Lần sau bạn cẩn thận hơn nhé.” · “Mình nghĩ khác một chút, vì…; hay nhóm thử cách này xem?” · “Mình không thể cho chép. Tối nay mình ôn cùng bạn nhé.” · Trên mạng: không hùa theo, nhắn riêng hỏi thăm bạn, đề nghị gỡ ảnh, báo GVCN."
+  },
+  {
+   "id": "hdtn10cd4-24",
+   "type": "quiz",
+   "title": "Bạn nhờ em cho chép bài trong giờ kiểm tra. Câu nào vừa từ chối vừa giữ tình bạn?",
+   "opts": [
+    "“Không, tự làm đi!”",
+    "“Ừ, chép nhanh đi.”",
+    "“Mình không thể cho chép. Tối nay mình ôn cùng bạn nhé.”",
+    "(Im lặng, kệ bạn.)"
+   ],
+   "ans": 2,
+   "time": 20,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-25",
+   "type": "quiz",
+   "title": "Tiết 3 · Hoạt động 5: Bài bị chấm thiếu điểm. Em nói gì với cô?",
+   "opts": [
+    "“Cô chấm sai bài em rồi!”",
+    "(Im lặng, không dám hỏi.)",
+    "“Thưa cô, em xem lại câu 3 em làm như thế này, cô xem giúp em có đúng không ạ?”"
+   ],
+   "ans": 2,
+   "time": 20,
+   "note": "Nguyên tắc giao tiếp với thầy cô: lễ phép, xưng hô đúng mực · chọn thời điểm phù hợp · ngắn gọn, trung thực · mạnh dạn hỏi với thái độ cầu thị · biết cảm ơn và xin lỗi."
+  },
+  {
+   "id": "hdtn10cd4-26",
+   "type": "text",
+   "title": "Đóng vai: Giao tiếp với thầy, cô giáo",
+   "text": "1 · Đi học muộn: em đi học muộn vì xe hỏng giữa đường.\n2 · Chưa hiểu bài: thầy đã chuyển sang nội dung khác mà em chưa hiểu.\n3 · Mời cô dự văn nghệ: em muốn mời cô chủ nhiệm dự buổi văn nghệ của lớp.\n4 · Xin nghỉ học: em bị ốm, cần nhắn tin xin phép cô.",
+   "note": "Mỗi nhóm bốc 1 tình huống, diễn 2 phút."
+  },
+  {
+   "id": "hdtn10cd4-27",
+   "type": "order",
+   "title": "Ghép tin nhắn xin phép nghỉ học gửi cô chủ nhiệm",
+   "items": [
+    "Em chào cô ạ.",
+    "Em là Nguyễn Văn A, lớp 10A1.",
+    "Hôm nay em bị sốt nên xin phép cô cho em nghỉ học buổi sáng.",
+    "Em sẽ chép bài và hoàn thành bài tập đầy đủ.",
+    "Em cảm ơn cô ạ."
+   ],
+   "note": "Chào – giới thiệu – nội dung – hứa hẹn – cảm ơn. Gửi trong khoảng 6h–21h."
+  },
+  {
+   "id": "hdtn10cd4-28",
+   "type": "text",
+   "title": "Tiết 3 · Hoạt động 6: Ghế nóng – Ứng xử trong gia đình",
+   "text": "1 · Chọn ngành: bố mẹ muốn em học ngành Y, còn em thích thiết kế đồ họa.\n2 · Tranh giành máy tính: em và em trai thường xuyên tranh giành máy tính.\n3 · Ông bà nhắc nhở: ông bà nhắc nhiều việc khiến em thấy khó chịu.\n4 · Điểm kém: em bị điểm kém, sợ bố mẹ buồn nên muốn giấu.",
+   "note": "Quay vòng (slide sau) chọn bạn ngồi ghế nóng · ≈5 phút/tình huống. Cả lớp đặt câu hỏi, nhận xét: bạn làm tốt điều gì? Có thể nói khác đi thế nào?"
+  },
+  {
+   "id": "hdtn10cd4-29",
+   "type": "wheel",
+   "title": "Ai ngồi ghế nóng?",
+   "note": "⏱ 3 phút mỗi bạn."
+  },
+  {
+   "id": "hdtn10cd4-30",
+   "type": "match",
+   "title": "5 nguyên tắc giao tiếp trong gia đình",
+   "pairs": [
+    [
+     "Tôn trọng",
+     "Lễ phép với ông bà, cha mẹ; nhường nhịn em nhỏ"
+    ],
+    [
+     "Lắng nghe",
+     "Hiểu sự quan tâm phía sau lời nhắc nhở"
+    ],
+    [
+     "Chân thành",
+     "Trung thực kể cả khi có tin không vui"
+    ],
+    [
+     "Bình tĩnh",
+     "Chọn thời điểm phù hợp, kiềm chế cảm xúc khi bất đồng"
+    ],
+    [
+     "Yêu thương",
+     "Thể hiện bằng lời nói và việc làm hằng ngày"
+    ]
+   ],
+   "note": "Về nhà: làm ít nhất 1 việc quan tâm người thân; cùng gia đình thống nhất giờ dùng điện thoại, máy tính."
+  },
+  {
+   "id": "hdtn10cd4-31",
+   "type": "text",
+   "title": "Tiết 4 · Hoạt động 7: Thử thách 21 ngày",
+   "text": "Chọn 1 thử thách nhỏ, viết mục tiêu cụ thể, đo được, khả thi.\nTuần 1: làm thử ở môn em thích nhất · Tuần 2: mở rộng sang 2–3 môn · Tuần 3: làm ở mọi môn, mọi ngày.\nChọn một bạn đồng hành nhắc nhau.\nGợi ý: mỗi ngày phát biểu ít nhất 1 lần · mỗi tuần hỏi thầy cô 1 câu · chào hỏi 1 bạn em ít khi nói chuyện · kể cho bố mẹ 1 điều thú vị ở trường mỗi ngày · tập nói trước gương 2 phút theo “3T”",
+   "note": "⏱ 5′ chia sẻ + 10′ lập kế hoạch + 10′ góp ý cặp đôi."
+  },
+  {
+   "id": "hdtn10cd4-32",
+   "type": "cloud",
+   "title": "Thử thách 21 ngày của em là gì? (vài từ)",
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-33",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 1. Biểu hiện nào thể hiện sự chủ động trong học tập?",
+   "opts": [
+    "Chờ thầy cô giao mới làm bài",
+    "Tự lập kế hoạch ôn tập trước kì kiểm tra",
+    "Chép bài của bạn cho nhanh",
+    "Chỉ học môn mình thích"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-34",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 2. Quy tắc “3T” trong giao tiếp tự tin gồm:",
+   "opts": [
+    "Tươi – Tốt – Tỉnh",
+    "Tư thế – Tầm mắt – Tiếng nói",
+    "Tôn trọng – Thật thà – Tận tâm",
+    "Tập trung – Tự giác – Tích cực"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-35",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 3. Khi không đồng ý với ý kiến của nhóm trưởng, em nên:",
+   "opts": [
+    "Im lặng cho qua",
+    "Bỏ nhóm",
+    "Nêu ý kiến, lí do và đề xuất một cách tôn trọng",
+    "Phàn nàn với bạn khác"
+   ],
+   "ans": 2,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-36",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 4. Điểm khác nhau giữa tự tin và tự cao là:",
+   "opts": [
+    "Người tự tin tôn trọng và lắng nghe người khác",
+    "Người tự tin luôn nói nhiều nhất",
+    "Người tự tin không bao giờ sai",
+    "Không có điểm khác nhau"
+   ],
+   "ans": 0,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-37",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 5. Bài kiểm tra bị chấm thiếu điểm, em nên:",
+   "opts": [
+    "Nói to trước lớp rằng cô chấm sai",
+    "Im lặng chịu thiệt",
+    "Gặp cô lúc phù hợp, lễ phép nhờ cô xem lại",
+    "Nhờ phụ huynh lên trường ngay"
+   ],
+   "ans": 2,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-38",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 6. Câu nói nào thể hiện cảm xúc mà không trách móc?",
+   "opts": [
+    "“Cậu lúc nào cũng vô trách nhiệm!”",
+    "“Mình thấy buồn khi vở bị mất, lần sau bạn cẩn thận nhé.”",
+    "“Từ giờ đừng mượn gì của mình nữa.”",
+    "“Ai mà chơi với cậu được.”"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-39",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 7. Thấy bạn bị chế ảnh trong nhóm chat lớp, em nên:",
+   "opts": [
+    "Thả biểu tượng cười cho vui",
+    "Chia sẻ sang nhóm khác",
+    "Không hùa theo, hỏi thăm bạn và báo GVCN",
+    "Rời nhóm chat"
+   ],
+   "ans": 2,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-40",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 8. Mục tiêu rèn luyện nào cụ thể, đo được nhất?",
+   "opts": [
+    "Em sẽ tự tin hơn",
+    "Em sẽ cố gắng",
+    "Mỗi ngày phát biểu ít nhất 1 lần trong 3 tuần",
+    "Em sẽ thay đổi bản thân"
+   ],
+   "ans": 2,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn10cd4-41",
+   "type": "poll",
+   "title": "Tự đánh giá: em tiến bộ nhất ở nội dung nào?",
+   "opts": [
+    "Tự giác học, mạnh dạn hỏi",
+    "Tự tin trình bày trước lớp",
+    "Thân thiện với bạn, lễ phép với thầy cô",
+    "Lắng nghe, chia sẻ với người thân",
+    "Giao tiếp văn minh trên mạng"
+   ],
+   "note": "Học sinh chấm 1–5 cột “Cuối chủ đề” trong Phiếu tự đánh giá, so với cột “Đầu chủ đề”."
+  },
+  {
+   "id": "hdtn10cd4-42",
+   "type": "text",
+   "title": "Chủ động để làm chủ việc học. Tự tin để kết nối mọi người.",
+   "text": "Nhiệm vụ tiếp nối: thực hiện “Thử thách 21 ngày”, báo cáo trong giờ Sinh hoạt lớp và đọc trước Chủ đề 5.",
+   "note": "Mở Bảng xếp hạng (phím B) để tuyên dương."
+  }
+ ]
+}

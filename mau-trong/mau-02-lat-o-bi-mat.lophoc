@@ -1,0 +1,94 @@
+{
+ "format": "lophoc-1",
+ "id": "mautrong02",
+ "title": "✏️ Mẫu trống 2 · Lật ô bí mật (8 ô)",
+ "author": "✏️ Tên thầy cô",
+ "subject": "✏️ Môn / lớp",
+ "updated": 1795500000000,
+ "slides": [
+  {
+   "id": "mautrong02-01",
+   "type": "text",
+   "title": "✏️ Đoán từ khoá bí mật",
+   "text": "Mỗi ô là một câu hỏi\nTrả lời đúng thì lật ô\nĐoán từ khoá trên điện thoại: 3 lượt, ai đoán sớm được nhiều điểm hơn",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Đây là BÀI MẪU TRỐNG. Sửa mọi chỗ có dấu ✏️ rồi bấm Lưu. Slide nào không dùng thì xoá. Có thể đổi tên bài ở ô tên bài phía trên.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "mautrong02-02",
+   "type": "reveal",
+   "title": "✏️ Câu dẫn: Từ khoá bí mật hôm nay là gì?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "✏️ Câu hỏi ô 1",
+     "✏️ Đáp án ô 1"
+    ],
+    [
+     "✏️ Câu hỏi ô 2",
+     "✏️ Đáp án ô 2"
+    ],
+    [
+     "✏️ Câu hỏi ô 3",
+     "✏️ Đáp án ô 3"
+    ],
+    [
+     "✏️ Câu hỏi ô 4",
+     "✏️ Đáp án ô 4"
+    ],
+    [
+     "✏️ Câu hỏi ô 5",
+     "✏️ Đáp án ô 5"
+    ],
+    [
+     "✏️ Câu hỏi ô 6",
+     "✏️ Đáp án ô 6"
+    ],
+    [
+     "✏️ Câu hỏi ô 7",
+     "✏️ Đáp án ô 7"
+    ],
+    [
+     "✏️ Câu hỏi ô 8",
+     "✏️ Đáp án ô 8"
+    ]
+   ],
+   "items": [],
+   "note": "✏️ Điền TỪ KHOÁ (học sinh đoán trên điện thoại, không phân biệt dấu; nhiều cách viết thì ngăn bằng \" / \"). Mỗi ô: một câu hỏi và đáp án. Để trống đáp án nếu là câu thảo luận. Tối đa 12 ô; có thể thêm ảnh để các ô lật dần lộ ảnh.",
+   "mode": "",
+   "goal": 0,
+   "word": "✏️ Từ khoá",
+   "drop": false
+  },
+  {
+   "id": "mautrong02-03",
+   "type": "wheel",
+   "title": "✏️ Ai sẽ trả lời / nhận thử thách?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Vòng quay tên học sinh: không cần điền gì. Tên không lặp lại cho đến khi hết lượt cả lớp.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

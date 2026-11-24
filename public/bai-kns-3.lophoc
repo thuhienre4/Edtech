@@ -1,0 +1,286 @@
+{
+ "format": "lophoc-1",
+ "id": "kns03",
+ "title": "KNS 3 · An toàn trên mạng: mật khẩu, tin giả, lừa đảo",
+ "author": "Lớp học chung",
+ "subject": "Kỹ năng sống · Khởi động",
+ "updated": 1795400002000,
+ "slides": [
+  {
+   "id": "kns3-01",
+   "type": "text",
+   "title": "Công dân số thông minh",
+   "text": "Mỗi ngày em lên mạng bao lâu?\nĐua tên lửa: 4 đội công dân số\nĐúng hay sai: mật khẩu và hình ảnh\nXử lí tình huống: tin giả, người lạ, đường link lạ\nLật ô bí mật\nVòng quay thử thách",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Bài mẫu khởi động về an toàn và văn minh trên mạng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns3-02",
+   "type": "poll",
+   "title": "Ngày thường, em dùng mạng xã hội khoảng bao lâu?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Dưới 1 giờ",
+    "1–2 giờ",
+    "2–4 giờ",
+    "Trên 4 giờ"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Không phán xét. Hỏi: \"Thời gian đó lấy đi của việc gì: ngủ, học, vận động?\"",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns3-03",
+   "type": "race",
+   "title": "Đua tên lửa công dân số",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Mật khẩu mạnh",
+    "Xác thực 2 lớp",
+    "Kiểm chứng tin",
+    "Văn minh mạng"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Đội thắng giải thích tên đội của mình bằng 1 câu.",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns3-04",
+   "type": "tf",
+   "title": "Mật khẩu \"123456\" vẫn an toàn nếu chỉ một mình em biết.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Mật khẩu ngắn, phổ biến bị máy dò ra trong vài giây. Dùng cụm từ dài (từ 12 kí tự), mỗi tài khoản một mật khẩu riêng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns3-05",
+   "type": "tf",
+   "title": "Ảnh đã gửi qua mạng có thể bị lưu lại và phát tán, kể cả khi em đã xoá.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐÚNG. Người nhận có thể chụp màn hình, lưu, chuyển tiếp. Trước khi gửi, hãy nghĩ: \"Mình có ổn nếu cả trường thấy ảnh này không?\"",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns3-06",
+   "type": "quiz",
+   "title": "Nhóm lớp lan truyền tin \"Mai trường cho nghỉ học\", chưa rõ nguồn. Em làm gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Chia sẻ ngay cho bạn bè biết",
+    "Kiểm tra trang chính thức của trường hoặc hỏi thầy cô",
+    "Tin luôn vì nhiều người đã chia sẻ",
+    "Bình luận chế giễu người đăng"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Nhiều người chia sẻ không có nghĩa là tin thật. Kiểm chứng: ai đăng? nguồn chính thức nói gì? tin đăng khi nào?",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns3-07",
+   "type": "quiz",
+   "title": "Một người quen qua mạng được 2 tuần rủ em đi gặp riêng, dặn đừng kể với ai. Em làm gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đi gặp vì đã nói chuyện lâu",
+    "Rủ thêm một bạn cùng lớp đi",
+    "Không đi, kể với bố mẹ hoặc thầy cô",
+    "Gửi địa chỉ nhà để người đó đến"
+   ],
+   "ans": 2,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Lời dặn \"đừng kể với ai\" là dấu hiệu nguy hiểm. Không gặp người quen qua mạng khi chưa có người lớn tin cậy đồng ý và đi cùng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns3-08",
+   "type": "quiz",
+   "title": "Tin nhắn có đường link: \"Xem ai đã vào trang cá nhân của bạn\". Em làm gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Bấm thử xem sao",
+    "Không bấm, xoá tin nhắn, báo cho người gửi biết tài khoản họ có thể bị chiếm",
+    "Đăng nhập để xem kết quả",
+    "Gửi tiếp cho bạn bè"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Đây là kiểu link lừa đảo đánh cắp tài khoản. Lỡ đăng nhập thì đổi mật khẩu ngay và bật xác thực 2 lớp.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns3-09",
+   "type": "reveal",
+   "title": "Đoán từ khoá: kĩ năng quan trọng nhất trước khi chia sẻ",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Mã OTP có được đưa cho người khác không?",
+     "Không bao giờ"
+    ],
+    [
+     "Xác thực 2 lớp còn được viết tắt là gì?",
+     "2FA"
+    ],
+    [
+     "Mật khẩu mạnh nên dài ít nhất bao nhiêu kí tự?",
+     "Từ 12 kí tự"
+    ],
+    [
+     "Tin giả thường đánh vào cảm xúc nào để ta chia sẻ vội?",
+     "Sợ hãi, tức giận, tò mò"
+    ],
+    [
+     "Bị bắt nạt trên mạng: 3 việc nên làm?",
+     "Không đáp trả – lưu bằng chứng – chặn và báo người lớn"
+    ],
+    [
+     "Trước khi đăng ảnh có bạn khác, cần làm gì?",
+     "Hỏi ý bạn đó"
+    ],
+    [
+     "Dùng wifi công cộng, có nên đăng nhập tài khoản ngân hàng?",
+     "Không nên"
+    ],
+    [
+     "Em từng gặp tin giả nào? Em nhận ra bằng cách nào?",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "Ô 8 là câu thảo luận. Từ khoá: Kiểm chứng.",
+   "mode": "",
+   "goal": 0,
+   "word": "Kiểm chứng",
+   "drop": false
+  },
+  {
+   "id": "kns3-10",
+   "type": "wheel",
+   "title": "Ai nhận thử thách công dân số?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp. Bạn được gọi nhận thử thách ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns3-11",
+   "type": "wheel",
+   "title": "Vòng quay thử thách công dân số",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Đặt một mật khẩu mạnh mẫu (không dùng thật)",
+    "Nêu 2 dấu hiệu tin nhắn lừa đảo",
+    "Đóng vai: từ chối gửi ảnh riêng tư",
+    "Viết lại một bình luận gay gắt cho lịch sự",
+    "Kể 1 nguồn tin chính thống em hay xem",
+    "Nêu 1 cách giảm thời gian lướt mạng",
+    "Miễn thử thách + tràng pháo tay"
+   ],
+   "note": "Gợi ý mật khẩu mạnh: một câu dễ nhớ ghép từ, số, kí tự, ví dụ \"MeoAn3Ca!Chieu\". Nhắc các em không đọc mật khẩu thật.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  },
+  {
+   "id": "kns3-12",
+   "type": "cloud",
+   "title": "Một thói quen dùng mạng an toàn em sẽ bắt đầu từ hôm nay? (vài từ)",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

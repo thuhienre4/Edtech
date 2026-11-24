@@ -1,0 +1,26 @@
+BÀI MẪU TRỐNG – TỰ ĐIỀN CÂU HỎI
+================================
+
+Các file .lophoc trong thư mục này là KHUNG BÀI có sẵn trò chơi; câu hỏi để trống
+(chỗ có dấu ✏️). Chúng không tự hiện trong Thư viện bài giảng, thầy cô chọn mẫu nào thì nhập mẫu đó.
+
+CÁCH DÙNG
+  1) Mở chương trình, ở Thư viện bài giảng bấm "Nhập file bài giảng".
+  2) Chọn một file mẫu trong thư mục này (chọn được nhiều file cùng lúc).
+  3) Bấm Sửa trên thẻ bài vừa nhập, thay mọi chỗ ✏️ bằng nội dung của mình, chọn đáp án đúng, bấm Lưu.
+  4) Nhập lại cùng một mẫu bao nhiêu lần cũng được: mỗi lần là một bài mới, mẫu gốc không bị sửa.
+
+CÁC MẪU
+  mau-01-khoi-dong-5-phut.lophoc       Mẫu trống 1 · Khởi động 5 phút (6 slide)
+  mau-02-lat-o-bi-mat.lophoc           Mẫu trống 2 · Lật ô bí mật (8 ô) (3 slide)
+  mau-03-dua-ten-lua-do-vui.lophoc     Mẫu trống 3 · Đua tên lửa + Đố vui (3 Đúng/Sai, 3 trắc nghiệm) (8 slide)
+  mau-04-vong-quay-thu-thach.lophoc    Mẫu trống 4 · Vòng quay thử thách (8 ô) (4 slide)
+  mau-05-xu-li-tinh-huong.lophoc       Mẫu trống 5 · Xử lí tình huống (5 tình huống) (8 slide)
+  mau-06-day-du-cac-tro-choi.lophoc    Mẫu trống 6 · Đầy đủ mọi loại trò chơi (12 slide)
+
+LƯU Ý KHI ĐIỀN
+  - Trắc nghiệm, Đúng/Sai: nhớ chọn đáp án đúng (mẫu đặt sẵn là phương án đầu tiên).
+  - Đua tên lửa: tên đội tối đa 24 kí tự, 2–4 đội.
+  - Lật ô bí mật: tối đa 12 ô; để trống đáp án nếu ô đó là câu thảo luận.
+  - Ghép đôi, Sắp xếp: điền theo ĐÚNG thứ tự; khi chiếu app tự xáo trộn.
+  - Vòng quay tên học sinh không cần điền gì.

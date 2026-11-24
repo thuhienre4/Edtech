@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cả nhà cùng giải</title>
+<style>
+/* VOICE: lively classroom game show, warm and encouraging
+   IDEA: a TV quiz-show board, like "Đường lên đỉnh Olympia" meets a job fair
+   PICTURE: the board itself, big cream tiles on a cobalt stage
+   COLOUR and TYPE: cobalt stage, cream tiles, coral accent; Baloo 2 + Be Vietnam Pro (system fallback offline)
+   LAYOUT: title strip, scoreboard, 5-column board, modal for each question */
+:root{color-scheme:light dark;--bg:light-dark(#e9edff,#0c1438);--ink:light-dark(#101a45,#eef1ff);--stage:#1b3fd1;--stage2:#122d9e;--tile:#fff6dc;--tileInk:#14286f;--coral:#ff5a3c;--muted:light-dark(#4a5585,#aab3dd);--card:light-dark(#fff,#16205a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Baloo 2","Segoe UI",system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:16px}
+header h1{font-size:clamp(32px,5vw,52px);font-weight:800;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px light-dark(#c9d1f5,#2b3780);font-weight:600}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.team{border-radius:16px;padding:10px 16px;color:#111;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.team b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .num{font-size:34px;font-weight:800}
+.team.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.07)}}
+.stage{background:radial-gradient(120% 90% at 50% 0%,#2d55f0,var(--stage) 45%,var(--stage2));border-radius:24px;padding:clamp(10px,1.6vw,18px);box-shadow:0 14px 0 #0a1d6b,0 24px 40px rgba(10,20,80,.35)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
+.cat{color:#fff;text-align:center;font:700 clamp(13px,1.5vw,17px)/1.2 "Be Vietnam Pro","Segoe UI",sans-serif;padding:10px 4px;min-height:58px;display:grid;place-items:center;border-bottom:3px solid rgba(255,255,255,.25)}
+.tile{background:linear-gradient(#fffaf0,var(--tile));color:var(--tileInk);font:800 clamp(24px,4vw,46px)/1 "Baloo 2","Segoe UI",sans-serif;min-height:clamp(64px,10vw,104px);border-radius:14px;box-shadow:inset 0 -6px 0 #f0d999,0 3px 0 #0a1d6b;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile.used{background:rgba(255,255,255,.08);color:rgba(255,255,255,.35);box-shadow:none;font-size:clamp(14px,1.4vw,16px);font-family:"Be Vietnam Pro","Segoe UI",sans-serif;font-weight:600;position:relative}
+.tile.used i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px}
+.note{font-size:13px;color:var(--muted);margin:22px 0 0}
+details{margin-top:18px;background:var(--card);border-radius:16px;padding:14px 18px}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+details li{margin:6px 0;max-width:70ch}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(6,12,40,.72);display:none;place-items:center;padding:14px;z-index:9}
+.ov.on{display:grid}
+.box{background:var(--card);color:var(--ink);border-radius:22px;width:min(860px,100%);max-height:94vh;overflow:auto;padding:clamp(18px,3vw,34px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.tag{display:inline-block;background:var(--stage);color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
+.q{font-size:clamp(22px,3vw,32px);font-weight:700;margin:14px 0 16px;line-height:1.3;font-family:"Be Vietnam Pro","Segoe UI",sans-serif}
+.clues{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.clues li{background:light-dark(#eef1ff,#1f2b70);border-radius:12px;padding:10px 14px;font-size:19px;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.opt{background:light-dark(#eef1ff,#1f2b70);color:var(--ink);text-align:left;font-size:18px;padding:12px 16px;box-shadow:inset 0 0 0 2px transparent}
+.opt.ok{background:#2fbf71;color:#fff}.opt.bad{background:var(--coral);color:#fff}
+.ans{display:none;border-left:6px solid #2fbf71;background:light-dark(#eafaf1,#123d2b);border-radius:12px;padding:12px 16px;margin:6px 0 14px}
+.ans.on{display:block}.ans b{font-size:20px}.ans p{margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.main{background:var(--stage);color:#fff;font-weight:700}
+.timer{font:800 30px/1 "Baloo 2","Segoe UI",sans-serif;min-width:70px;text-align:center;color:var(--stage)}
+.timer.low{color:var(--coral)}
+:root[data-theme=dark] .timer:not(.low){color:#8fa6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .timer:not(.low){color:#8fa6ff}}
+.award{margin-top:18px;border-top:2px dashed light-dark(#d3d9f5,#2b3780);padding-top:14px}
+.award h3{font-size:20px;margin-bottom:10px}
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aw div{display:flex;gap:6px;align-items:center;border-radius:12px;padding:6px;background:light-dark(#f4f6ff,#1b2665)}
+.aw span{flex:1;font-weight:600;padding-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aw button{padding:6px 10px;font-weight:700;color:#111}
+.minus{background:light-dark(#e3e6f3,#2b3780)!important;color:var(--ink)!important}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;border-radius:10px;border:2px solid light-dark(#c9d1f5,#2b3780);background:var(--bg);color:var(--ink);padding:8px 12px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.rank{list-style:none;padding:0;display:grid;gap:8px;margin:16px 0}
+.rank li{display:flex;justify-content:space-between;border-radius:14px;padding:12px 18px;color:#111;font-weight:700;font-size:20px}
+.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}.badges i{font-style:normal;font-size:12px;font-weight:700;background:rgba(255,255,255,.65);border-radius:99px;padding:1px 8px}
+.team>div{display:grid}
+#ovW{z-index:11}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:12px}
+.wheel{position:relative;aspect-ratio:1;max-width:380px;width:100%;margin:0 auto}
+.wheel svg{width:100%;height:100%;transition:transform 3.6s cubic-bezier(.17,.9,.25,1);filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:16px solid transparent;border-top:28px solid var(--coral);border-bottom:0}
+.wres{font-size:22px;font-weight:700;min-height:3.2em;margin:12px 0;line-height:1.35}
+.wres small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:4px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:16px}.chk input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+@media(max-width:700px){.wgrid{grid-template-columns:1fr}.wheel{max-width:300px}.board{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.cat{font-size:11px;min-height:48px;padding:4px 1px}.tile{border-radius:9px}.opts{grid-template-columns:1fr}.names{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Cả nhà cùng giải</h1>
+      <p>HĐTN, HN 11 · Chủ đề 4: Trách nhiệm với gia đình · Chọn ô, trả lời, giành điểm cho đội</p>
+    </div>
+    <div class="tools">
+      <button class="ghost" id="bUndo">Hoàn tác</button>
+      <button class="ghost" id="bWheel">Vòng quay thưởng – phạt</button>
+      <button class="ghost" id="bSetup">Đổi đội / Chơi lại</button>
+      <button class="main" id="bEnd">Tổng kết</button>
+    </div>
+  </header>
+  <div class="score" id="score"></div>
+  <div class="stage"><div class="board" id="board"></div></div>
+
+  <details>
+    <summary>Hướng dẫn tổ chức cho giáo viên (15 – 25 phút)</summary>
+    <ol>
+      <li>Chia lớp thành 2 – 4 đội, đặt tên đội ở màn hình bắt đầu. Chiếu trò chơi lên máy chiếu hoặc TV.</li>
+      <li>Đội đầu tiên chọn một ô (chuyên mục và mức điểm). Ô điểm cao hơn thì khó hơn.</li>
+      <li><b>Giải mã từ khoá:</b> mở từng gợi ý; đội nào giơ tay đoán đúng trước thì được điểm (chấp nhận cách diễn đạt tương đương). <b>Trắc nghiệm:</b> bấm vào phương án đội chọn để kiểm tra. <b>Tình huống:</b> đội thảo luận 60 giây rồi trình bày, giáo viên cho trọn điểm hoặc nửa điểm.</li>
+      <li>Trả lời sai có thể trừ điểm (nút −), sau đó đội khác được quyền giành câu trả lời.</li>
+      <li><b>Thưởng – phạt:</b> đội trả lời đúng quay vòng thưởng (+50, +100, Ngôi sao hy vọng nhân đôi điểm lần đúng tiếp theo, Thẻ miễn phạt, lấy 50 điểm của đội dẫn đầu…). Đội bị trừ điểm quay vòng phạt; các thử thách gắn với chủ đề gia đình như kể việc nhà, nói lời cảm ơn người thân, hát hoặc diễn kịch câm. Đội có thẻ miễn phạt có thể dùng thẻ thay vì quay. Có thể tắt chế độ tự động ở màn hình lập đội và mở vòng quay bằng nút trên cùng khi cần.</li>
+      <li>Đội vừa trả lời đúng được chọn ô tiếp theo. Bấm <b>Tổng kết</b> để công bố đội thắng, rồi dành 5 phút cho học sinh chia sẻ: “Em sẽ thay đổi điều gì trong cách cư xử với người thân?”</li>
+    </ol>
+    <p><b>Đối chiếu với SGK Kết nối tri thức, Chủ đề 4:</b> Quan tâm, chăm sóc ↔ HĐ1, HĐ5 · Hoá giải mâu thuẫn ↔ HĐ2, HĐ5 · Việc nhà (từ khoá 100, 200 và tình huống 100) ↔ HĐ3, HĐ6 · Chi tiêu, tiết kiệm (từ khoá 300, 400) ↔ HĐ4, HĐ7, HĐ8. Với Cánh diều (Chủ đề 4: Trách nhiệm với gia đình) và Chân trời sáng tạo (Chủ đề 4: Tham gia tổ chức cuộc sống gia đình), các mạch nội dung tương tự nhưng số thứ tự hoạt động khác.</p>
+    <p class="note">Gợi ý dùng: tiết khởi động chủ đề (chơi 2 chuyên mục) hoặc tiết tổng kết, đánh giá cuối chủ đề (chơi cả bảng).</p>
+    <p class="note">Điểm được lưu trên trình duyệt này, nên lỡ tải lại trang vẫn không mất. Nút Hoàn tác gỡ lần cộng hoặc trừ điểm gần nhất.</p>
+  </details>
+</div>
+
+<!-- question modal -->
+<div class="ov" id="ovQ" role="dialog" aria-modal="true" aria-labelledby="qText">
+  <div class="box">
+    <div class="row" style="justify-content:space-between">
+      <span class="tag" id="qTag"></span>
+      <div class="row"><span class="timer" id="timer">--</span><button class="ghost" id="bTimer">Bấm giờ</button><button class="ghost" id="bClose" aria-label="Đóng">Đóng</button></div>
+    </div>
+    <p class="q" id="qText"></p>
+    <ul class="clues" id="clues"></ul>
+    <div class="opts" id="opts"></div>
+    <div class="ans" id="ans"></div>
+    <div class="row" id="qBtns"></div>
+    <div class="award">
+      <h3>Cộng điểm cho đội</h3>
+      <div class="aw" id="aw"></div>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="bNone">Không đội nào trả lời được, đóng ô</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- setup -->
+<div class="ov" id="ovS" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <form class="box" id="fS" style="width:min(560px,100%)">
+    <h2 id="sTitle" style="font-size:36px">Lập đội chơi</h2>
+    <p style="color:var(--muted);margin:6px 0 0">20 câu hỏi, 5 chuyên mục về quan tâm người thân, hoá giải mâu thuẫn, việc nhà và chi tiêu gia đình.</p>
+    <label for="nTeams">Số đội</label>
+    <select id="nTeams"><option>2</option><option>3</option><option selected>4</option></select>
+    <div class="names" id="names"></div>
+    <label class="chk"><input type="checkbox" id="autoW" checked> Tự động mở vòng quay: đội trả lời đúng được quay thưởng, đội bị trừ điểm phải quay phạt</label>
+    <div class="row" style="margin-top:20px"><button class="main" type="submit">Bắt đầu chơi</button><button class="ghost" type="button" id="bCancel">Huỷ</button></div>
+  </form>
+</div>
+
+<!-- reward / penalty wheel -->
+<div class="ov" id="ovW" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="box">
+    <h2 id="wTitle" style="font-size:34px">Vòng quay thưởng – phạt</h2>
+    <div class="wgrid">
+      <div class="wheel"><svg id="wheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div class="pin"></div></div>
+      <div>
+        <label for="wTeam">Đội quay</label>
+        <select id="wTeam"></select>
+        <label>Loại vòng quay</label>
+        <div class="mode"><button type="button" id="mRew">Thưởng</button><button type="button" id="mPen">Phạt</button></div>
+        <p class="wres" id="wRes" aria-live="polite"></p>
+        <div class="row"><button class="main" id="bSpin">Quay!</button><button class="ghost" id="bShield" hidden>Dùng thẻ miễn phạt</button><button class="ghost" id="bWClose">Xong</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- results -->
+<div class="ov" id="ovE" role="dialog" aria-modal="true">
+  <div class="box" style="width:min(560px,100%);text-align:center">
+    <h2 style="font-size:44px" id="eTitle"></h2>
+    <ol class="rank" id="rank"></ol>
+    <p style="color:var(--muted)">Câu hỏi cuối giờ: Tuần này em sẽ làm một việc cụ thể nào để thể hiện trách nhiệm với gia đình?</p>
+    <button class="main" id="bBack">Quay lại bảng</button>
+  </div>
+</div>
+
+<script>
+{
+const COLORS=['#ff8a6b','#ffd15c','#5fe0b0','#8cd3ff'];
+const PTS=[100,200,300,400];
+const WHEEL={
+ rew:[
+  {s:'+50',d:'Cộng thêm 50 điểm.',fx:'add',v:50},
+  {s:'Ngôi sao',d:'Ngôi sao hy vọng: lần trả lời đúng tiếp theo được nhân đôi điểm.',fx:'star'},
+  {s:'+100',d:'Cộng thêm 100 điểm!',fx:'add',v:100},
+  {s:'Miễn phạt',d:'Thẻ miễn phạt: được bỏ qua một lần bị phạt.',fx:'shield'},
+  {s:'Lấy 50',d:'Lấy 50 điểm từ đội đang dẫn đầu (nếu đội mình đang dẫn đầu thì được cộng 50).',fx:'steal',v:50},
+  {s:'Chọn ô',d:'Đội được quyền chọn ô tiếp theo.',fx:'none'},
+  {s:'Vỗ tay',d:'Cả lớp tặng đội một tràng pháo tay thật to!',fx:'none'}
+ ],
+ pen:[
+  {s:'−50',d:'Bị trừ 50 điểm.',fx:'add',v:-50},
+  {s:'Kể việc nhà',d:'Mỗi thành viên kể một việc nhà mình đã làm trong tuần này.',fx:'none'},
+  {s:'Mất lượt',d:'Nhường quyền chọn ô tiếp theo cho đội khác.',fx:'none'},
+  {s:'Lời cảm ơn',d:'Một bạn đóng vai, nói lời cảm ơn bố mẹ hoặc ông bà thật chân thành trước lớp.',fx:'none'},
+  {s:'Thoát nạn',d:'May quá! Không bị phạt gì cả.',fx:'none'},
+  {s:'Hát',d:'Cả đội hát một đoạn bài hát về gia đình, ví dụ “Cả nhà thương nhau” hoặc “Ba ngọn nến lung linh”.',fx:'none'},
+  {s:'Kịch câm',d:'Diễn tả một việc nhà bằng hành động, không nói; cả lớp đoán trong 20 giây.',fx:'none'}
+ ]};
+const SEG={rew:['#ffd15c','#5fe0b0','#8cd3ff','#ffb2d9'],pen:['#ff8a6b','#c9d1f5','#ffb38a','#e3e6f3']};
+const CATS=[
+ {name:'Giải mã từ khoá',qs:[
+  {t:'clue',q:'Đây là từ khoá gì?',clues:['Là việc làm mỗi ngày và không tốn tiền.','Nhìn vào mắt người nói, không ngắt lời, không vội phán xét.','Giúp người thân cảm thấy mình được thấu hiểu.'],a:'Lắng nghe (tích cực)',n:'Kỹ năng nền tảng để thể hiện sự quan tâm và hoá giải mâu thuẫn trong gia đình.'},
+  {t:'clue',q:'Đây là từ khoá gì?',clues:['Ghi tên từng thành viên cùng các việc nhà.','Giúp không ai phải ôm hết mọi việc một mình.','Thường được dán lên tủ lạnh hoặc cửa bếp.'],a:'Bảng phân công việc nhà',n:'Giúp sắp xếp công việc gia đình hợp lí và tự giác thực hiện trách nhiệm.'},
+  {t:'clue',q:'Đây là từ khoá gì?',clues:['Là một khoản tiền được để riêng.','Chỉ dùng khi có việc bất ngờ như ốm đau, hỏng xe.','Nên bằng vài tháng chi tiêu thiết yếu của gia đình.'],a:'Quỹ dự phòng (quỹ khẩn cấp)',n:'Giúp gia đình không bị động khi gặp rủi ro tài chính.'},
+  {t:'clue',q:'Đây là từ khoá gì?',clues:['Là một cách chia thu nhập theo tỉ lệ.','Một nửa thu nhập dành cho nhu cầu thiết yếu.','Phần còn lại: 30% cho mong muốn, 20% để tiết kiệm.'],a:'Quy tắc 50/30/20',n:'Một gợi ý tham khảo khi lập kế hoạch chi tiêu; mỗi gia đình điều chỉnh theo thu nhập thực tế.'}
+ ]},
+ {name:'Quan tâm, chăm sóc',qs:[
+  {t:'mc',q:'Việc làm nào thể hiện sự quan tâm thường xuyên đến ông bà?',o:['Chỉ hỏi thăm vào dịp Tết','Gọi điện trò chuyện, nhắc ông bà uống thuốc đều đặn','Mua quà thật đắt tiền mỗi năm một lần','Đăng ảnh ông bà lên mạng xã hội'],c:1,a:'Trò chuyện, nhắc nhở đều đặn',n:'Quan tâm thường xuyên là những việc nhỏ, lặp lại hằng ngày, xuất phát từ tình cảm thật.'},
+  {t:'mc',q:'Mẹ đi làm về rất mệt. Em nên làm gì?',o:['Xin tiền mua đồ ngay','Kể chuyện điểm kém cho xong','Chủ động nấu cơm, rót nước, hỏi han để mẹ nghỉ ngơi','Vào phòng đóng cửa chơi game'],c:2,a:'Chủ động chia sẻ việc nhà và hỏi han mẹ',n:'Để ý trạng thái của người thân và hành động đúng lúc là biểu hiện của sự quan tâm.'},
+  {t:'mc',q:'Em út bị điểm kém nên rất buồn. Cách quan tâm phù hợp nhất là gì?',o:['Trêu cho em bớt buồn','Mách ngay với bố mẹ','Ngồi cạnh, lắng nghe và giúp em ôn lại bài','Kệ em, tự khắc hết buồn'],c:2,a:'Lắng nghe và giúp đỡ em',n:'Đồng cảm trước, hỗ trợ sau. Anh chị là chỗ dựa gần gũi của em nhỏ.'},
+  {t:'mc',q:'Đúng hay sai: “Quan tâm người thân phải là những việc lớn, tốn kém.”',o:['Đúng','Sai'],c:1,a:'Sai',n:'Một lời hỏi thăm, một bữa cơm cùng nhau, một việc nhà làm giúp đều là sự quan tâm.'}
+ ]},
+ {name:'Hoá giải mâu thuẫn',qs:[
+  {t:'mc',q:'Việc đầu tiên nên làm khi xảy ra mâu thuẫn trong gia đình là gì?',o:['Nói lớn để người khác phải nghe','Bình tĩnh, kiềm chế cảm xúc','Bỏ ra khỏi nhà','Kể với bạn bè trên mạng'],c:1,a:'Bình tĩnh, kiềm chế cảm xúc',n:'Khi đang nóng giận, lời nói dễ làm tổn thương nhau và khiến mâu thuẫn lớn hơn.'},
+  {t:'mc',q:'Nguyên nhân phổ biến dẫn đến mâu thuẫn giữa cha mẹ và con tuổi mới lớn là gì?',o:['Khác biệt thế hệ và thiếu chia sẻ với nhau','Nhà quá rộng','Con học quá giỏi','Cha mẹ quá bận nên không có gì để nói'],c:0,a:'Khác biệt thế hệ, thiếu giao tiếp',n:'Khác biệt về suy nghĩ, sở thích, cách dùng thời gian và điện thoại… nếu không được chia sẻ sẽ dễ thành xung đột.'},
+  {t:'mc',q:'Câu nói nào giúp “hạ nhiệt” khi tranh luận với bố mẹ?',o:['“Bố mẹ chẳng hiểu gì cả!”','“Nhà bạn ấy có ai cấm đâu!”','“Con hiểu bố mẹ lo cho con. Mình nói chuyện lại được không ạ?”','“Tuỳ, con không quan tâm nữa.”'],c:2,a:'Câu C',n:'Thừa nhận thiện ý của người khác và đề nghị trao đổi lại sẽ mở đường cho đối thoại.'},
+  {t:'mc',q:'Trình tự hợp lí để hoá giải một xung đột trong gia đình là gì?',o:['Trao đổi → Bình tĩnh → Làm hoà → Tìm nguyên nhân','Bình tĩnh → Lắng nghe, tìm nguyên nhân → Cùng tìm giải pháp → Thực hiện và làm hoà','Làm hoà → Bình tĩnh → Tìm giải pháp → Lắng nghe','Tìm người có lỗi → Phạt → Làm hoà'],c:1,a:'Bình tĩnh → Tìm nguyên nhân → Tìm giải pháp → Làm hoà',n:'Mục tiêu không phải là ai thắng ai thua, mà là cả nhà hiểu nhau hơn.'}
+ ]},
+ {name:'Chi tiêu, tiết kiệm',qs:[
+  {t:'mc',q:'Khoản nào là chi tiêu thiết yếu của gia đình?',o:['Trà sữa cuối tuần','Tiền điện, nước, học phí','Vật phẩm trong game','Phụ kiện điện thoại mới'],c:1,a:'Tiền điện, nước, học phí',n:'Chi thiết yếu được ưu tiên trước; các khoản “mong muốn” chỉ chi khi còn dư.'},
+  {t:'mc',q:'Nguyên tắc quan trọng nhất khi lập kế hoạch chi tiêu là gì?',o:['Tổng chi không vượt quá thu nhập','Mua theo xu hướng','Chi hết rồi tính tiếp','Ưu tiên mua đồ giảm giá dù không cần'],c:0,a:'Chi không vượt quá thu nhập',n:'Kế hoạch chi tiêu phải phù hợp với thu nhập thực tế và có một phần để tiết kiệm.'},
+  {t:'mc',q:'Lan muốn mua chiếc xe đạp giá 2.400.000 đồng sau 6 tháng. Mỗi tháng Lan cần tiết kiệm bao nhiêu?',o:['300.000 đồng','400.000 đồng','450.000 đồng','600.000 đồng'],c:1,a:'400.000 đồng',n:'2.400.000 : 6 = 400.000. Mục tiêu tiết kiệm cần cụ thể: bao nhiêu tiền, trong bao lâu, để làm gì.'},
+  {t:'mc',q:'Cách nào giúp gia đình kiểm soát chi tiêu hiệu quả nhất?',o:['Ghi chép thu chi và xem lại cuối tháng','Nhớ trong đầu là đủ','Giao hết cho một người, không bàn bạc','Không đặt hạn mức cho khoản nào'],c:0,a:'Ghi chép thu chi và xem lại định kì',n:'Có thể ghi vào sổ hoặc dùng ứng dụng; cả nhà cùng xem để điều chỉnh kế hoạch.'}
+ ]},
+ {name:'Tình huống gia đình',qs:[
+  {t:'open',q:'Lịch học thêm của Nam rất dày, nhưng mẹ giao Nam nấu cơm tối 3 buổi một tuần. Nam nên sắp xếp thế nào?',a:'Gợi ý đáp án',n:'Lập thời gian biểu tuần; chuẩn bị nguyên liệu từ trước; chọn món nhanh; trao đổi với mẹ để đổi buổi trùng lịch học, không bỏ trách nhiệm.'},
+  {t:'open',q:'Bố mẹ to tiếng với nhau ngay trước mặt Hoa. Hoa nên làm gì?',a:'Gợi ý đáp án',n:'Giữ bình tĩnh, không xen vào bằng thái độ gay gắt; khi mọi người đã nguôi, nhẹ nhàng nói cảm nhận của mình; nếu mâu thuẫn kéo dài, chia sẻ với người lớn tin cậy hoặc thầy cô.'},
+  {t:'open',q:'Hai anh em cãi nhau vì tranh dùng chung một chiếc máy tính. Em sẽ đề xuất cách giải quyết nào?',a:'Gợi ý đáp án',n:'Ngồi lại nói rõ nhu cầu của từng người; ưu tiên việc học; lập lịch dùng máy theo khung giờ; thống nhất quy tắc và cùng giữ.'},
+  {t:'open',q:'Thu nhập của gia đình em vừa giảm. Hãy đề xuất 3 việc em có thể làm để cùng gia đình vượt qua.',a:'Gợi ý đáp án',n:'Cắt giảm khoản chi “mong muốn” của bản thân; tiết kiệm điện nước; tự giác làm thêm việc nhà; cùng cả nhà lập lại kế hoạch chi tiêu; động viên tinh thần bố mẹ.'}
+ ]}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={teams:[],used:{},hist:[],autoW:true};
+let cur=null,timerId=null,left=0,clueN=0;
+
+function save(){try{localStorage.setItem('dtcn4b',JSON.stringify(S))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem('dtcn4b'));if(v&&v.teams&&v.teams.length)S=v}catch(e){}}
+function snap(){S.hist.push(JSON.stringify({teams:S.teams,used:S.used}));if(S.hist.length>80)S.hist.shift()}
+
+function renderScore(bump){
+  $('score').innerHTML=S.teams.map((t,i)=>{
+    const b=(t.star?`<i>Ngôi sao ×${t.star}</i>`:'')+(t.shield?`<i>Miễn phạt ×${t.shield}</i>`:'');
+    return `<div class="team${bump===i?' bump':''}" style="background:${COLORS[i]}"><div><b>${esc(t.name)}</b>${b?`<span class="badges">${b}</span>`:''}</div><span class="num">${t.score}</span></div>`}).join('');
+}
+function renderBoard(){
+  let h=CATS.map(c=>`<div class="cat">${c.name}</div>`).join('');
+  PTS.forEach((p,r)=>{CATS.forEach((c,ci)=>{
+    const k=ci+'-'+r,u=S.used[k];
+    if(u!==undefined){h+=`<button class="tile used" disabled aria-label="Đã chơi">${u>=0?`<i style="background:${COLORS[u]}"></i>${esc(S.teams[u]?.name||'')}`:'Đã đóng'}</button>`}
+    else h+=`<button class="tile" data-k="${k}" aria-label="${c.name}, ${p} điểm">${p}</button>`;
+  })});
+  $('board').innerHTML=h;
+}
+function render(b){renderScore(b);renderBoard()}
+
+function openQ(k){
+  const [ci,r]=k.split('-').map(Number),c=CATS[ci],q=c.qs[r];
+  cur={k,q,p:PTS[r]};clueN=0;stopTimer();$('timer').textContent='--';
+  $('qTag').textContent=`${c.name} · ${PTS[r]} điểm`;
+  $('qText').textContent=q.q;
+  $('clues').innerHTML='';$('opts').innerHTML='';
+  $('ans').className='ans';$('ans').innerHTML=`<b>${esc(q.a)}</b><p>${esc(q.n)}</p>`;
+  let btn='';
+  if(q.t==='clue'){btn+=`<button class="main" id="bClue">Mở gợi ý 1 / ${q.clues.length}</button>`;}
+  if(q.t==='mc'){$('opts').innerHTML=q.o.map((o,i)=>`<button class="opt" data-i="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('');}
+  btn+=`<button class="ghost" id="bAns">Hiện đáp án</button>`;
+  $('qBtns').innerHTML=btn;
+  const half=q.t==='open';
+  $('aw').innerHTML=S.teams.map((t,i)=>`<div><span>${esc(t.name)}</span><button style="background:${COLORS[i]}" data-a="${i}" data-v="${cur.p}">+${cur.p}</button>${half?`<button style="background:${COLORS[i]}" data-a="${i}" data-v="${cur.p/2}">+${cur.p/2}</button>`:''}<button class="minus" data-a="${i}" data-v="${-cur.p/2}" aria-label="Trừ ${cur.p/2} điểm ${esc(t.name)}">−${cur.p/2}</button></div>`).join('');
+  if(q.t==='clue')nextClue();
+  $('ovQ').classList.add('on');
+  $('bAns').focus();
+}
+function nextClue(){
+  const q=cur.q;if(clueN>=q.clues.length)return;
+  $('clues').insertAdjacentHTML('beforeend',`<li>${esc(q.clues[clueN])}</li>`);clueN++;
+  const b=$('bClue');if(!b)return;
+  if(clueN>=q.clues.length){b.disabled=true;b.textContent='Đã hết gợi ý';b.style.opacity=.5}else b.textContent=`Mở gợi ý ${clueN+1} / ${q.clues.length}`;
+}
+function closeQ(){stopTimer();$('ovQ').classList.remove('on');cur=null}
+function award(i,v){
+  snap();
+  const t=S.teams[i],closes=v>0;let starUsed=false;
+  if(closes&&t.star){v*=2;t.star--;starUsed=true}
+  t.score+=v;
+  if(closes)S.used[cur.k]=i;
+  save();render(i);
+  if(closes){closeQ();if(!S.autoW)checkDone()}
+  if(S.autoW)openWheel(i,closes?'rew':'pen',starUsed?`Ngôi sao hy vọng đã nhân đôi: +${v} điểm!`:'');
+}
+function checkDone(){if(Object.keys(S.used).length>=CATS.length*PTS.length)setTimeout(showEnd,500)}
+
+function startTimer(){
+  stopTimer();left=cur&&cur.q.t==='open'?60:30;tick();
+  timerId=setInterval(()=>{left--;tick();if(left<=0){stopTimer();$('timer').textContent='Hết giờ'}},1000);
+}
+function tick(){$('timer').textContent=left+'s';$('timer').classList.toggle('low',left<=5)}
+function stopTimer(){clearInterval(timerId);timerId=null;$('timer').classList.remove('low')}
+
+function names(n,prev){
+  $('names').innerHTML=Array.from({length:n},(_,i)=>`<div><label for="tn${i}">Tên đội ${i+1}</label><input id="tn${i}" maxlength="24" value="${esc(prev[i]||'Đội '+(i+1))}"></div>`).join('');
+}
+function openSetup(cancel){
+  const n=S.teams.length||4;$('nTeams').value=String(n);
+  names(n,S.teams.map(t=>t.name));$('autoW').checked=S.autoW!==false;
+  $('bCancel').style.display=cancel?'':'none';
+  $('ovS').classList.add('on');
+}
+function showEnd(){
+  const r=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.score-a.score);
+  const top=r.filter(t=>t.score===r[0].score);
+  $('eTitle').textContent=top.length>1?'Đồng hạng nhất!':`${r[0].name} chiến thắng!`;
+  $('rank').innerHTML=r.map((t,n)=>`<li style="background:${COLORS[t.i]}"><span>${n+1}. ${esc(t.name)}</span><span>${t.score}</span></li>`).join('');
+  $('ovE').classList.add('on');
+}
+
+let wMode='rew',wRot=0,spinning=false,wDone=false;
+function pt(a,r){const x=a*Math.PI/180;return (r*Math.sin(x)).toFixed(2)+' '+(-r*Math.cos(x)).toFixed(2)}
+function drawWheel(){
+  const L=WHEEL[wMode],n=L.length,A=360/n,c=SEG[wMode];
+  $('wheel').innerHTML=L.map((w,k)=>{const a0=k*A,a1=a0+A,m=a0+A/2;
+    return `<path d="M0 0 L${pt(a0,100)} A100 100 0 0 1 ${pt(a1,100)} Z" fill="${c[k%c.length]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${m}) translate(0,-62)" text-anchor="middle" dominant-baseline="middle" font-family="Be Vietnam Pro,Segoe UI,sans-serif" font-weight="700" font-size="12" fill="#14286f">${esc(w.s)}</text>`}).join('')+'<circle r="16" fill="#1b3fd1" stroke="#fff" stroke-width="4"/>';
+  $('mRew').className=wMode==='rew'?'main':'ghost';$('mPen').className=wMode==='pen'?'main':'ghost';
+  updShield();
+}
+function updShield(){const t=S.teams[+$('wTeam').value];$('bShield').hidden=!(wMode==='pen'&&t&&t.shield&&!wDone)}
+function openWheel(i,mode,msg){
+  $('wTeam').innerHTML=S.teams.map((t,k)=>`<option value="${k}">${esc(t.name)}</option>`).join('');
+  $('wTeam').value=String(i??0);wMode=mode||'rew';wDone=false;
+  $('wRes').innerHTML=msg?esc(msg):(wMode==='rew'?'Bấm Quay để nhận phần thưởng!':'Bấm Quay để nhận thử thách.');
+  $('bSpin').disabled=false;drawWheel();$('ovW').classList.add('on');$('bSpin').focus();
+}
+function spin(){
+  if(spinning||wDone)return;spinning=true;$('bSpin').disabled=true;
+  const L=WHEEL[wMode],n=L.length,A=360/n,k=Math.floor(Math.random()*n);
+  const target=(360-(k*A+A/2)+(Math.random()-.5)*A*.6+360)%360;
+  wRot+=360*5+((target-wRot%360)+360)%360;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('wheel').style.transform=`rotate(${wRot}deg)`;
+  setTimeout(()=>{spinning=false;wDone=true;applyFx(L[k])},reduce?50:3700);
+}
+function applyFx(w){
+  const i=+$('wTeam').value,t=S.teams[i];let extra='';
+  snap();
+  if(w.fx==='add')t.score+=w.v;
+  if(w.fx==='star')t.star=(t.star||0)+1;
+  if(w.fx==='shield')t.shield=(t.shield||0)+1;
+  if(w.fx==='steal'){
+    const others=S.teams.map((x,k)=>({x,k})).filter(o=>o.k!==i).sort((a,b)=>b.x.score-a.x.score);
+    const lead=others[0];
+    if(lead&&lead.x.score>t.score){const g=Math.min(w.v,Math.max(lead.x.score,0));lead.x.score-=g;t.score+=g;extra=` Đã lấy ${g} điểm từ ${lead.x.name}.`}
+    else{t.score+=w.v;extra=' Đội đang dẫn đầu nên được cộng 50.'}
+  }
+  save();renderScore(i);
+  $('wRes').innerHTML=`${esc(t.name)}: ${esc(w.s)}<small>${esc(w.d+extra)}</small>`;
+  updShield();
+}
+function closeWheel(){if(spinning)return;$('ovW').classList.remove('on');checkDone()}
+$('bSpin').onclick=spin;
+$('bWClose').onclick=closeWheel;
+$('mRew').onclick=()=>{if(spinning)return;wMode='rew';wDone=false;$('bSpin').disabled=false;$('wRes').textContent='Bấm Quay để nhận phần thưởng!';drawWheel()};
+$('mPen').onclick=()=>{if(spinning)return;wMode='pen';wDone=false;$('bSpin').disabled=false;$('wRes').textContent='Bấm Quay để nhận thử thách.';drawWheel()};
+$('wTeam').onchange=()=>{if(spinning)return;wDone=false;$('bSpin').disabled=false;updShield()};
+$('bShield').onclick=()=>{const i=+$('wTeam').value,t=S.teams[i];if(!t.shield)return;snap();t.shield--;save();renderScore(i);wDone=true;$('bSpin').disabled=true;$('wRes').innerHTML=`${esc(t.name)} dùng thẻ miễn phạt<small>Không phải quay phạt lần này.</small>`;updShield()};
+$('bWheel').onclick=()=>openWheel(0,'rew','');
+
+$('board').addEventListener('click',e=>{const t=e.target.closest('.tile[data-k]');if(t)openQ(t.dataset.k)});
+$('qBtns').addEventListener('click',e=>{if(e.target.id==='bClue')nextClue();if(e.target.id==='bAns'){$('ans').classList.add('on');if(cur.q.t==='mc')markOpt(cur.q.c);while(cur.q.t==='clue'&&clueN<cur.q.clues.length)nextClue()}});
+function markOpt(i){const b=$('opts').querySelector(`[data-i="${i}"]`);if(b)b.classList.add(i===cur.q.c?'ok':'bad')}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;markOpt(i);if(i===cur.q.c){$('ans').classList.add('on');stopTimer()}});
+$('aw').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)award(+b.dataset.a,+b.dataset.v)});
+$('bNone').onclick=()=>{snap();S.used[cur.k]=-1;save();render();closeQ();checkDone()};
+$('bClose').onclick=closeQ;
+$('bTimer').onclick=()=>startTimer();
+$('bUndo').onclick=()=>{const h=S.hist.pop();if(!h)return;try{const o=JSON.parse(h);S.teams=o.teams;S.used=o.used}catch(e){}save();render()};
+$('bSetup').onclick=()=>openSetup(true);
+$('bCancel').onclick=()=>$('ovS').classList.remove('on');
+$('bEnd').onclick=showEnd;
+$('bBack').onclick=()=>$('ovE').classList.remove('on');
+$('nTeams').onchange=e=>{const prev=[...document.querySelectorAll('#names input')].map(x=>x.value);names(+e.target.value,prev)};
+$('fS').addEventListener('submit',e=>{e.preventDefault();
+  const ns=[...document.querySelectorAll('#names input')].map((x,i)=>x.value.trim()||'Đội '+(i+1));
+  S={teams:ns.map(name=>({name,score:0,star:0,shield:0})),used:{},hist:[],autoW:$('autoW').checked};save();render();$('ovS').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ovW').classList.contains('on')){closeWheel();return}if($('ovQ').classList.contains('on'))closeQ();$('ovE').classList.remove('on')}});
+
+load();
+if(!S.teams.length){S.teams=[1,2,3,4].map(n=>({name:'Đội '+n,score:0}));render();openSetup(false)}else render();
+}
+</script>
+</body>
+</html>

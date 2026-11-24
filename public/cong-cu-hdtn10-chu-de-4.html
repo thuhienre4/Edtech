@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề 4: Chủ động, tự tin trong học tập và giao tiếp – HĐTN 10</title>
+<style>
+:root{--navy:#1D2B4F;--cream:#FBF8F1;--blue:#2F6FDE;--orange:#F28C28;--orangeD:#B4530F;--soft:#EEF3FA;--text:#3E4A5E;--green:#1E8E5A;--red:#C0392B;--card:#FFFDF9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f1730;font-family:"Segoe UI",Arial,"Helvetica Neue",sans-serif;overflow:hidden;user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center center;background:var(--cream);color:var(--navy);overflow:hidden;border-radius:6px}
+.slide{position:absolute;inset:0;padding:70px 90px 90px;display:flex;flex-direction:column;gap:26px}
+.slide.alt{background:var(--soft)}.slide.dark{background:var(--navy);color:var(--cream)}.slide.accent{background:var(--orange)}
+.eyebrow{font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orangeD);margin:0}
+.dark .eyebrow{color:#F5A25D}.accent .eyebrow{color:var(--navy)}
+h1{font-size:84px;line-height:1.1;margin:0;font-weight:800}
+h2{font-size:52px;line-height:1.15;margin:0;font-weight:800}
+h3{font-size:30px;margin:0;line-height:1.25}
+p{margin:0;font-size:26px;line-height:1.45}
+.lead{font-size:30px;color:#4A5568}.dark .lead{color:#C9D6EA}
+.row{display:flex;gap:24px}.col{display:flex;flex-direction:column;gap:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border-radius:20px;padding:26px 30px;border-top:7px solid var(--blue);display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 rgba(29,43,79,.06)}
+.card.o{border-top-color:var(--orange)}
+.dark .card{background:#2A3B63;color:var(--cream);border-top-color:var(--orange)}
+.card p{color:var(--text);font-size:24px}.dark .card p{color:#DCE5F2}
+.num{font-size:19px!important;font-weight:800;letter-spacing:.06em;color:var(--blue)!important;text-transform:uppercase}
+.card.o .num{color:var(--orangeD)!important}.dark .num{color:#F5A25D!important}
+.say{background:#FFF1E2;border-left:9px solid var(--orange);border-radius:14px;padding:20px 28px}
+.btn{font:inherit;font-size:22px;font-weight:700;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;background:var(--blue);color:#fff}
+.btn.o{background:var(--orange);color:var(--navy)}.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn:active{transform:scale(.97)}
+.hint{font-size:20px;color:#6B7689}.dark .hint{color:#AFC0DA}
+/* reveal */
+.rv{cursor:pointer;position:relative}
+.rv .ans{display:none}.rv.on .ans{display:block;animation:pop .3s ease-out}
+.rv .tap{font-size:18px;color:#8A94A6;font-style:italic}.rv.on .tap{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+/* flip cards */
+.flip{perspective:1000px;cursor:pointer;height:100%}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.flip .f{background:var(--card);border:3px solid #D5DDEA}
+.flip .b{transform:rotateY(180deg);color:#fff}
+.flip .b.cd{background:var(--blue)}.flip .b.bd{background:var(--orange);color:var(--navy)}
+.flip .f p{font-size:25px;color:var(--navy)}.flip .b p{font-size:22px;color:inherit}
+.flip .b h3{font-size:36px}
+/* gift boxes */
+.gift{background:var(--orange);border-radius:18px;min-height:150px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:30px;font-weight:800;color:var(--navy);text-align:center;padding:18px;transition:transform .15s}
+.gift:hover{transform:translateY(-3px)}
+.gift.open{background:var(--card);border:3px solid var(--orange);cursor:default;font-size:24px;font-weight:600;justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:6px;text-align:left}
+.gift.open b{font-size:19px;color:var(--orangeD);letter-spacing:.06em;text-transform:uppercase}
+.gift.used{opacity:.55}
+/* quiz */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opt{font:inherit;text-align:left;font-size:25px;background:var(--card);border:3px solid #C9D3E3;border-radius:16px;padding:16px 22px;cursor:pointer;color:var(--navy)}
+.opt.ok{background:#DFF3E8;border-color:var(--green)}.opt.ok::after{content:"  ✔ Đúng";font-weight:800;color:var(--green)}
+.opt.no{background:#FBE3E0;border-color:var(--red)}.opt.no::after{content:"  ✘ Chưa đúng";font-weight:800;color:var(--red)}
+.fb{font-size:24px;font-weight:700;min-height:34px}
+/* drag sort */
+.pool{flex-shrink:0;display:flex;flex-wrap:wrap;gap:12px;min-height:70px;padding:14px;border:3px dashed #B8C4D8;border-radius:16px;background:#fff8}
+.chip{background:var(--card);border:2px solid #9FB0CC;border-radius:999px;padding:10px 20px;font-size:22px;cursor:grab;color:var(--navy)}
+.chip.sel{outline:4px solid var(--orange)}
+.chip.ok{border-color:var(--green);background:#DFF3E8}.chip.no{border-color:var(--red);background:#FBE3E0}
+.zone{flex:1;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.zone h3{font-size:28px}.zone .chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;flex:1}
+.zone.z1{background:#E3ECFC;border:3px solid var(--blue)}.zone.z2{background:#FFEBD6;border:3px solid var(--orange)}
+.zone.over{filter:brightness(.95)}
+/* wheel */
+#wheelBox{display:flex;gap:50px;align-items:center;flex:1}
+canvas{display:block}
+.bigname{font-size:96px;font-weight:800;color:var(--blue);min-height:110px}
+/* order game */
+.piece{font:inherit;font-size:23px;text-align:left;background:var(--card);border:2px solid #C9D3E3;border-radius:14px;padding:12px 18px;cursor:pointer;color:var(--navy)}
+.piece.done{background:#DFF3E8;border-color:var(--green);cursor:default}
+.piece.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.built{background:#fff;border:3px solid var(--green);border-radius:16px;padding:18px 22px;font-size:25px;min-height:150px;line-height:1.5}
+/* table */
+table{border-collapse:collapse;width:100%}th{background:var(--navy);color:#fff;font-size:23px;text-align:left;padding:12px 16px}td{font-size:23px;padding:12px 16px;background:var(--card);border-bottom:2px solid #D5DDEA}
+/* chrome */
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:10px;opacity:.15;transition:opacity .2s;z-index:50}
+#bar:hover{opacity:1}
+#bar button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:999px;padding:8px 14px;background:#ffffffe6;color:var(--navy);cursor:pointer}
+#bar .mid{color:#fff;font-size:15px}
+#score{position:fixed;top:12px;right:12px;background:#ffffffee;border-radius:16px;padding:12px 14px;z-index:60;box-shadow:0 6px 24px #0005;display:none;min-width:250px}
+#score.show{display:block}
+#score h4{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.team{display:flex;align-items:center;gap:8px;margin:5px 0}
+.team input{width:90px;font:inherit;font-size:15px;border:1px solid #ccd;border-radius:6px;padding:3px 6px}
+.team .pt{width:42px;text-align:center;font-size:22px;font-weight:800;color:var(--blue)}
+.team button{border:0;border-radius:8px;width:30px;height:30px;font-size:18px;font-weight:800;cursor:pointer;background:var(--soft);color:var(--navy)}
+#timer{position:fixed;top:12px;left:12px;background:#ffffffee;border-radius:16px;padding:10px 14px;z-index:60;box-shadow:0 6px 24px #0005;display:none;align-items:center;gap:8px}
+#timer.show{display:flex}
+#timer .t{font-size:40px;font-weight:800;color:var(--navy);min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+#timer .t.end{color:var(--red);animation:blink 1s steps(2) 3}
+@keyframes blink{50%{opacity:.2}}
+#timer button{border:0;border-radius:8px;padding:6px 9px;font-size:14px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--navy)}
+.tbtn{position:absolute;right:90px;top:66px}
+.pill{display:inline-block;font-size:20px;font-weight:800;border-radius:999px;padding:5px 16px;background:var(--blue);color:#fff}
+.notes{display:none}
+#help{position:fixed;inset:0;background:#0009;z-index:80;display:none;align-items:center;justify-content:center}
+#help.show{display:flex}
+#help div{background:#fff;border-radius:18px;padding:28px 36px;max-width:640px;font-size:18px;line-height:1.6;color:var(--navy)}
+kbd{background:var(--soft);border-radius:6px;padding:2px 8px;font-weight:700}
+.taskhd{display:flex;align-items:center;gap:16px}.tbadge{background:var(--navy);color:#fff;font-size:20px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:6px 18px}
+.meta{display:flex;gap:16px}.mchip{flex:1;background:#fff;border:2px solid #D5DDEA;border-radius:14px;padding:12px 18px;display:flex;flex-direction:column;gap:2px}
+.mchip span{font-size:17px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orangeD)}.mchip b{font-size:24px;line-height:1.3;color:var(--navy)}
+.tsteps{display:flex;flex-direction:column;gap:22px}.tstep{display:flex;gap:16px;align-items:flex-start}
+.tstep i{font-style:normal;flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.tstep p{font-size:29px;padding-top:4px}.crit p{font-size:27px}.crit p:not(.num)::before{content:"☐ ";color:var(--green);font-weight:800}
+.hw{background:#fff;border-radius:18px;border:3px dashed var(--orange);padding:24px 28px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+
+<div id="score"><h4>🏆 Bảng điểm thi đua</h4><div id="teams"></div>
+<div style="display:flex;gap:6px;margin-top:8px"><button class="btn ghost" style="font-size:13px;padding:4px 10px;color:var(--navy)" onclick="resetScore()">Đặt lại</button></div></div>
+
+<div id="timer"><span class="t" id="tval">00:00</span>
+<button onclick="startTimer(30)">30s</button><button onclick="startTimer(60)">1′</button><button onclick="startTimer(180)">3′</button><button onclick="startTimer(300)">5′</button><button onclick="pauseTimer()" id="tpause">⏸</button><button onclick="toggleTimer(false)">✕</button></div>
+
+<div id="bar">
+ <div><button onclick="go(-1)">◀ Trước</button> <button onclick="go(1)">Sau ▶</button></div>
+ <div class="mid" id="count"></div>
+ <div><button onclick="toggleScore()">🏆 Điểm (D)</button> <button onclick="toggleTimer()">⏱ Đồng hồ (T)</button> <button onclick="fs()">⛶ Toàn màn hình (F)</button> <button onclick="help(true)">?</button></div>
+</div>
+
+<div id="help" onclick="help(false)"><div>
+<h3 style="font-size:26px;margin-bottom:8px">Hướng dẫn sử dụng</h3>
+<kbd>→</kbd> / <kbd>Space</kbd> / <kbd>PageDown</kbd>: slide sau &nbsp; <kbd>←</kbd>: slide trước<br>
+<kbd>F</kbd>: toàn màn hình &nbsp; <kbd>D</kbd>: bảng điểm 4 tổ &nbsp; <kbd>T</kbd>: đồng hồ đếm ngược<br>
+<kbd>Home</kbd> / <kbd>End</kbd>: slide đầu / cuối<br>
+Bấm vào thẻ, hộp quà, đáp án… để tương tác. Thanh công cụ hiện khi rê chuột xuống đáy màn hình.<br>
+File chạy hoàn toàn <b>không cần Internet</b>: mở bằng Chrome, Edge hoặc Cốc Cốc.
+</div></div>
+
+<script>
+/* ============ DATA ============ */
+const S=[];
+const add=(o)=>S.push(o);
+function task(o){add({cls:o.cls||"alt",html:`<div class="taskhd"><span class="tbadge">📋 NHIỆM VỤ</span><p class="eyebrow">${o.tag}</p></div><h2 style="font-size:46px">${o.title}</h2>
+<div class="meta"><div class="mchip"><span>👥 Hình thức</span><b>${o.mode}</b></div><div class="mchip"><span>⏱ Thời gian</span><b>${o.time}</b></div><div class="mchip" style="flex:1.6"><span>📄 Sản phẩm</span><b>${o.product}</b></div></div>
+<div class="row" style="flex:1;align-items:stretch"><div class="card" style="flex:1.6"><p class="num">Các bước thực hiện</p><div class="tsteps">${o.steps.map((s,i)=>`<div class="tstep"><i>${i+1}</i><p>${s}</p></div>`).join('')}</div></div>
+<div class="card o crit" style="flex:1"><p class="num">Hoàn thành khi</p>${o.crit.map(c=>`<p>${c}</p>`).join('')}${o.secs?`<div style="margin-top:auto"><button class="btn o" onclick="startTimer(${o.secs})">⏱ Bắt đầu tính giờ</button></div>`:''}</div></div>`})}
+function homework(tag,items){add({cls:"accent",html:`<div class="taskhd"><span class="tbadge">🏠 NHIỆM VỤ VỀ NHÀ</span><p class="eyebrow">${tag}</p></div><h2>Trước giờ học sau, em cần</h2>
+<div class="col" style="flex:1;justify-content:center">${items.map((t,i)=>`<div class="hw row" style="align-items:center"><span class="pill" style="font-size:26px;min-width:56px;text-align:center">${i+1}</span><p style="font-size:28px">${t}</p></div>`).join('')}</div>`})}
+
+add({cls:"dark",html:`<p class="eyebrow">Hoạt động trải nghiệm, hướng nghiệp 10 · Kết nối tri thức</p>
+<div class="col" style="flex:1;justify-content:center;gap:28px"><p class="eyebrow" style="font-size:28px">Chủ đề 4</p>
+<h1>Chủ động, tự tin trong học tập và giao tiếp</h1><p class="lead">Chủ động để làm chủ việc học – Tự tin để kết nối mọi người</p></div>
+<div class="row" style="justify-content:space-between;align-items:center"><p class="hint" contenteditable="true">Giáo viên: [Họ và tên] · Lớp: [10A__] (bấm để sửa)</p><button class="btn o" onclick="help(true)">Hướng dẫn sử dụng</button></div>`});
+
+add({html:`<p class="eyebrow">Mục tiêu chủ đề</p><h2>Sau chủ đề này, em có thể</h2>
+<div class="g2">
+<div class="card rv" onclick="this.classList.add('on')"><p class="num">01</p><h3>Chủ động</h3><p class="tap">Bấm để xem</p><p class="ans">Thể hiện sự chủ động trong các môi trường học tập, giao tiếp khác nhau.</p></div>
+<div class="card o rv" onclick="this.classList.add('on')"><p class="num">02</p><h3>Tự tin, thân thiện</h3><p class="tap">Bấm để xem</p><p class="ans">Tự tin khi giao tiếp, ứng xử; thân thiện với bạn bè, thầy cô.</p></div>
+<div class="card o rv" onclick="this.classList.add('on')"><p class="num">03</p><h3>Ứng xử trong gia đình</h3><p class="tap">Bấm để xem</p><p class="ans">Ứng xử phù hợp trong các tình huống giao tiếp ở gia đình.</p></div>
+<div class="card rv" onclick="this.classList.add('on')"><p class="num">04</p><h3>Rèn luyện</h3><p class="tap">Bấm để xem</p><p class="ans">Lập và thực hiện kế hoạch rèn luyện tính chủ động, tự tin.</p></div></div>`});
+
+add({cls:"accent",html:`<p class="eyebrow">Luật thi đua</p><h1>4 tổ – 4 tiết – 1 nhà vô địch</h1>
+<div class="g3" style="margin-top:10px">
+<div class="card"><p class="num">Cộng điểm</p><h3>Trả lời đúng, xung phong, đóng vai hay</h3><p>+1 đến +3 điểm</p></div>
+<div class="card"><p class="num">Công cụ</p><h3>Bảng điểm: phím D<br>Đồng hồ: phím T</h3><p>Mở lúc nào cũng được</p></div>
+<div class="card"><p class="num">Cuối chủ đề</p><h3>Tổ nhiều điểm nhất</h3><p>được tuyên dương trước lớp</p></div></div>
+<div><button class="btn" onclick="toggleScore(true)">Mở bảng điểm và đặt tên tổ</button></div>`});
+
+/* --- TIẾT 1: flip game --- */
+const behs=[["Tự đặt câu hỏi khi chưa hiểu bài",1],["Chờ cô nhắc mới làm bài tập",0],["Tự lập thời gian biểu ôn thi",1],["Chép lời giải của bạn trong nhóm chat",0],["Xung phong thuyết trình cho nhóm",1],["Im lặng dù có ý kiến khác trong nhóm",0],["Chủ động chào hỏi bạn mới chuyển đến",1],["Chỉ học khi sắp kiểm tra",0]];
+task({tag:"Tiết 1 · Khởi động",title:"Trò chơi: Chủ động hay Bị động?",mode:"Cả lớp, cá nhân",time:"7 phút",secs:0,product:"Lựa chọn bằng thẻ màu và lời giải thích",
+steps:["Nhận 2 thẻ: <b>XANH</b> = chủ động, <b>CAM</b> = bị động.","Đọc hành vi trên màn hình, suy nghĩ <b>5 giây</b>.","Cả lớp giơ thẻ cùng lúc khi GV hô “Giơ!”.","Bạn được mời giải thích vì sao chọn như vậy."],
+crit:["Giơ thẻ đúng lúc, không nhìn bạn","Giải thích được ít nhất 1 lựa chọn","Tổ có nhiều bạn đúng nhất được +1 điểm"]});
+add({html:`<p class="eyebrow">Tiết 1 · Khởi động</p><h2>Chủ động hay Bị động?</h2>
+<p class="hint">Cả lớp giơ thẻ XANH (chủ động) hoặc CAM (bị động) trong 5 giây, rồi GV bấm thẻ để lật đáp án.</p>
+<div class="g4" style="flex:1;grid-auto-rows:1fr">${behs.map(([t,c],i)=>`<div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><p class="num" style="color:#8A94A6!important">Hành vi ${i+1}</p><p>${t}</p></div><div class="b ${c?'cd':'bd'}"><h3>${c?'✔ Chủ động':'✘ Bị động'}</h3><p>${t}</p></div></div></div>`).join('')}</div>`});
+
+task({tag:"Tiết 1 · Hoạt động 1",title:"Tìm biểu hiện của sự chủ động",mode:"Nhóm 6–8 HS (4 nhóm)",time:"3′ cá nhân + 4′ nhóm + 1′ trình bày",secs:420,product:"Giấy A0 “khăn trải bàn”",
+steps:["Nhận môi trường của nhóm: lớp học · ở nhà · CLB · trên mạng.","Mỗi bạn viết ý kiến riêng vào ô của mình (3 phút).","Cả nhóm chọn ý đúng nhất, ghi vào ô giữa (4 phút).","Dán lên bảng, cử 1 bạn trình bày trong 1 phút."],
+crit:["Mỗi thành viên có ít nhất 2 ý","Ô giữa có 4–5 biểu hiện cụ thể","Trình bày rõ ràng, đúng giờ"]});
+add({cls:"alt",html:`<p class="eyebrow">Tiết 1 · Hoạt động 1</p><h2>Chủ động trong các môi trường</h2>
+<p class="lead">Kĩ thuật “Khăn trải bàn”: 3 phút viết cá nhân → 4 phút thống nhất ý chung</p>
+<div class="g4"><div class="card"><p class="num">Nhóm 1</p><h3>Trên lớp học</h3><p>Em chủ động thế nào trong giờ học?</p></div>
+<div class="card o"><p class="num">Nhóm 2</p><h3>Ở nhà, tự học</h3><p>Em tự học, ôn bài ra sao?</p></div>
+<div class="card"><p class="num">Nhóm 3</p><h3>CLB, tập thể</h3><p>Em tham gia, đóng góp thế nào?</p></div>
+<div class="card o"><p class="num">Nhóm 4</p><h3>Môi trường mạng</h3><p>Em học và giao tiếp online ra sao?</p></div></div>
+<div class="row"><button class="btn" onclick="startTimer(180)">⏱ Bắt đầu 3 phút</button><button class="btn o" onclick="startTimer(240)">⏱ Thảo luận 4 phút</button></div>`});
+
+add({html:`<p class="eyebrow">Tiết 1 · Hoạt động 1 – Chốt kiến thức</p><h2>Người chủ động không chờ nhắc nhở</h2>
+<p class="hint">Mời các nhóm trình bày trước, sau đó bấm từng thẻ để đối chiếu.</p>
+<div class="g4">${[["Trên lớp","Chuẩn bị bài; mạnh dạn hỏi; xung phong phát biểu, nhận nhiệm vụ."],["Ở nhà","Tự lập thời gian biểu; tự giác ôn bài; tìm thêm tài liệu."],["CLB, tập thể","Tự đăng kí tham gia; đề xuất ý tưởng; kết nối thành viên."],["Trên mạng","Chọn nguồn học liệu tin cậy; học nhóm online; quản lí thời gian; giao tiếp văn minh."]].map(([a,b],i)=>`<div class="card ${i%2?'o':''} rv" onclick="this.classList.add('on')"><h3>${a}</h3><p class="tap">Bấm để xem</p><p class="ans">${b}</p></div>`).join('')}</div>
+<div class="say rv" onclick="this.classList.add('on')"><p class="tap">Bấm để xem kết luận</p><p class="ans"><b>Chủ động</b> = tự đặt mục tiêu → tự lập kế hoạch → tự giác thực hiện → chịu trách nhiệm về kết quả.</p></div>`});
+
+task({tag:"Tiết 1 · Hoạt động 2",title:"Nhận diện sự tự tin, thân thiện",mode:"Cả lớp → cặp đôi",time:"20 phút",secs:300,product:"Phiếu học tập số 1 + bảng phân loại",
+steps:["<b>Phần 1:</b> Xem 2 bạn diễn không lời, đoán ai tự tin, chỉ ra chi tiết.","<b>Phần 2:</b> Cùng bạn bên cạnh hoàn thành Phiếu số 1 (5 phút).","<b>Phần 3:</b> Lên bảng kéo thả các biểu hiện vào đúng cột.","Trả lời: tự tin khác tự cao ở điểm nào?"],
+crit:["Phiếu có đủ 3 mặt: lời nói · cử chỉ · thái độ","Xếp đúng ít nhất 8/10 thẻ","Nêu được 1 điểm khác nhau giữa tự tin và tự cao"]});
+add({cls:"alt",html:`<p class="eyebrow">Tiết 1 · Hoạt động 2</p><h2>Giải mã ngôn ngữ cơ thể</h2>
+<div class="row"><div class="card" style="flex:1"><p class="num">Phần 1 · Diễn không lời</p><p>2 bạn bốc thẻ bí mật, diễn cảnh bước vào phòng và chào thầy cô: một người <b>tự tin</b>, một người <b>rụt rè</b>. Cả lớp đoán và chỉ ra chi tiết giúp mình nhận ra.</p></div>
+<div class="card o" style="flex:1"><p class="num">Thẻ bí mật</p><div class="row"><div class="gift" style="flex:1" onclick="this.classList.add('open');this.innerHTML='<b>Thẻ A</b>Đi thẳng lưng, nhìn thầy cô, mỉm cười, chào rõ ràng'">Thẻ A</div><div class="gift" style="flex:1" onclick="this.classList.add('open');this.innerHTML='<b>Thẻ B</b>Cúi đầu, đi nép, tránh ánh mắt, chào lí nhí'">Thẻ B</div></div><p class="hint">Chỉ đưa cho 2 bạn diễn xem!</p></div></div>
+<div class="card" style="flex:none"><p class="num">Phần 2 · Thảo luận cặp đôi – 5 phút</p><p>Biểu hiện của người tự tin, thân thiện về lời nói · cử chỉ, ánh mắt · thái độ. Tự tin khác tự cao ở điểm nào?</p></div>`});
+
+const chips=[["Nói rõ ràng, vừa đủ nghe",1],["Nhìn vào người đối diện",1],["Mỉm cười, gật đầu khi lắng nghe",1],["Dám nói “không” đúng lúc",1],["Chủ động làm quen",1],["Nói lí nhí, ấp úng",0],["Cúi đầu, tránh ánh mắt",0],["Ngắt lời, coi thường người khác",0],["Khoanh tay, quay mặt đi",0],["Ngại hỏi dù chưa hiểu",0]];
+add({id:"sort",html:`<p class="eyebrow">Tiết 1 · Hoạt động 2 – Trò chơi phân loại</p><h2>Kéo thả vào đúng cột</h2>
+<p class="hint">Kéo thẻ (hoặc bấm chọn thẻ rồi bấm vào cột). Xong bấm “Kiểm tra”.</p>
+<div class="pool" id="pool">${shuffle(chips.map((c,i)=>i)).map(i=>`<div class="chip" draggable="true" data-i="${i}" data-k="${chips[i][1]}">${chips[i][0]}</div>`).join('')}</div>
+<div class="row" style="flex:1"><div class="zone z1" data-k="1"><h3>✔ Tự tin, thân thiện</h3><div class="chips"></div></div><div class="zone z2" data-k="0"><h3>✘ Chưa tự tin / chưa thân thiện</h3><div class="chips"></div></div></div>
+<div class="row" style="align-items:center"><button class="btn" onclick="checkSort()">Kiểm tra</button><button class="btn ghost" onclick="render()">Làm lại</button><p class="fb" id="sortfb"></p></div>`,init:initSort});
+
+add({cls:"dark",html:`<p class="eyebrow">Quy tắc giao tiếp tự tin</p><h2>Nhớ “3T”</h2><p class="hint">Bấm từng chữ T để mở.</p>
+<div class="g3" style="flex:1">${[["Tư thế","Đứng hoặc ngồi thẳng, vai thả lỏng."],["Tầm mắt","Nhìn vào người đối diện, vào cả lớp."],["Tiếng nói","Rõ ràng, vừa đủ nghe, không quá nhanh."]].map(([a,b])=>`<div class="card rv" onclick="this.classList.add('on')"><p style="font-size:120px;font-weight:800;color:#F5A25D;line-height:1">T</p><p class="tap" style="color:#AFC0DA">Bấm để mở</p><div class="ans"><h3>${a}</h3><p>${b}</p></div></div>`).join('')}</div>
+<p class="lead"><b>Tự tin ≠ tự cao:</b> người tự tin tôn trọng, lắng nghe người khác; người tự cao coi thường người khác.</p>`});
+
+/* --- TIẾT 2 --- */
+homework("Sau tiết 1",["Tự chấm cột <b>“Đầu chủ đề”</b> trong Phiếu tự đánh giá (thang 1–5).","Nhớ lại <b>một tình huống</b> em từng thấy khó khăn khi giao tiếp để chia sẻ.","Chuẩn bị phần tự giới thiệu 1 phút: <b>tên · sở thích · một điểm mạnh</b>."]);
+task({tag:"Tiết 2 · Khởi động",title:"Một phút tự giới thiệu",mode:"Cá nhân (3 bạn do vòng quay chọn)",time:"5 phút",secs:0,product:"Phần nói 1 phút trước lớp",
+steps:["Vòng quay chọn ngẫu nhiên số thứ tự.","Bạn được chọn lên trước lớp, nói trong 1 phút.","Nội dung: tên · sở thích · một điểm mạnh của em.","Cả lớp khen 1 điểm tốt, góp ý 1 điểm theo “3T”."],
+crit:["Nói đủ 3 nội dung, không quá 1 phút","Đứng thẳng, nhìn về phía lớp, nói rõ","Lời góp ý tôn trọng, cụ thể"]});
+add({id:"wheel",cls:"alt",html:`<p class="eyebrow">Tiết 2 · Khởi động</p><h2>Vòng quay: Một phút tự giới thiệu</h2>
+<div id="wheelBox"><canvas id="wc" width="560" height="560" style="cursor:pointer"></canvas>
+<div class="col" style="flex:1"><p class="lead">Bạn được chọn tự giới thiệu 1 phút: <b>tên · sở thích · một điểm mạnh</b>, nhớ “3T”.</p>
+<div class="bigname" id="wname">?</div>
+<div class="row" style="align-items:center;flex-wrap:wrap"><button class="btn o" onclick="spin()">🎯 Quay</button><button class="btn" onclick="startTimer(60)">⏱ 1 phút</button>
+<label style="font-size:22px">Sĩ số: <input id="ss" type="number" min="2" max="60" value="40" style="width:80px;font-size:22px;padding:4px" onchange="setWheel()"></label>
+<label style="font-size:20px"><input type="checkbox" id="norep" checked> Không lặp lại số đã quay</label></div>
+<p class="hint">Quay ra số thứ tự trong sổ điểm danh. Có thể dán danh sách tên (mỗi tên một dòng) vào ô dưới:</p>
+<textarea id="names" rows="3" style="font:inherit;font-size:18px;border-radius:10px;border:2px solid #C9D3E3;padding:8px" placeholder="Nguyễn Văn A&#10;Trần Thị B&#10;..." onchange="setWheel()"></textarea></div></div>`,init:initWheel});
+
+task({tag:"Tiết 2 · Hoạt động 3",title:"Trạm tình huống: Em sẽ chủ động thế nào?",mode:"4 nhóm xoay vòng 4 trạm",time:"4 × 3 phút + 4 phút báo cáo",secs:180,product:"Giấy nhớ cách xử lý tại mỗi trạm",
+steps:["Mỗi nhóm bắt đầu ở một trạm (góc lớp).","Đọc tình huống, ghi <b>ít nhất 2 cách làm chủ động</b> lên giấy nhớ, không trùng nhóm trước.","Nghe hiệu lệnh, xoay theo chiều kim đồng hồ sang trạm mới.","Về trạm xuất phát, chọn cách hay nhất để trình bày."],
+crit:["Đi đủ 4 trạm","Mỗi cách làm là một việc làm cụ thể","Trả lời được: nhận ra vấn đề → đề xuất → làm ngay"]});
+add({cls:"alt",html:`<p class="eyebrow">Tiết 2 · Hoạt động 3</p><h2>Trạm tình huống: Em sẽ chủ động thế nào?</h2>
+<p class="hint">4 trạm · mỗi trạm 3 phút · ghi ít nhất 2 cách làm. Bấm thẻ để xem gợi ý sau khi các nhóm trình bày.</p>
+<div class="g2">${[["Trạm 1 · Bài thuyết trình nhóm","Ai cũng chờ người khác nhận việc trước.","Xung phong làm nhóm trưởng hoặc đề xuất chia việc theo thế mạnh; lập bảng phân công, hạn hoàn thành."],["Trạm 2 · Kiểm tra giữa kì","Em học chưa tốt môn Toán, tuần sau kiểm tra.","Xác định phần còn yếu; lập lịch ôn mỗi ngày; nhờ bạn, thầy cô giải đáp; làm thêm đề."],["Trạm 3 · CLB Tiếng Anh","Em muốn tham gia nhưng không quen ai.","Chủ động đăng kí; buổi đầu chào hỏi, tự giới thiệu; nhận một việc nhỏ để làm quen."],["Trạm 4 · Nhóm học online","Nhiều bạn chỉ “thả tim”, không góp ý kiến.","Đặt câu hỏi gợi mở, nhắc tên từng bạn; đề xuất nội quy nhóm và phân công rõ."]].map(([a,b,c],i)=>`<div class="card ${i==1||i==2?'o':''} rv" onclick="this.classList.add('on')"><p class="num">${a}</p><p style="color:var(--navy);font-weight:600">${b}</p><p class="tap">Bấm để xem gợi ý</p><p class="ans">💡 ${c}</p></div>`).join('')}</div>
+<div><button class="btn" onclick="startTimer(180)">⏱ 3 phút mỗi trạm</button></div>`});
+
+add({html:`<p class="eyebrow">Tiết 2 · Hoạt động 3 – Chốt kiến thức</p><h2>Công thức của sự chủ động</h2>
+<div class="row" style="align-items:stretch">${[["Bước 1","Nhận ra vấn đề","Mình đang gặp khó khăn gì? Cần làm gì?"],["Bước 2","Đề xuất cách làm","Mình có thể làm gì, nhờ ai hỗ trợ?"],["Bước 3","Bắt tay làm ngay","Lên lịch, hành động, tự kiểm tra kết quả."]].map(([a,b,c],i)=>`${i?'<p style="font-size:60px;font-weight:800;color:var(--orange);align-self:center">→</p>':''}<div class="card ${i==1?'o':''} rv" style="flex:1" onclick="this.classList.add('on')"><p class="num">${a}</p><h3>${b}</h3><p class="tap">Bấm để xem</p><p class="ans">${c}</p></div>`).join('')}</div>`});
+
+const gifts4=[["Bạn mới","Một bạn mới chuyển đến lớp, ngồi một mình giờ ra chơi."],["Mất vở","Bạn thân mượn vở rồi làm mất, em rất bực."],["Khác ý kiến","Em không đồng ý với ý kiến của nhóm trưởng."],["Nhờ chép bài","Một bạn nhờ em cho chép bài trong giờ kiểm tra."],["Trên mạng","Một bạn trong lớp bị chế ảnh, phát tán trong nhóm chat lớp; nhiều người thả biểu tượng cười."]];
+task({tag:"Tiết 2 · Hoạt động 4",title:"Đóng vai: Giao tiếp với bạn bè",mode:"Nhóm (bốc hộp quà)",time:"4′ chuẩn bị + 2′ diễn/nhóm",secs:240,product:"Tiểu phẩm 2 phút",
+steps:["Đại diện nhóm chọn 1 hộp quà để nhận tình huống.","Phân vai, thống nhất cách giải quyết (4 phút).","Diễn trước lớp trong 2 phút.","Nhóm khác chấm 1–3 điểm bằng ngón tay và góp ý."],
+crit:["Lời nói phù hợp, tôn trọng","Thể hiện đủ “3T”","Giải quyết hợp lí, giữ được tình bạn"]});
+add({html:`<p class="eyebrow">Tiết 2 · Hoạt động 4</p><h2>Hộp quà bí mật: Đóng vai với bạn bè</h2>
+<p class="hint">Mỗi nhóm chọn một hộp quà. Chuẩn bị 4 phút · diễn 2 phút. Tiêu chí: lời nói tôn trọng · đủ “3T” · giải quyết hợp lí.</p>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;flex:1">${gifts4.map(([a,b],i)=>`<div class="gift" style="height:100%" onclick="openGift(this,'Tình huống ${i+1} · ${a}','${b}')">🎁<br>${i+1}</div>`).join('')}</div>
+<div class="row"><button class="btn o" onclick="startTimer(240)">⏱ Chuẩn bị 4 phút</button><button class="btn" onclick="startTimer(120)">⏱ Diễn 2 phút</button></div>`});
+
+add({html:`<p class="eyebrow">Tiết 2 · Hoạt động 4 – Chốt kiến thức</p><h2>Nói sao cho tự tin mà vẫn giữ tình bạn?</h2>
+<div class="g2">${[["Nói cảm xúc, không trách móc","“Mình cảm thấy buồn khi vở bị mất. Lần sau bạn cẩn thận hơn nhé.”"],["Góp ý có lí do và đề xuất","“Mình nghĩ khác một chút, vì…; hay nhóm thử cách này xem?”"],["Từ chối khéo việc sai","“Mình hiểu bạn đang lo, nhưng mình không thể cho chép. Tối nay mình ôn cùng bạn nhé.”"],["Trên mạng: không hùa theo","Không thả biểu tượng, không chia sẻ tiếp; nhắn riêng hỏi thăm bạn; đề nghị gỡ ảnh; báo GVCN."]].map(([a,b])=>`<div class="say rv" onclick="this.classList.add('on')"><p><b>${a}</b></p><p class="tap">Bấm để xem mẫu</p><p class="ans">${b}</p></div>`).join('')}</div>`});
+
+/* --- TIẾT 3 --- */
+task({tag:"Tiết 3 · Hoạt động 5",title:"Giao tiếp với thầy, cô giáo",mode:"Cả lớp → nhóm → cặp đôi",time:"20 phút",secs:0,product:"Đáp án · tiểu phẩm · tin nhắn hoàn chỉnh",
+steps:["<b>Chọn lời hay:</b> giơ thẻ A/B/C chọn cách nói phù hợp nhất.","<b>Đóng vai:</b> mỗi nhóm bốc 1 hộp quà tình huống, diễn 2 phút.","<b>Ghép tin nhắn:</b> sắp xếp các câu thành tin nhắn xin phép nghỉ học.","Rút ra nguyên tắc giao tiếp với thầy cô."],
+crit:["Chọn đúng và giải thích được lí do","Xưng hô đúng mực, lễ phép, trung thực","Tin nhắn đủ: chào – giới thiệu – nội dung – cảm ơn"]});
+add({html:`<p class="eyebrow">Tiết 3 · Hoạt động 5</p><h2>Chọn lời hay: Bài bị chấm thiếu điểm</h2>
+<p class="lead">Em thấy bài kiểm tra của mình bị chấm thiếu điểm. Em nói gì với cô?</p>
+<div class="col q" data-ans="2">${["“Cô chấm sai bài em rồi!”","(Im lặng, không dám hỏi.)","“Thưa cô, em xem lại bài thấy câu 3 em làm như thế này, cô xem giúp em có đúng không ạ?”"].map((t,i)=>`<button class="opt" onclick="pick(this,${i})"><b>${"ABC"[i]}.</b> ${t}</button>`).join('')}</div>
+<p class="fb"></p>`});
+
+const gifts5=[["Đi học muộn","Em đi học muộn vì xe hỏng giữa đường."],["Chưa hiểu bài","Thầy đã chuyển sang nội dung khác mà em chưa hiểu."],["Mời cô dự văn nghệ","Em muốn mời cô chủ nhiệm dự buổi văn nghệ của lớp."],["Xin nghỉ học","Em bị ốm, cần nhắn tin xin phép cô cho nghỉ học."]];
+add({cls:"alt",html:`<p class="eyebrow">Tiết 3 · Hoạt động 5</p><h2>Đóng vai: Giao tiếp với thầy, cô giáo</h2>
+<div class="g4" style="flex:1">${gifts5.map(([a,b],i)=>`<div class="gift" onclick="openGift(this,'Tình huống ${i+1} · ${a}','${b}')">🎁<br>${i+1}</div>`).join('')}</div>
+<div class="say rv" onclick="this.classList.add('on')"><p><b>Nguyên tắc giao tiếp với thầy cô</b> <span class="tap">– bấm để xem</span></p><p class="ans">Lễ phép, xưng hô đúng mực · chọn thời điểm phù hợp · ngắn gọn, trung thực · mạnh dạn hỏi, góp ý với thái độ cầu thị · biết cảm ơn và xin lỗi.</p></div>`});
+
+const msg=["Em chào cô ạ.","Em là Nguyễn Văn A, lớp 10A1.","Hôm nay em bị sốt nên xin phép cô cho em nghỉ học buổi sáng.","Em sẽ chép bài và hoàn thành bài tập đầy đủ.","Em cảm ơn cô ạ."];
+add({id:"order",html:`<p class="eyebrow">Tiết 3 · Hoạt động 5 – Trò chơi</p><h2>Ghép tin nhắn xin phép nghỉ học</h2>
+<p class="hint">Bấm các mảnh theo đúng thứ tự để tạo tin nhắn hoàn chỉnh gửi cô chủ nhiệm.</p>
+<div class="row" style="flex:1;align-items:flex-start"><div class="col" style="flex:1" id="pieces"></div>
+<div class="col" style="flex:1"><p class="num">Tin nhắn của lớp</p><div class="built" id="built"></div><p class="fb" id="orderfb"></p>
+<p class="hint">Gửi trong khoảng 6h–21h, tránh giờ nghỉ của thầy cô.</p><button class="btn ghost" style="align-self:flex-start;color:var(--navy)" onclick="render()">Làm lại</button></div></div>`,init:initOrder});
+
+const hot=[["Chọn ngành","Bố mẹ muốn em học ngành Y, còn em thích thiết kế đồ họa."],["Tranh giành máy tính","Em và em trai thường xuyên tranh giành máy tính."],["Ông bà nhắc nhở","Ông bà nhắc nhiều việc khiến em thấy khó chịu."],["Điểm kém","Em bị điểm kém, sợ bố mẹ buồn nên muốn giấu."]];
+task({tag:"Tiết 3 · Hoạt động 6",title:"Ghế nóng: Ứng xử trong gia đình",mode:"Cả lớp (1 bạn ngồi ghế nóng)",time:"25 phút (≈ 5 phút/tình huống)",secs:300,product:"Cách ứng xử của bạn ngồi ghế nóng",
+steps:["Bốc thăm 1 tình huống gia đình.","1 bạn ngồi ghế nóng đóng vai người con, 1 bạn đóng vai bố/mẹ/ông bà/em.","Cả lớp đặt câu hỏi cho bạn ngồi ghế nóng.","Nhận xét: bạn làm tốt điều gì? Có thể nói khác đi thế nào?"],
+crit:["Câu trả lời tôn trọng, chân thành","Thể hiện được sự lắng nghe","Đề xuất được cách giải quyết hợp lí"]});
+add({id:"hot",cls:"dark",html:`<p class="eyebrow">Tiết 3 · Hoạt động 6</p><h2>Ghế nóng: Ứng xử trong gia đình</h2>
+<p class="lead">Một bạn ngồi “ghế nóng” đóng vai người con – cả lớp đặt câu hỏi.</p>
+<div class="card" style="flex:1;justify-content:center;align-items:center;text-align:center"><p class="num" id="hotT">Bốc thăm tình huống</p><p id="hotB" style="font-size:44px;font-weight:700;color:#fff;line-height:1.3">🔥</p></div>
+<div class="row"><button class="btn o" onclick="drawHot()">🎲 Bốc thăm tình huống</button><button class="btn ghost" onclick="startTimer(180)">⏱ 3 phút</button></div>`});
+
+add({html:`<p class="eyebrow">Tiết 3 · Hoạt động 6 – Chốt kiến thức</p><h2>5 nguyên tắc giao tiếp trong gia đình</h2>
+<div class="col">${[["Tôn trọng","lễ phép với ông bà, cha mẹ; nhường nhịn em nhỏ."],["Lắng nghe","hiểu sự quan tâm phía sau lời nhắc nhở."],["Chân thành","trung thực kể cả khi có tin không vui."],["Bình tĩnh","chọn thời điểm phù hợp, kiềm chế cảm xúc khi bất đồng."],["Yêu thương","thể hiện bằng lời nói và việc làm hằng ngày."]].map(([a,b],i)=>`<div class="row rv" style="align-items:center" onclick="this.classList.add('on')"><span class="pill" style="font-size:26px;min-width:56px;text-align:center">${i+1}</span><p><b>${a}</b> <span class="tap">– bấm</span></p><p class="ans">– ${b}</p></div>`).join('')}</div>
+<p class="hint">Nhiệm vụ về nhà: làm 1 việc quan tâm người thân; cùng gia đình thống nhất giờ dùng điện thoại, máy tính.</p>`});
+
+/* --- TIẾT 4 --- */
+homework("Sau tiết 3",["Làm ít nhất <b>1 việc quan tâm</b> người thân (hỏi han, kể chuyện học tập, giúp việc nhà).","Cùng gia đình thống nhất <b>giờ dùng điện thoại, máy tính</b>.","Ghi lại cảm nhận để chia sẻ ở tiết 4."]);
+task({tag:"Tiết 4 · Hoạt động 7",title:"Lập kế hoạch “Thử thách 21 ngày”",mode:"Cá nhân → cặp đôi",time:"5′ chia sẻ + 10′ lập + 10′ góp ý",secs:600,product:"Phiếu kế hoạch (Phụ lục 3)",
+steps:["2–3 bạn chia sẻ việc đã làm với người thân.","Bốc thăm hoặc tự chọn 1 thử thách nhỏ.","Viết mục tiêu cụ thể, việc làm từng tuần, người hỗ trợ.","Đổi phiếu với bạn bên cạnh để góp ý, chọn “người đồng hành”."],
+crit:["Mục tiêu đo được (bao nhiêu lần, trong bao lâu)","Có việc làm cho cả 3 tuần","Có người đồng hành và cách tự kiểm tra"]});
+const challenges=["Mỗi ngày phát biểu ít nhất 1 lần","Mỗi tuần hỏi thầy cô 1 câu về bài học","Chào hỏi 1 bạn em ít khi nói chuyện","Tự lập thời gian biểu và đánh dấu hoàn thành mỗi tối","Xung phong trình bày sản phẩm nhóm 1 lần/tuần","Kể cho bố mẹ nghe 1 điều thú vị ở trường mỗi ngày","Khen ngợi chân thành 1 người mỗi ngày","Tập nói trước gương 2 phút theo “3T”","Đọc trước bài mới và ghi 1 câu hỏi","Nhận 1 việc tình nguyện trong lớp/CLB"];
+add({id:"chal",cls:"alt",html:`<p class="eyebrow">Tiết 4 · Hoạt động 7</p><h2>Thử thách 21 ngày</h2>
+<p class="lead">Đặt mục tiêu cụ thể, đo được, khả thi – chọn một bạn đồng hành nhắc nhau.</p>
+<div class="row" style="flex:1"><div class="card" style="flex:1.2;justify-content:center;align-items:center;text-align:center"><p class="num">Thử thách của em</p><p id="chalT" style="font-size:40px;font-weight:800;color:var(--navy);line-height:1.3">🎲</p><button class="btn o" onclick="drawChal()">Bốc thăm thử thách</button></div>
+<div class="col" style="flex:1"><div class="card"><p class="num">Tuần 1</p><p>Làm thử ở môn em thích nhất.</p></div><div class="card o"><p class="num">Tuần 2</p><p>Mở rộng sang 2–3 môn.</p></div><div class="card"><p class="num">Tuần 3</p><p>Làm ở mọi môn, mọi ngày.</p></div></div></div>`});
+
+const QS=[["Biểu hiện nào thể hiện sự chủ động trong học tập?",["Chờ thầy cô giao mới làm bài","Tự lập kế hoạch ôn tập trước kì kiểm tra","Chép bài của bạn cho nhanh","Chỉ học môn mình thích"],1],
+["Quy tắc “3T” trong giao tiếp tự tin gồm:",["Tươi – Tốt – Tỉnh","Tư thế – Tầm mắt – Tiếng nói","Tôn trọng – Thật thà – Tận tâm","Tập trung – Tự giác – Tích cực"],1],
+["Khi không đồng ý với ý kiến của nhóm trưởng, em nên:",["Im lặng cho qua","Bỏ nhóm","Nêu ý kiến, lí do và đề xuất một cách tôn trọng","Phàn nàn với bạn khác"],2],
+["Điểm khác nhau giữa tự tin và tự cao là:",["Người tự tin tôn trọng và lắng nghe người khác","Người tự tin luôn nói nhiều nhất","Người tự tin không bao giờ sai","Không có điểm khác nhau"],0],
+["Bài kiểm tra bị chấm thiếu điểm, em nên:",["Nói to trước lớp rằng cô chấm sai","Im lặng chịu thiệt","Gặp cô lúc phù hợp, lễ phép nhờ cô xem lại","Nhờ phụ huynh lên trường ngay"],2],
+["Câu nói nào thể hiện cảm xúc mà không trách móc?",["“Cậu lúc nào cũng vô trách nhiệm!”","“Mình thấy buồn khi vở bị mất, lần sau bạn cẩn thận nhé.”","“Từ giờ đừng mượn gì của mình nữa.”","“Ai mà chơi với cậu được.”"],1],
+["Thấy bạn bị chế ảnh trong nhóm chat lớp, em nên:",["Thả biểu tượng cười cho vui","Chia sẻ sang nhóm khác","Không hùa theo, hỏi thăm bạn và báo GVCN","Rời nhóm chat"],2],
+["Mục tiêu rèn luyện nào cụ thể, đo được nhất?",["Em sẽ tự tin hơn","Em sẽ cố gắng","Mỗi ngày phát biểu ít nhất 1 lần trong 3 tuần","Em sẽ thay đổi bản thân"],2]];
+add({cls:"accent",html:`<p class="eyebrow">Tiết 4 · Tổng kết</p><h1>Rung chuông vàng</h1>
+<div class="col" style="margin-top:10px">${["Mỗi câu có <b>15 giây</b> suy nghĩ – giơ thẻ <b>A – B – C – D</b>.","Trả lời sai thì ngồi xuống.","Mỗi bạn có <b>1 lần</b> “phao cứu trợ” từ khán giả.","Bạn trụ lại cuối cùng mang điểm về cho tổ!"].map((t,i)=>`<div class="row" style="align-items:center"><span class="pill" style="background:var(--navy);font-size:26px;min-width:56px;text-align:center">${i+1}</span><p style="font-size:30px">${t}</p></div>`).join('')}</div>`});
+QS.forEach((q,k)=>add({html:`<div class="row" style="justify-content:space-between;align-items:center"><p class="eyebrow">Rung chuông vàng · Câu ${k+1}/${QS.length}</p><button class="btn o" onclick="startTimer(15)">⏱ 15 giây</button></div>
+<h2 style="font-size:46px">${q[0]}</h2><div class="opts q" data-ans="${q[2]}">${q[1].map((t,i)=>`<button class="opt" onclick="pick(this,${i})"><b>${"ABCD"[i]}.</b> ${t}</button>`).join('')}</div>
+<p class="fb"></p><div><button class="btn ghost" style="color:var(--navy)" onclick="showAns(this)">Hiện đáp án</button></div>`}));
+
+task({tag:"Tiết 4 · Tổng kết",title:"Tự đánh giá sau chủ đề",mode:"Cá nhân",time:"5 phút",secs:300,product:"Phiếu tự đánh giá đã hoàn thành",
+steps:["Chấm 1–5 vào cột “Cuối chủ đề”.","So sánh với cột “Đầu chủ đề” em chấm ở tiết 1.","Khoanh tròn nội dung em tiến bộ nhất.","Viết 1 điều em muốn tiếp tục rèn luyện."],
+crit:["Chấm đủ 5 nội dung","Chỉ ra được 1 điểm tiến bộ","Có 1 mục tiêu rèn luyện tiếp"]});
+add({cls:"alt",html:`<p class="eyebrow">Tiết 4 · Tổng kết</p><h2>Em đã tiến bộ thế nào?</h2>
+<p class="lead">Chấm 1–5 vào Phiếu tự đánh giá, so sánh cột “Đầu chủ đề” và “Cuối chủ đề”.</p>
+<table><tr><th>Nội dung</th><th>Đầu chủ đề</th><th>Cuối chủ đề</th></tr>
+<tr><td>Tự giác học tập, mạnh dạn hỏi khi chưa hiểu</td><td>…/5</td><td>…/5</td></tr>
+<tr><td>Xung phong phát biểu, tự tin trình bày trước lớp</td><td>…/5</td><td>…/5</td></tr>
+<tr><td>Thân thiện với bạn bè, lễ phép với thầy cô</td><td>…/5</td><td>…/5</td></tr>
+<tr><td>Lắng nghe, chia sẻ với người thân</td><td>…/5</td><td>…/5</td></tr>
+<tr><td>Giao tiếp văn minh, an toàn trên mạng</td><td>…/5</td><td>…/5</td></tr></table>`});
+
+add({id:"rank",cls:"dark",html:`<p class="eyebrow">Kết quả thi đua</p><h2>Bảng xếp hạng các tổ</h2><div class="col" id="rankList" style="flex:1;justify-content:center"></div>`,init:showRank});
+
+add({cls:"dark",html:`<p class="eyebrow">Thông điệp</p><div class="col" style="flex:1;justify-content:center;gap:36px">
+<p style="font-size:60px;font-weight:800;line-height:1.25">Chủ động để làm chủ việc học.<br>Tự tin để kết nối mọi người.</p>
+<p class="lead">Nhiệm vụ tiếp nối: thực hiện “Thử thách 21 ngày”, báo cáo trong giờ Sinh hoạt lớp và đọc trước Chủ đề 5.</p></div>`});
+
+/* ============ ENGINE ============ */
+let cur=0;const stage=document.getElementById('stage');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function render(){const s=S[cur];stage.innerHTML=`<div class="slide ${s.cls||''}">${s.html}</div>`;
+ // re-evaluate shuffles that are inside templates for sort slide
+ if(s.id==="sort"){stage.querySelector('#pool').innerHTML=shuffle(chips.map((c,i)=>i)).map(i=>`<div class="chip" draggable="true" data-i="${i}" data-k="${chips[i][1]}">${chips[i][0]}</div>`).join('')}
+ if(s.init)s.init();document.getElementById('count').textContent=(cur+1)+' / '+S.length;}
+function go(d){cur=Math.max(0,Math.min(S.length-1,cur+d));render()}
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${k})`}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.isContentEditable)return;
+ const k=e.key;if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();go(1)}else if(k==='ArrowLeft'||k==='PageUp'){go(-1)}
+ else if(k==='Home'){cur=0;render()}else if(k==='End'){cur=S.length-1;render()}
+ else if(k==='f'||k==='F')fs();else if(k==='d'||k==='D')toggleScore();else if(k==='t'||k==='T')toggleTimer();else if(k==='Escape')help(false)});
+function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
+function help(v){document.getElementById('help').classList.toggle('show',v)}
+
+/* sound (offline, WebAudio) */
+let AC;function beep(f=880,d=.15,type='sine',vol=.25){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const good=()=>{beep(660,.12);setTimeout(()=>beep(990,.2),120)};const bad=()=>beep(200,.3,'sawtooth',.15);
+
+/* reveal-gift */
+function openGift(el,t,b){if(el.classList.contains('open'))return;el.classList.add('open');el.innerHTML=`<b>${t}</b>${b}`;good()}
+
+/* quiz */
+function pick(btn,i){const box=btn.closest('.q');if(box.dataset.done)return;const a=+box.dataset.ans;const fb=box.parentElement.querySelector('.fb');
+ if(i===a){btn.classList.add('ok');box.dataset.done=1;fb.textContent='🎉 Chính xác!';fb.style.color='var(--green)';good()}
+ else{btn.classList.add('no');fb.textContent='Chưa đúng, thử lại nhé!';fb.style.color='var(--red)';bad()}}
+function showAns(b){const box=b.closest('.slide').querySelector('.q');const a=+box.dataset.ans;box.querySelectorAll('.opt')[a].classList.add('ok');box.dataset.done=1;good()}
+
+/* drag sort */
+let selChip=null;
+function initSort(){const pool=stage.querySelector('#pool');
+ stage.querySelectorAll('.chip').forEach(c=>{c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text',c.dataset.i);selChip=c});
+  c.addEventListener('click',()=>{stage.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));selChip=c;c.classList.add('sel')})});
+ stage.querySelectorAll('.zone').forEach(z=>{const box=z.querySelector('.chips');
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});z.addEventListener('dragleave',()=>z.classList.remove('over'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');if(selChip){box.appendChild(selChip);selChip.classList.remove('sel','ok','no');selChip=null}});
+  z.addEventListener('click',e=>{if(selChip&&!e.target.classList.contains('chip')){box.appendChild(selChip);selChip.classList.remove('sel','ok','no');selChip=null}})});
+ pool.addEventListener('dragover',e=>e.preventDefault());pool.addEventListener('drop',e=>{e.preventDefault();if(selChip){pool.appendChild(selChip);selChip=null}});}
+function checkSort(){let ok=0,tot=0;stage.querySelectorAll('.zone').forEach(z=>z.querySelectorAll('.chip').forEach(c=>{tot++;const r=c.dataset.k===z.dataset.k;c.classList.toggle('ok',r);c.classList.toggle('no',!r);if(r)ok++}));
+ const left=stage.querySelector('#pool').children.length;const fb=stage.querySelector('#sortfb');
+ fb.textContent=`Đúng ${ok}/${chips.length}`+(left?` · còn ${left} thẻ chưa xếp`:'')+(ok===chips.length?' – Tuyệt vời! 🎉':'');fb.style.color=ok===chips.length?'var(--green)':'var(--navy)';ok===chips.length?good():beep(500,.15)}
+
+/* order game */
+let step=0;
+function initOrder(){step=0;const p=stage.querySelector('#pieces');p.innerHTML=shuffle(msg.map((m,i)=>i)).map(i=>`<button class="piece" data-i="${i}">${msg[i]}</button>`).join('');
+ p.querySelectorAll('.piece').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;if(+b.dataset.i===step){b.classList.add('done');stage.querySelector('#built').innerHTML+=msg[step]+' ';step++;beep(700+step*60,.12);
+  if(step===msg.length){const f=stage.querySelector('#orderfb');f.textContent='🎉 Hoàn chỉnh! Lời chào – giới thiệu – nội dung – hứa hẹn – cảm ơn.';f.style.color='var(--green)';good()}}
+  else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');bad()}})}
+
+/* hot seat & challenge */
+let hotLeft=[];function drawHot(){if(!hotLeft.length)hotLeft=shuffle(hot.map((h,i)=>i));const i=hotLeft.pop();let n=0;const T=stage.querySelector('#hotT'),B=stage.querySelector('#hotB');
+ const iv=setInterval(()=>{const r=hot[Math.floor(Math.random()*hot.length)];B.textContent=r[0];beep(400+Math.random()*400,.05);if(++n>14){clearInterval(iv);T.textContent='Tình huống '+(i+1)+' · '+hot[i][0];B.textContent=hot[i][1];good()}},80)}
+function drawChal(){let n=0;const T=stage.querySelector('#chalT');const iv=setInterval(()=>{T.textContent=challenges[Math.floor(Math.random()*challenges.length)];beep(500+Math.random()*300,.04);if(++n>16){clearInterval(iv);good()}},80)}
+
+/* wheel */
+let wItems=[],wAngle=0,wSpin=false,used=new Set();
+function setWheel(){const names=(document.getElementById('names')||{value:''}).value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const n=Math.max(2,Math.min(60,+(document.getElementById('ss')||{value:40}).value||40));wItems=names.length>=2?names:Array.from({length:n},(_,i)=>String(i+1));used=new Set();drawWheel()}
+function initWheel(){setWheel();stage.querySelector('#wc').onclick=spin}
+function drawWheel(){const c=stage.querySelector('#wc');if(!c)return;const x=c.getContext('2d'),R=270,cx=280,cy=280,n=wItems.length,a=2*Math.PI/n;x.clearRect(0,0,560,560);
+ const cols=['#2F6FDE','#F28C28','#1D2B4F','#5B8DEF','#F5A25D','#3A4E80'];
+ for(let i=0;i<n;i++){x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,wAngle+i*a,wAngle+(i+1)*a);x.closePath();x.fillStyle=used.has(i)?'#C9D3E3':cols[i%cols.length];x.fill();x.strokeStyle='#FBF8F1';x.lineWidth=2;x.stroke();
+  x.save();x.translate(cx,cy);x.rotate(wAngle+(i+.5)*a);x.textAlign='right';x.fillStyle=(i%cols.length===1||i%cols.length===4)?'#1D2B4F':'#fff';x.font=`bold ${n>30?14:n>16?18:24}px Arial`;x.fillText(wItems[i].slice(0,16),R-12,6);x.restore()}
+ x.beginPath();x.arc(cx,cy,34,0,7);x.fillStyle='#FBF8F1';x.fill();x.fillStyle='#1D2B4F';x.font='bold 20px Arial';x.textAlign='center';x.fillText('QUAY',cx,cy+7);
+ x.beginPath();x.moveTo(cx+R-8,cy);x.lineTo(cx+R+22,cy-16);x.lineTo(cx+R+22,cy+16);x.closePath();x.fillStyle='#C0392B';x.fill()}
+function spin(){if(wSpin)return;const n=wItems.length;const norep=document.getElementById('norep')?.checked;let pool=[...Array(n).keys()].filter(i=>!(norep&&used.has(i)));if(!pool.length){used.clear();pool=[...Array(n).keys()]}
+ const target=pool[Math.floor(Math.random()*pool.length)];const a=2*Math.PI/n;
+ // pointer at angle 0 (right side). need wAngle+(target+.5)*a ≡ 0
+ let end=-(target+.5)*a;const base=wAngle;let delta=((end-base)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)+2*Math.PI*6;const t0=performance.now(),D=4000;wSpin=true;let lastSeg=-1;
+ const nm=document.getElementById('wname');nm.textContent='…';
+ (function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);wAngle=base+delta*e;drawWheel();const seg=Math.floor(((-wAngle)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)/a);if(seg!==lastSeg){beep(900,.02,'square',.05);lastSeg=seg}
+  if(p<1)requestAnimationFrame(f);else{wSpin=false;used.add(target);drawWheel();nm.textContent=wItems[target];good()}})(t0)}
+
+/* scoreboard */
+let teams=[{n:"Tổ 1",p:0},{n:"Tổ 2",p:0},{n:"Tổ 3",p:0},{n:"Tổ 4",p:0}];
+function drawTeams(){document.getElementById('teams').innerHTML=teams.map((t,i)=>`<div class="team"><input value="${t.n}" onchange="teams[${i}].n=this.value"><button onclick="pt(${i},-1)">−</button><span class="pt">${t.p}</span><button onclick="pt(${i},1)">+</button></div>`).join('')}
+function pt(i,d){teams[i].p=Math.max(0,teams[i].p+d);drawTeams();d>0?beep(880,.1):beep(300,.1);if(S[cur].id==='rank')showRank()}
+function resetScore(){teams.forEach(t=>t.p=0);drawTeams()}
+function toggleScore(v){const e=document.getElementById('score');e.classList.toggle('show',v===undefined?!e.classList.contains('show'):v)}
+function showRank(){const l=stage.querySelector('#rankList');if(!l)return;const r=teams.map(t=>({...t})).sort((a,b)=>b.p-a.p);const mx=Math.max(1,r[0].p);
+ l.innerHTML=r.map((t,i)=>`<div class="row" style="align-items:center"><span style="font-size:44px;width:70px">${["🥇","🥈","🥉","🎖️"][i]}</span><span style="font-size:34px;font-weight:800;width:220px">${t.n}</span><div style="flex:1;background:#2A3B63;border-radius:12px;height:46px"><div style="height:100%;width:${t.p/mx*100}%;background:${i?'#5B8DEF':'#F28C28'};border-radius:12px;transition:width 1s"></div></div><span style="font-size:38px;font-weight:800;width:110px;text-align:right">${t.p} đ</span></div>`).join('')}
+
+/* timer */
+let tLeft=0,tIv=null,tPaused=false;
+function toggleTimer(v){const e=document.getElementById('timer');e.classList.toggle('show',v===undefined?!e.classList.contains('show'):v)}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function startTimer(s){toggleTimer(true);clearInterval(tIv);tLeft=s;tPaused=false;document.getElementById('tpause').textContent='⏸';const el=document.getElementById('tval');el.classList.remove('end');el.textContent=fmt(tLeft);
+ tIv=setInterval(()=>{if(tPaused)return;tLeft--;el.textContent=fmt(Math.max(0,tLeft));if(tLeft<=5&&tLeft>0)beep(700,.08);if(tLeft<=0){clearInterval(tIv);el.classList.add('end');beep(523,.25);setTimeout(()=>beep(659,.25),250);setTimeout(()=>beep(784,.5),500)}},1000)}
+function pauseTimer(){tPaused=!tPaused;document.getElementById('tpause').textContent=tPaused?'▶':'⏸'}
+
+drawTeams();fit();render();
+</script>
+</body>
+</html>

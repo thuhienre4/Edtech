@@ -40,12 +40,14 @@ nav .btn{flex:1}
 .score{font-size:46px;font-weight:900;color:var(--pri);text-align:center}
 .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat div{background:#F4F6F8;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:24px}
 .note{font-size:14px;background:#F4F6F8;border-radius:12px;padding:12px}
+.lhslot .lhlang{--lhlang-on:var(--surface,#fff)}
 </style>
 </head>
 <body>
 <header><div class="t" id="ht">Bài tự học</div><div class="s" id="hs"></div><div class="bar"><i id="hb"></i></div></header>
 <main id="main"></main>
 <nav id="nav" hidden><button class="btn" id="prev">← Trước</button><button class="btn pri" id="next">Tiếp →</button></nav>
+<script>/*__I18N__*/</script>
 <script>
 (function(){
 'use strict';
@@ -71,7 +73,7 @@ function header(){const n=L.slides.length,i=Math.max(0,P.i);$('#hs').textContent
   $('#hb').style.width=(P.i<0?0:Math.min(100,(P.i+1)/n*100))+'%'}
 
 function startView(){$('#nav').hidden=true;
-  main.innerHTML=`<div class="card"><span class="eyebrow">Bài tự học${L.subject?' · '+esc(L.subject):''}</span><h1>${esc(L.title)}</h1>
+  main.innerHTML=`<div class="card"><div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span class="eyebrow">Bài tự học${L.subject?' · '+esc(L.subject):''}</span><span class="lhslot" style="color:var(--muted)"></span></div><h1>${esc(L.title)}</h1>
     <p class="muted">${L.slides.length} trang · ${L.slides.filter(s=>SCORED.includes(s.type)).length} câu có chấm điểm. Không cần mạng, bài làm tự lưu trên máy.</p>
     <label for="nm"><b>Họ và tên của em</b></label><input type="text" id="nm" value="${esc(P.name)}" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name">
     <div class="fb bad" id="er" hidden></div>
@@ -126,7 +128,7 @@ function bindPending(){const a=$('#psend'),b=$('#pfile');if(a)a.onclick=async()=
 window.addEventListener('online',trySend);setTimeout(trySend,1500);
 
 function doneView(){$('#nav').hidden=true;const t=totals();
-  main.innerHTML=`<div class="card" style="text-align:center"><span class="eyebrow">Hoàn thành</span><h1>Giỏi lắm, ${esc(P.name)}!</h1><div class="score">${t.pts.toLocaleString('vi-VN')} điểm</div>
+  main.innerHTML=`<div class="card" style="text-align:center"><span class="eyebrow">Hoàn thành</span><h1>Giỏi lắm, ${esc(P.name)}!</h1><div class="score">${t.pts.toLocaleString((window.LH_I18N?LH_I18N.locale:'vi-VN'))} điểm</div>
     <div class="stat"><div><b>${t.correct}/${t.scored}</b>câu đúng</div><div><b>${t.answered}/${t.asked}</b>câu đã làm</div></div></div>
     ${t.wrong.length?`<div class="card"><b>Nên xem lại</b><ul class="bul">${t.wrong.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
     ${pendingBox()||'<div class="fb ok">Đã gửi kết quả cho thầy cô ✓</div>'}

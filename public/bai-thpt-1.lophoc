@@ -1,0 +1,367 @@
+{
+ "format": "lophoc-1",
+ "id": "thpt01",
+ "title": "THPT 1 · Tỉnh táo trước lừa đảo trực tuyến và deepfake",
+ "author": "Lớp học chung",
+ "subject": "Kỹ năng sống · THPT",
+ "updated": 1795600000000,
+ "slides": [
+  {
+   "id": "thpt1-01",
+   "type": "text",
+   "title": "Tỉnh táo trước lừa đảo trực tuyến và deepfake",
+   "text": "Mục tiêu 1: nhận diện các chiêu lừa đảo phổ biến hiện nay\nMục tiêu 2: biết kiểm chứng trước khi làm theo yêu cầu qua mạng, điện thoại\nMục tiêu 3: biết việc cần làm ngay khi nghi ngờ hoặc đã bị lừa\nMục tiêu 4: giúp người thân, nhất là ông bà, cha mẹ phòng tránh",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "45 phút · Khởi động 7′ · Khám phá 13′ · Luyện tập 12′ · Vận dụng 10′ · Tự đánh giá 3′. Mở Sảnh chờ (phím Q) cho học sinh quét mã.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-02",
+   "type": "poll",
+   "title": "Khởi động · Em hoặc người thân đã từng nhận cuộc gọi, tin nhắn lừa đảo chưa?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Chưa bao giờ",
+    "Một vài lần",
+    "Rất nhiều lần",
+    "Không chắc đó có phải lừa đảo không"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Gọi 1–2 em kể ngắn (không nêu tên người bị lừa). Dẫn: kẻ gian ngày càng tinh vi, có cả AI giả giọng, giả mặt.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-03",
+   "type": "reveal",
+   "title": "Khởi động · Thật hay lừa? Lật hết ô để tìm từ khoá",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Người tự xưng công an gọi: em liên quan vụ án, phải chuyển tiền vào \"tài khoản tạm giữ\" để chứng minh trong sạch.",
+     "LỪA: công an không làm việc, không yêu cầu chuyển tiền qua điện thoại"
+    ],
+    [
+     "\"Việc nhẹ lương cao\": thả tim video, làm nhiệm vụ, phải nạp tiền trước để \"mở khoá\" tiền thưởng.",
+     "LỪA: không bao giờ nạp tiền để được nhận việc"
+    ],
+    [
+     "Video call thấy mặt bạn thân, hình hơi mờ, gọi rất ngắn rồi nhắn xin chuyển tiền gấp.",
+     "Có thể là DEEPFAKE: cúp máy, gọi lại số đã lưu"
+    ],
+    [
+     "Tin nhắn \"ngân hàng\" báo tài khoản bị khoá, kèm đường link để đăng nhập xác minh.",
+     "LỪA: ngân hàng không gửi link yêu cầu đăng nhập"
+    ],
+    [
+     "Lời mời sang nước ngoài làm việc lương nghìn đô, lo hết vé, không cần hợp đồng, không cần ngoại ngữ.",
+     "Nguy cơ bị lừa bán, giam giữ ép làm việc"
+    ],
+    [
+     "\"Bắt cóc online\": bị dọa phải thuê phòng ở một mình, tắt liên lạc với gia đình, quay video gửi về.",
+     "LỪA: báo ngay bố mẹ, thầy cô, gọi 113"
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 6 phút. Bấm từng ô, cả lớp trả lời \"thật hay lừa\", rồi lật. Học sinh đoán từ khoá trên điện thoại (không phân biệt dấu).",
+   "mode": "",
+   "goal": 0,
+   "word": "Tỉnh táo / Tinh tao",
+   "drop": false
+  },
+  {
+   "id": "thpt1-04",
+   "type": "text",
+   "title": "Khám phá · 5 dấu hiệu chung của lừa đảo",
+   "text": "1. Tạo gấp gáp, sợ hãi: \"phải làm ngay\", \"nếu không sẽ bị bắt\"\n2. Đòi giữ bí mật: \"không được nói với ai, kể cả bố mẹ\"\n3. Đòi tiền, mã OTP, mật khẩu, ảnh căn cước, quét mặt\n4. Hứa lợi ích quá tốt: trúng thưởng, việc nhàn lương cao, lãi khủng\n5. Gửi đường link, ứng dụng lạ, yêu cầu cài đặt điều khiển máy",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 4 phút. Hỏi: \"Ở 6 ô vừa lật, mỗi chiêu dùng dấu hiệu nào?\" Nhấn mạnh: chỉ cần thấy 1 dấu hiệu là phải DỪNG LẠI và kiểm chứng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-05",
+   "type": "tf",
+   "title": "Công an có thể lấy lời khai và yêu cầu chuyển tiền qua điện thoại hoặc Zalo.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Cơ quan công an nhiều lần khẳng định không làm việc qua điện thoại, không yêu cầu chuyển tiền. Nghi ngờ thì đến trụ sở công an gần nhất để hỏi.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-06",
+   "type": "tf",
+   "title": "Kẻ gian có thể dùng AI để giả giọng nói và khuôn mặt người thân chỉ từ vài video, đoạn ghi âm trên mạng.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐÚNG. Vì vậy hạn chế đăng công khai video có giọng nói, khuôn mặt rõ; đặt chế độ riêng tư cho tài khoản.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-07",
+   "type": "tf",
+   "title": "Chỉ người lớn tuổi mới bị lừa, học sinh rành công nghệ thì không.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Học sinh, sinh viên là mục tiêu của chiêu \"việc nhẹ lương cao\", \"bắt cóc online\", lừa bán tài khoản game, lừa tình cảm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-08",
+   "type": "quiz",
+   "title": "Luyện tập · \"Mẹ\" gọi video xin chuyển gấp 5 triệu, hình giật, nói không nghe được lâu. Việc ĐẦU TIÊN em làm?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Chuyển ngay kẻo mẹ gặp chuyện",
+    "Cúp máy, gọi lại cho mẹ bằng số đã lưu trong máy",
+    "Nhắn hỏi lại chính tài khoản vừa gọi",
+    "Chuyển một nửa cho chắc"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Không hỏi lại qua chính tài khoản đó (kẻ gian đang giữ nó). Gợi ý gia đình đặt một \"mật mã gia đình\" để hỏi khi nghi ngờ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-09",
+   "type": "quiz",
+   "title": "Luyện tập · Em lỡ chuyển tiền cho kẻ lừa đảo. Em nên làm gì NGAY?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Chuyển thêm theo yêu cầu để \"lấy lại tiền\"",
+    "Giấu đi vì xấu hổ",
+    "Gọi tổng đài ngân hàng đề nghị phong toả, báo bố mẹ và công an, lưu lại bằng chứng",
+    "Đăng bài chửi kẻ lừa đảo lên mạng"
+   ],
+   "ans": 2,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Báo càng sớm càng có cơ hội ngăn tiền bị rút. Cẩn thận cả chiêu \"lấy lại tiền bị lừa\" (lừa lần 2). Bị lừa không phải lỗi đáng xấu hổ, đáng lo là im lặng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-10",
+   "type": "match",
+   "title": "Luyện tập · Ghép chiêu lừa với cách phòng tránh",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Giả danh công an, toà án",
+     "Cúp máy, đến trụ sở công an gần nhất để hỏi"
+    ],
+    [
+     "Việc nhẹ lương cao, làm nhiệm vụ",
+     "Không nạp bất kì khoản tiền nào để được nhận việc"
+    ],
+    [
+     "Deepfake người thân xin tiền",
+     "Gọi lại số đã lưu, hỏi mật mã gia đình"
+    ],
+    [
+     "Đường link ngân hàng giả",
+     "Chỉ dùng ứng dụng chính thức, không bấm link trong tin nhắn"
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 2 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-11",
+   "type": "order",
+   "title": "Luyện tập · Khi nghi ngờ bị lừa: sắp xếp đúng thứ tự",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Dừng lại, không làm theo yêu cầu",
+    "Kiểm chứng qua kênh chính thức (gọi lại số đã lưu, đến trụ sở, hỏi ngân hàng)",
+    "Báo cho người lớn tin cậy",
+    "Nếu đã mất tiền: báo ngân hàng và công an ngay, lưu bằng chứng",
+    "Cảnh báo người thân, bạn bè"
+   ],
+   "note": "⏱ 2 phút. Chốt quy tắc: DỪNG – KIỂM CHỨNG – BÁO.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-12",
+   "type": "wheel",
+   "title": "Vận dụng · Ai đóng vai người xử lí tình huống?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp. Bạn được gọi nhận tình huống ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-13",
+   "type": "wheel",
+   "title": "Vận dụng · Vòng quay tình huống đóng vai",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Cuộc gọi giả danh công an",
+    "Tin nhắn \"trúng thưởng iPhone\"",
+    "Bạn trên mạng rủ \"đầu tư\" game",
+    "Lời mời làm cộng tác viên online",
+    "Ông bà nhận cuộc gọi \"cháu bị tai nạn\"",
+    "Người lạ xin mượn tài khoản ngân hàng",
+    "Link \"xem ai đã vào trang của bạn\""
+   ],
+   "note": "⏱ 8 phút. Thầy cô (hoặc một bạn khác) đóng vai kẻ gian; bạn được gọi tên xử lí trong 1 phút bằng quy tắc DỪNG – KIỂM CHỨNG – BÁO. Lưu ý ô \"mượn tài khoản ngân hàng\": cho mượn hoặc bán tài khoản có thể bị lợi dụng rửa tiền, người cho mượn cũng gặp rắc rối pháp lí.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  },
+  {
+   "id": "thpt1-14",
+   "type": "text",
+   "title": "Ghi nhớ",
+   "text": "Không ai tử tế lại bắt em phải gấp gáp và giữ bí mật\nKhông đưa OTP, mật khẩu, ảnh căn cước, không quét mặt theo yêu cầu người lạ\nNghi ngờ: DỪNG – KIỂM CHỨNG – BÁO\nĐã mất tiền: báo ngân hàng và công an ngay\nVề nhà dặn ông bà, cha mẹ: \"Gọi cho con trước khi chuyển tiền\"",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Giao việc về nhà: mỗi em chia sẻ 5 dấu hiệu lừa đảo với ít nhất một người thân.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-15",
+   "type": "cloud",
+   "title": "Một câu em sẽ dặn ông bà, cha mẹ để không bị lừa? (ngắn gọn)",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 2 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt1-16",
+   "type": "poll",
+   "title": "Tự đánh giá · Em tự tin nhận ra và xử lí một cuộc gọi, tin nhắn lừa đảo ở mức nào?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "⭐ Chưa tự tin",
+    "⭐⭐ Hơi tự tin",
+    "⭐⭐⭐ Khá tự tin",
+    "⭐⭐⭐⭐ Rất tự tin"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Tự đánh giá, không chấm điểm. Em nào chọn 1–2 sao: gợi ý xem lại phần Ghi nhớ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

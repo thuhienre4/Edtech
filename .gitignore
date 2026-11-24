@@ -6,3 +6,7 @@ TuHoc/
 cai-dat.json
 phien-day-hien-tai.json
 demo-data/
+
+# khoá bán quyền: không bao giờ đưa vào git
+*.pem
+LopHocChung-ban-quyen/

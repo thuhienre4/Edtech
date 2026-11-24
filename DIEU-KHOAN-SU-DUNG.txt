@@ -1,0 +1,46 @@
+ĐIỀU KHOẢN SỬ DỤNG PHẦN MỀM "LỚP HỌC CHUNG"
+============================================
+
+Bên cung cấp: [ĐIỀN TÊN NGƯỜI BÁN / ĐƠN VỊ]
+Liên hệ hỗ trợ: [ĐIỀN SỐ ĐIỆN THOẠI / ZALO / EMAIL]
+
+Khi cài đặt hoặc sử dụng phần mềm, người dùng đồng ý với các điều khoản dưới đây.
+
+1. DÙNG THỬ
+   Phần mềm được dùng thử miễn phí 30 ngày, đủ tính năng, kể từ lần mở đầu tiên.
+   Hết thời gian dùng thử, người dùng vẫn mở được bài giảng và xem kết quả đã lưu;
+   để tiếp tục dạy lớp mới cần nhập mã kích hoạt.
+
+2. MÃ KÍCH HOẠT
+   - Mỗi mã kích hoạt được cấp cho người hoặc đơn vị ghi trong mã, trong thời hạn ghi trong mã.
+   - Không chia sẻ, bán lại hoặc công khai mã kích hoạt cho người khác.
+   - Mã kích hoạt đã cấp không hoàn lại tiền, trừ trường hợp phần mềm lỗi mà bên cung cấp
+     không khắc phục được.
+
+3. QUYỀN SỞ HỮU
+   Phần mềm, giao diện và các bài giảng mẫu kèm theo thuộc quyền của bên cung cấp.
+   Người dùng không được sao chép để bán, dịch ngược, sửa đổi hoặc phát hành lại phần mềm.
+   Bài giảng do người dùng tự soạn và dữ liệu học sinh thuộc về người dùng.
+
+4. DỮ LIỆU
+   Phần mềm chạy hoàn toàn trên máy của người dùng, không gửi dữ liệu ra Internet.
+   Bài giảng, kết quả và tiến độ học sinh được lưu trong các thư mục BaiGiang, KetQua, TuHoc
+   cạnh chương trình. Người dùng tự sao lưu và chịu trách nhiệm bảo mật dữ liệu học sinh.
+
+5. NỘI DUNG BÀI GIẢNG MẪU
+   Bài giảng mẫu mang tính tham khảo. Thầy cô cần đối chiếu số liệu, quy định pháp luật
+   với tài liệu chính thức trước khi giảng dạy.
+
+6. GIỚI HẠN TRÁCH NHIỆM
+   Phần mềm được cung cấp "như hiện có". Bên cung cấp hỗ trợ khắc phục lỗi trong thời hạn
+   của mã kích hoạt nhưng không chịu trách nhiệm cho thiệt hại gián tiếp do việc sử dụng
+   phần mềm gây ra.
+
+7. PHẦN MỀM BÊN THỨ BA
+   Chương trình được đóng gói cùng Node.js (giấy phép MIT) và các thư viện đi kèm.
+   Giấy phép của các phần mềm này nằm trong thư mục GiayPhep và không bị thay đổi bởi
+   các điều khoản trên.
+
+8. CẬP NHẬT
+   Bản cập nhật trong thời hạn mã kích hoạt được cung cấp miễn phí. Khi cập nhật, chỉ thay
+   file LopHocChung.exe; dữ liệu và mã kích hoạt được giữ nguyên.

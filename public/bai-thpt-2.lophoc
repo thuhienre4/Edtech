@@ -1,0 +1,353 @@
+{
+ "format": "lophoc-1",
+ "id": "thpt02",
+ "title": "THPT 2 · Nói không với thuốc lá điện tử, \"bóng cười\" và ma tuý trá hình",
+ "author": "Lớp học chung",
+ "subject": "Kỹ năng sống · THPT",
+ "updated": 1795600001000,
+ "slides": [
+  {
+   "id": "thpt2-01",
+   "type": "text",
+   "title": "Nói không với thuốc lá điện tử, \"bóng cười\" và ma tuý trá hình",
+   "text": "Mục tiêu 1: hiểu đúng tác hại của thuốc lá điện tử, thuốc lá nung nóng, khí cười\nMục tiêu 2: nhận diện ma tuý trá hình (kẹo, nước uống, tinh dầu…)\nMục tiêu 3: biết quy định pháp luật hiện hành\nMục tiêu 4: rèn kĩ năng từ chối trước áp lực bạn bè",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "45 phút. Không dùng hình ảnh, cách gọi tên khiến sản phẩm trông hấp dẫn. Không hỏi em nào đã từng dùng; kết quả thăm dò ẩn danh.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-02",
+   "type": "race",
+   "title": "Khởi động · Đua tên lửa: đội nào bản lĩnh nhất?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Tỉnh táo",
+    "Bản lĩnh",
+    "Khoẻ mạnh",
+    "Tự chủ"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 3 phút.",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-03",
+   "type": "poll",
+   "title": "Khởi động · Em đã thấy người cùng tuổi dùng thuốc lá điện tử chưa? (ẩn danh)",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Chưa thấy",
+    "Có, ở ngoài trường",
+    "Có, cả ở trong trường",
+    "Không muốn trả lời"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Không bình luận về cá nhân. Dẫn: vì sao sản phẩm này lan nhanh trong giới trẻ?",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-04",
+   "type": "tf",
+   "title": "Thuốc lá điện tử chỉ là hơi nước hương trái cây, không gây nghiện.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Phần lớn chứa nicotine, chất gây nghiện mạnh, ảnh hưởng não bộ đang phát triển của tuổi vị thành niên. Đã có nhiều ca ngộ độc do tinh dầu bị pha trộn chất ma tuý.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-05",
+   "type": "tf",
+   "title": "Từ năm 2025, Việt Nam cấm kinh doanh, tàng trữ, sử dụng thuốc lá điện tử và thuốc lá nung nóng.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐÚNG. Theo Nghị quyết 173/2024/QH15 của Quốc hội, lệnh cấm áp dụng từ năm 2025, gồm cả các loại khí, chất gây nghiện, gây hại cho sức khoẻ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-06",
+   "type": "tf",
+   "title": "\"Bóng cười\" (khí N₂O) vô hại vì chỉ làm người ta cười.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Hít khí cười gây thiếu oxy, chóng mặt, ngất; dùng nhiều có thể tổn thương thần kinh, liệt chi, thậm chí tử vong.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-07",
+   "type": "text",
+   "title": "Khám phá · Ma tuý trá hình",
+   "text": "Kẹo, bánh, thạch, socola có bao bì lạ, không nhãn mác rõ ràng\nNước uống đóng gói, cà phê, trà sữa \"đặc biệt\", \"nước vui\"\nTem giấy, tinh dầu thuốc lá điện tử không rõ nguồn gốc\nNguyên tắc: không nhận đồ ăn, đồ uống, thuốc lá điện tử từ người lạ hoặc không rõ nguồn\nỞ nơi đông người: không để cốc nước rời khỏi tầm mắt",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 5 phút. Hỏi: \"Vì sao kẻ xấu ngụy trang chất gây nghiện thành đồ ăn, đồ uống của giới trẻ?\"",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-08",
+   "type": "quiz",
+   "title": "Luyện tập · Ở tiệc sinh nhật, bạn thân đưa \"pod\" vị dưa hấu: \"Thử một hơi thôi, không sao đâu\". Cách ứng xử tốt nhất?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Thử một hơi cho bạn vui",
+    "Từ chối rõ ràng, nêu lí do của mình, rủ bạn làm việc khác",
+    "Im lặng bỏ về, nghỉ chơi luôn",
+    "Mắng bạn trước mọi người"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Từ chối không làm mất tình bạn; bạn tốt sẽ tôn trọng lựa chọn của em.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-09",
+   "type": "order",
+   "title": "Luyện tập · Kĩ thuật từ chối: sắp xếp đúng thứ tự",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Nói \"Không\" rõ ràng, nhìn thẳng",
+    "Nêu lí do ngắn gọn (\"Tớ không muốn nghiện\", \"Tớ đang tập thể thao\")",
+    "Đề xuất việc khác (\"Đi ăn kem đi\")",
+    "Rời đi nếu vẫn bị ép"
+   ],
+   "note": "⏱ 2 phút. Không cần tranh luận dài: lặp lại câu từ chối là đủ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-10",
+   "type": "quiz",
+   "title": "Luyện tập · Uống cốc nước người mới quen đưa, em thấy chóng mặt, buồn ngủ bất thường. Em làm gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Cố gắng đi bộ về nhà một mình",
+    "Báo ngay người tin cậy ở gần, gọi 115, không đi cùng người lạ",
+    "Uống thêm nước cho tỉnh",
+    "Ngồi im chờ hết"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Nghi bị bỏ thuốc: ở nơi có người quen, gọi 115, báo gia đình. Giữ lại cốc nước nếu có thể để làm bằng chứng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-11",
+   "type": "reveal",
+   "title": "Luyện tập · Đoán từ khoá",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Chất gây nghiện chính trong thuốc lá điện tử là gì?",
+     "Nicotine"
+    ],
+    [
+     "Khí trong \"bóng cười\" là khí gì?",
+     "N₂O (đinitơ oxit)"
+    ],
+    [
+     "Cơ quan nào ban hành nghị quyết cấm thuốc lá điện tử từ năm 2025?",
+     "Quốc hội"
+    ],
+    [
+     "Gọi cấp cứu y tế: số mấy?",
+     "115"
+    ],
+    [
+     "Lí do phổ biến khiến người trẻ thử chất gây nghiện lần đầu?",
+     "Tò mò, áp lực bạn bè, muốn tỏ ra sành điệu"
+    ],
+    [
+     "Thảo luận: Vì sao thuốc lá điện tử hay có vị trái cây, vỏ bắt mắt?",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 5 phút. Ô 6: dẫn tới chiến lược tiếp thị nhắm vào giới trẻ.",
+   "mode": "",
+   "goal": 0,
+   "word": "Bản lĩnh / Ban linh",
+   "drop": false
+  },
+  {
+   "id": "thpt2-12",
+   "type": "wheel",
+   "title": "Vận dụng · Ai thực hành từ chối?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp. Bạn được gọi nhận tình huống ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-13",
+   "type": "wheel",
+   "title": "Vận dụng · Vòng quay tình huống từ chối",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Bạn cùng lớp mời hút thử pod",
+    "Đàn anh rủ chơi \"bóng cười\" ở quán",
+    "Người lạ cho kẹo \"đặc biệt\" ở cổng trường",
+    "Bạn nhờ cất hộ túi đồ lạ",
+    "Nhóm bạn chê \"nhát\" vì không thử",
+    "Bạn trên mạng mời mua \"tinh dầu xịn\""
+   ],
+   "note": "⏱ 8 phút. Bạn được gọi dùng 4 bước từ chối. Cả lớp góp ý: rõ ràng chưa? có lí do chưa? Ô \"cất hộ túi đồ\": không nhận giữ đồ không rõ nguồn gốc.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  },
+  {
+   "id": "thpt2-14",
+   "type": "text",
+   "title": "Ghi nhớ",
+   "text": "Thuốc lá điện tử, thuốc lá nung nóng: gây nghiện, có hại, bị cấm từ năm 2025\n\"Bóng cười\" không vô hại\nKhông nhận đồ ăn, uống, \"tinh dầu\" không rõ nguồn\nTừ chối: Không – Lí do – Việc khác – Rời đi\nThấy bạn gặp nguy: báo người lớn tin cậy, gọi 115 khi cần",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Nếu học sinh muốn chia sẻ riêng về người thân, bạn bè đang dùng chất gây nghiện: trao đổi riêng, phối hợp với GVCN, nhân viên tư vấn.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-15",
+   "type": "cloud",
+   "title": "Câu từ chối ngắn gọn của riêng em? (vài từ)",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 2 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt2-16",
+   "type": "poll",
+   "title": "Tự đánh giá · Em tự tin từ chối khi bị rủ rê ở mức nào?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "⭐ Chưa tự tin",
+    "⭐⭐ Hơi tự tin",
+    "⭐⭐⭐ Khá tự tin",
+    "⭐⭐⭐⭐ Rất tự tin"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Tự đánh giá, không chấm điểm. Em nào chọn 1–2 sao: gợi ý xem lại phần Ghi nhớ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

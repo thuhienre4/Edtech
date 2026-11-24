@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề 4: Trách nhiệm với gia đình – HĐTN 12</title>
+<style>
+:root{--navy:#1D2B4F;--cream:#FBF8F1;--blue:#2F6FDE;--orange:#F28C28;--orangeD:#B4530F;--soft:#EEF3FA;--text:#3E4A5E;--green:#1E8E5A;--red:#C0392B;--card:#FFFDF9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f1730;font-family:"Segoe UI",Arial,"Helvetica Neue",sans-serif;overflow:hidden;user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center center;background:var(--cream);color:var(--navy);overflow:hidden;border-radius:6px}
+.slide{position:absolute;inset:0;padding:70px 90px 90px;display:flex;flex-direction:column;gap:26px}
+.slide.alt{background:var(--soft)}.slide.dark{background:var(--navy);color:var(--cream)}.slide.accent{background:var(--orange)}
+.eyebrow{font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orangeD);margin:0}
+.dark .eyebrow{color:#F5A25D}.accent .eyebrow{color:var(--navy)}
+h1{font-size:84px;line-height:1.1;margin:0;font-weight:800}
+h2{font-size:52px;line-height:1.15;margin:0;font-weight:800}
+h3{font-size:30px;margin:0;line-height:1.25}
+p{margin:0;font-size:26px;line-height:1.45}
+.lead{font-size:30px;color:#4A5568}.dark .lead{color:#C9D6EA}
+.row{display:flex;gap:24px}.col{display:flex;flex-direction:column;gap:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border-radius:20px;padding:26px 30px;border-top:7px solid var(--blue);display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 rgba(29,43,79,.06)}
+.card.o{border-top-color:var(--orange)}
+.dark .card{background:#2A3B63;color:var(--cream);border-top-color:var(--orange)}
+.card p{color:var(--text);font-size:24px}.dark .card p{color:#DCE5F2}
+.num{font-size:19px!important;font-weight:800;letter-spacing:.06em;color:var(--blue)!important;text-transform:uppercase}
+.card.o .num{color:var(--orangeD)!important}.dark .num{color:#F5A25D!important}
+.say{background:#FFF1E2;border-left:9px solid var(--orange);border-radius:14px;padding:20px 28px}
+.btn{font:inherit;font-size:22px;font-weight:700;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;background:var(--blue);color:#fff}
+.btn.o{background:var(--orange);color:var(--navy)}.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn:active{transform:scale(.97)}
+.hint{font-size:20px;color:#6B7689}.dark .hint{color:#AFC0DA}
+/* reveal */
+.rv{cursor:pointer;position:relative}
+.rv .ans{display:none}.rv.on .ans{display:block;animation:pop .3s ease-out}
+.rv .tap{font-size:18px;color:#8A94A6;font-style:italic}.rv.on .tap{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+/* flip cards */
+.flip{perspective:1000px;cursor:pointer;height:100%}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.flip .f{background:var(--card);border:3px solid #D5DDEA}
+.flip .b{transform:rotateY(180deg);color:#fff}
+.flip .b.cd{background:var(--blue)}.flip .b.bd{background:var(--orange);color:var(--navy)}
+.flip .f p{font-size:25px;color:var(--navy)}.flip .b p{font-size:22px;color:inherit}
+.flip .b h3{font-size:36px}
+/* gift boxes */
+.gift{background:var(--orange);border-radius:18px;min-height:150px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:30px;font-weight:800;color:var(--navy);text-align:center;padding:18px;transition:transform .15s}
+.gift:hover{transform:translateY(-3px)}
+.gift.open{background:var(--card);border:3px solid var(--orange);cursor:default;font-size:24px;font-weight:600;justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:6px;text-align:left}
+.gift.open b{font-size:19px;color:var(--orangeD);letter-spacing:.06em;text-transform:uppercase}
+.gift.used{opacity:.55}
+/* quiz */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opt{font:inherit;text-align:left;font-size:25px;background:var(--card);border:3px solid #C9D3E3;border-radius:16px;padding:16px 22px;cursor:pointer;color:var(--navy)}
+.opt.ok{background:#DFF3E8;border-color:var(--green)}.opt.ok::after{content:"  ✔ Đúng";font-weight:800;color:var(--green)}
+.opt.no{background:#FBE3E0;border-color:var(--red)}.opt.no::after{content:"  ✘ Chưa đúng";font-weight:800;color:var(--red)}
+.fb{font-size:24px;font-weight:700;min-height:34px}
+/* drag sort */
+.pool{flex-shrink:0;display:flex;flex-wrap:wrap;gap:12px;min-height:70px;padding:14px;border:3px dashed #B8C4D8;border-radius:16px;background:#fff8}
+.chip{background:var(--card);border:2px solid #9FB0CC;border-radius:999px;padding:10px 20px;font-size:22px;cursor:grab;color:var(--navy)}
+.chip.sel{outline:4px solid var(--orange)}
+.chip.ok{border-color:var(--green);background:#DFF3E8}.chip.no{border-color:var(--red);background:#FBE3E0}
+.zone{flex:1;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:190px}
+.zone h3{font-size:28px}.zone .chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;flex:1}
+.zone.z1{background:#E3ECFC;border:3px solid var(--blue)}.zone.z2{background:#FFEBD6;border:3px solid var(--orange)}
+.zone.over{filter:brightness(.95)}
+/* wheel */
+#wheelBox{display:flex;gap:50px;align-items:center;flex:1}
+canvas{display:block}
+.bigname{font-size:96px;font-weight:800;color:var(--blue);min-height:110px}
+/* order game */
+.piece{font:inherit;font-size:23px;text-align:left;background:var(--card);border:2px solid #C9D3E3;border-radius:14px;padding:12px 18px;cursor:pointer;color:var(--navy)}
+.piece.done{background:#DFF3E8;border-color:var(--green);cursor:default}
+.piece.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.built{background:#fff;border:3px solid var(--green);border-radius:16px;padding:18px 22px;font-size:25px;min-height:150px;line-height:1.5}
+/* table */
+table{border-collapse:collapse;width:100%}th{background:var(--navy);color:#fff;font-size:23px;text-align:left;padding:12px 16px}td{font-size:23px;padding:12px 16px;background:var(--card);border-bottom:2px solid #D5DDEA}
+/* chrome */
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:10px;opacity:.15;transition:opacity .2s;z-index:50}
+#bar:hover{opacity:1}
+#bar button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:999px;padding:8px 14px;background:#ffffffe6;color:var(--navy);cursor:pointer}
+#bar .mid{color:#fff;font-size:15px}
+#score{position:fixed;top:12px;right:12px;background:#ffffffee;border-radius:16px;padding:12px 14px;z-index:60;box-shadow:0 6px 24px #0005;display:none;min-width:250px}
+#score.show{display:block}
+#score h4{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.team{display:flex;align-items:center;gap:8px;margin:5px 0}
+.team input{width:90px;font:inherit;font-size:15px;border:1px solid #ccd;border-radius:6px;padding:3px 6px}
+.team .pt{width:42px;text-align:center;font-size:22px;font-weight:800;color:var(--blue)}
+.team button{border:0;border-radius:8px;width:30px;height:30px;font-size:18px;font-weight:800;cursor:pointer;background:var(--soft);color:var(--navy)}
+#timer{position:fixed;top:12px;left:12px;background:#ffffffee;border-radius:16px;padding:10px 14px;z-index:60;box-shadow:0 6px 24px #0005;display:none;align-items:center;gap:8px}
+#timer.show{display:flex}
+#timer .t{font-size:40px;font-weight:800;color:var(--navy);min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+#timer .t.end{color:var(--red);animation:blink 1s steps(2) 3}
+@keyframes blink{50%{opacity:.2}}
+#timer button{border:0;border-radius:8px;padding:6px 9px;font-size:14px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--navy)}
+.tbtn{position:absolute;right:90px;top:66px}
+.pill{display:inline-block;font-size:20px;font-weight:800;border-radius:999px;padding:5px 16px;background:var(--blue);color:#fff}
+.notes{display:none}
+#help{position:fixed;inset:0;background:#0009;z-index:80;display:none;align-items:center;justify-content:center}
+#help.show{display:flex}
+#help div{background:#fff;border-radius:18px;padding:28px 36px;max-width:640px;font-size:18px;line-height:1.6;color:var(--navy)}
+kbd{background:var(--soft);border-radius:6px;padding:2px 8px;font-weight:700}
+.taskhd{display:flex;align-items:center;gap:16px}.tbadge{background:var(--navy);color:#fff;font-size:20px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:6px 18px}
+.meta{display:flex;gap:16px}.mchip{flex:1;background:#fff;border:2px solid #D5DDEA;border-radius:14px;padding:12px 18px;display:flex;flex-direction:column;gap:2px}
+.mchip span{font-size:17px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orangeD)}.mchip b{font-size:24px;line-height:1.3;color:var(--navy)}
+.tsteps{display:flex;flex-direction:column;gap:22px}.tstep{display:flex;gap:16px;align-items:flex-start}
+.tstep i{font-style:normal;flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.tstep p{font-size:29px;padding-top:4px}.crit p{font-size:27px}.crit p:not(.num)::before{content:"☐ ";color:var(--green);font-weight:800}
+.hw{background:#fff;border-radius:18px;border:3px dashed var(--orange);padding:24px 28px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+
+<div id="score"><h4>🏆 Bảng điểm thi đua</h4><div id="teams"></div>
+<div style="display:flex;gap:6px;margin-top:8px"><button class="btn ghost" style="font-size:13px;padding:4px 10px;color:var(--navy)" onclick="resetScore()">Đặt lại</button></div></div>
+
+<div id="timer"><span class="t" id="tval">00:00</span>
+<button onclick="startTimer(30)">30s</button><button onclick="startTimer(60)">1′</button><button onclick="startTimer(180)">3′</button><button onclick="startTimer(300)">5′</button><button onclick="pauseTimer()" id="tpause">⏸</button><button onclick="toggleTimer(false)">✕</button></div>
+
+<div id="bar">
+ <div><button onclick="go(-1)">◀ Trước</button> <button onclick="go(1)">Sau ▶</button></div>
+ <div class="mid" id="count"></div>
+ <div><button onclick="toggleScore()">🏆 Điểm (D)</button> <button onclick="toggleTimer()">⏱ Đồng hồ (T)</button> <button onclick="fs()">⛶ Toàn màn hình (F)</button> <button onclick="help(true)">?</button></div>
+</div>
+
+<div id="help" onclick="help(false)"><div>
+<h3 style="font-size:26px;margin-bottom:8px">Hướng dẫn sử dụng</h3>
+<kbd>→</kbd> / <kbd>Space</kbd> / <kbd>PageDown</kbd>: slide sau &nbsp; <kbd>←</kbd>: slide trước<br>
+<kbd>F</kbd>: toàn màn hình &nbsp; <kbd>D</kbd>: bảng điểm 4 tổ &nbsp; <kbd>T</kbd>: đồng hồ đếm ngược<br>
+<kbd>Home</kbd> / <kbd>End</kbd>: slide đầu / cuối<br>
+Bấm vào thẻ, hộp quà, đáp án… để tương tác. Thanh công cụ hiện khi rê chuột xuống đáy màn hình.<br>
+File chạy hoàn toàn <b>không cần Internet</b>: mở bằng Chrome, Edge hoặc Cốc Cốc.
+</div></div>
+
+<script>
+/* ============ DATA ============ */
+const S=[];
+const add=(o)=>S.push(o);
+function task(o){add({cls:o.cls||"alt",html:`<div class="taskhd"><span class="tbadge">📋 NHIỆM VỤ</span><p class="eyebrow">${o.tag}</p></div><h2 style="font-size:46px">${o.title}</h2>
+<div class="meta"><div class="mchip"><span>👥 Hình thức</span><b>${o.mode}</b></div><div class="mchip"><span>⏱ Thời gian</span><b>${o.time}</b></div><div class="mchip" style="flex:1.6"><span>📄 Sản phẩm</span><b>${o.product}</b></div></div>
+<div class="row" style="flex:1;align-items:stretch"><div class="card" style="flex:1.6"><p class="num">Các bước thực hiện</p><div class="tsteps">${o.steps.map((s,i)=>`<div class="tstep"><i>${i+1}</i><p>${s}</p></div>`).join('')}</div></div>
+<div class="card o crit" style="flex:1"><p class="num">Hoàn thành khi</p>${o.crit.map(c=>`<p>${c}</p>`).join('')}${o.secs?`<div style="margin-top:auto"><button class="btn o" onclick="startTimer(${o.secs})">⏱ Bắt đầu tính giờ</button></div>`:''}</div></div>`})}
+function homework(tag,items){add({cls:"accent",html:`<div class="taskhd"><span class="tbadge">🏠 NHIỆM VỤ VỀ NHÀ</span><p class="eyebrow">${tag}</p></div><h2>Trước giờ học sau, em cần</h2>
+<div class="col" style="flex:1;justify-content:center">${items.map((t,i)=>`<div class="hw row" style="align-items:center"><span class="pill" style="font-size:26px;min-width:56px;text-align:center">${i+1}</span><p style="font-size:28px">${t}</p></div>`).join('')}</div>`})}
+const rvCard=(h,b,o,extra='')=>`<div class="card ${o?'o':''} rv" onclick="this.classList.add('on')" ${extra}><h3>${h}</h3><p class="tap">Bấm để xem</p><p class="ans">${b}</p></div>`;
+
+/* ---------- MỞ ĐẦU ---------- */
+add({cls:"dark",html:`<p class="eyebrow">Hoạt động trải nghiệm, hướng nghiệp 12 · Kết nối tri thức</p>
+<div class="col" style="flex:1;justify-content:center;gap:28px"><p class="eyebrow" style="font-size:28px">Chủ đề 4</p>
+<h1>Trách nhiệm với gia đình</h1><p class="lead">Gia đình là nơi ta được yêu thương – và cũng là nơi ta học cách gánh vác.</p></div>
+<div class="row" style="justify-content:space-between;align-items:center"><p class="hint" contenteditable="true">Giáo viên: [Họ và tên] · Lớp: [12A__] (bấm để sửa)</p><button class="btn o" onclick="help(true)">Hướng dẫn sử dụng</button></div>`});
+
+add({html:`<p class="eyebrow">Mục tiêu chủ đề</p><h2>Sau chủ đề này, em có thể</h2>
+<div class="g2">
+${rvCard("Chủ động giải quyết vấn đề","Chủ động tham gia giải quyết những vấn đề nảy sinh trong gia đình.")}
+${rvCard("Tổ chức cuộc sống gia đình","Thể hiện vai trò, trách nhiệm của bản thân trong việc tổ chức cuộc sống gia đình; thấy được giá trị của gia đình với cá nhân và xã hội.",1)}
+${rvCard("Chi phí sinh hoạt","Phân tích ảnh hưởng của thu nhập thực tế, quyết định chi tiêu và lối sống đến chi phí sinh hoạt trong gia đình.",1)}
+${rvCard("Quan tâm, chăm sóc","Thể hiện sự chăm sóc chu đáo đến các thành viên trong gia đình.")}</div>`});
+
+add({cls:"alt",html:`<p class="eyebrow">Lộ trình 4 tiết</p><h2>Hành trình của chúng ta</h2>
+<div class="g4">
+<div class="card"><p class="num">Tiết 1</p><h3>Tìm hiểu</h3><p>HĐ1 · HĐ2</p><p>Vấn đề nảy sinh, vai trò và giá trị gia đình</p></div>
+<div class="card o"><p class="num">Tiết 2</p><h3>Tìm hiểu & thực hành</h3><p>HĐ3 · HĐ4</p><p>Chi phí sinh hoạt, chăm sóc người thân</p></div>
+<div class="card"><p class="num">Tiết 3</p><h3>Thực hành</h3><p>HĐ5 · HĐ6 · HĐ7</p><p>Giải quyết vấn đề, tổ chức cuộc sống, phân tích chi tiêu</p></div>
+<div class="card o"><p class="num">Tiết 4</p><h3>Vận dụng & tổng kết</h3><p>HĐ8 · Rung chuông vàng</p><p>Cam kết trách nhiệm, tự đánh giá</p></div></div>
+<div class="row"><button class="btn" onclick="toggleScore(true)">🏆 Mở bảng điểm thi đua 4 tổ</button></div>`});
+
+/* ---------- TIẾT 1 ---------- */
+task({tag:"Tiết 1 · Khởi động",title:"Trò chơi: Ai hiểu nhà mình nhất?",mode:"Cả lớp, cá nhân",time:"5 phút",secs:0,product:"Câu trả lời nhanh của HS",
+steps:["GV lật từng thẻ câu hỏi về cuộc sống gia đình.","HS giơ tay trả lời nhanh trong <b>10 giây</b>.","Bạn trả lời được nhận điểm cho tổ.","Cả lớp suy ngẫm: mình hiểu gia đình đến đâu?"],
+crit:["Trả lời trung thực, không đoán bừa","Mỗi tổ có ít nhất 2 bạn tham gia","Nêu được 1 điều muốn tìm hiểu thêm về gia đình"]});
+const know=["Hóa đơn tiền điện nhà em tháng trước khoảng bao nhiêu?","Món ăn bố/mẹ em thích nhất là gì?","Ngày sinh của ông/bà em là ngày nào?","Mỗi tháng gia đình em chi nhiều nhất cho khoản nào?","Việc nhà nào bố/mẹ em làm vất vả nhất?","Lần gần nhất em hỏi han sức khỏe ông bà là khi nào?","Bố/mẹ em đang lo lắng điều gì nhất?","Em đã tự nấu được mấy món cho cả nhà?"];
+add({html:`<p class="eyebrow">Tiết 1 · Khởi động</p><h2>Ai hiểu nhà mình nhất?</h2>
+<p class="hint">Bấm thẻ để lật câu hỏi. Mời 2–3 HS trả lời mỗi câu.</p>
+<div class="g4" style="flex:1;grid-auto-rows:1fr">${know.map((t,i)=>`<div class="flip" onclick="this.classList.toggle('on');beep(600,.08)"><div class="in"><div class="f" style="align-items:center;justify-content:center;background:#E3ECFC"><p style="font-size:64px;font-weight:800;color:var(--blue);text-align:center">${i+1}</p></div><div class="b cd"><p style="font-size:25px;font-weight:600">${t}</p></div></div></div>`).join('')}</div>`});
+
+task({tag:"Tiết 1 · Hoạt động 1",title:"Chủ động giải quyết vấn đề nảy sinh trong gia đình",mode:"Nhóm 4–6 HS",time:"10′ thảo luận + 5′ báo cáo",secs:600,product:"Bảng “Vấn đề – Việc em có thể làm”",
+steps:["Mỗi nhóm nhận 1–2 vấn đề thường gặp trong gia đình.","Liệt kê những việc làm thể hiện sự <b>chủ động</b> tham gia giải quyết.","Sắp xếp theo thứ tự: tìm hiểu → chia sẻ → đề xuất → hành động.","Cử đại diện báo cáo, nhóm khác bổ sung."],
+crit:["Mỗi vấn đề có ít nhất 3 việc làm cụ thể","Việc làm phù hợp với khả năng của HS lớp 12","Thể hiện được sự tôn trọng các thành viên"]});
+const probs=[["Kinh tế khó khăn","Bố hoặc mẹ bị giảm thu nhập, mất việc.","Tìm hiểu tình hình, động viên bố mẹ; tự cắt giảm chi tiêu cá nhân; nhận thêm việc nhà; tìm việc làm thêm phù hợp nếu bố mẹ đồng ý."],
+["Người thân ốm đau","Ông/bà hoặc bố/mẹ bị ốm, cần chăm sóc.","Hỏi han, nhắc uống thuốc, nấu ăn, đưa đi khám; sắp xếp lịch học để cùng chăm sóc."],
+["Bất đồng giữa các thành viên","Bố mẹ có mâu thuẫn; anh chị em hay cãi nhau.","Giữ bình tĩnh, không bênh một phía; chọn lúc phù hợp chia sẻ cảm xúc; làm cầu nối, gợi ý cả nhà cùng nói chuyện."],
+["Khác biệt thế hệ","Ông bà và cha mẹ khác quan điểm về nuôi dạy, chi tiêu.","Lắng nghe cả hai phía; giải thích nhẹ nhàng; tôn trọng người lớn tuổi; đề xuất giải pháp dung hòa."]];
+add({cls:"alt",html:`<p class="eyebrow">Tiết 1 · Hoạt động 1</p><h2>Vấn đề nảy sinh – Em chủ động thế nào?</h2>
+<p class="hint">Sau khi các nhóm báo cáo, bấm từng thẻ để xem gợi ý.</p>
+<div class="g2">${probs.map(([a,b,c],i)=>`<div class="card ${i==1||i==2?'o':''} rv" onclick="this.classList.add('on')"><p class="num">Vấn đề ${i+1} · ${a}</p><p style="color:var(--navy);font-weight:600">${b}</p><p class="tap">Bấm để xem gợi ý</p><p class="ans">💡 ${c}</p></div>`).join('')}</div>`});
+add({html:`<p class="eyebrow">Tiết 1 · Hoạt động 1 – Chốt kiến thức</p><h2>4 bước chủ động giải quyết vấn đề gia đình</h2>
+<div class="row" style="align-items:stretch">${[["Bước 1","Tìm hiểu","Vấn đề là gì? Nguyên nhân? Ai bị ảnh hưởng?"],["Bước 2","Chia sẻ","Lắng nghe, nói ra suy nghĩ của mình đúng lúc, đúng cách."],["Bước 3","Đề xuất","Đưa ra giải pháp phù hợp, bàn bạc cùng cả nhà."],["Bước 4","Hành động","Làm phần việc của mình và theo dõi kết quả."]].map(([a,b,c],i)=>`${i?'<p style="font-size:54px;font-weight:800;color:var(--orange);align-self:center">→</p>':''}<div class="card ${i%2?'o':''} rv" style="flex:1" onclick="this.classList.add('on')"><p class="num">${a}</p><h3>${b}</h3><p class="tap">Bấm để xem</p><p class="ans">${c}</p></div>`).join('')}</div>
+<div class="say"><p>Chủ động không có nghĩa là tự quyết thay người lớn – mà là <b>tham gia có trách nhiệm</b> theo khả năng của mình.</p></div>`});
+
+task({tag:"Tiết 1 · Hoạt động 2",title:"Vai trò, trách nhiệm của em và giá trị của gia đình",mode:"Cặp đôi → cả lớp",time:"15 phút",secs:300,product:"Danh sách trách nhiệm + bảng phân loại giá trị",
+steps:["Cặp đôi liệt kê việc em đang làm và <b>có thể làm thêm</b> để tổ chức cuộc sống gia đình (5 phút).","Chia sẻ trước lớp, GV mở thẻ gợi ý.","Lên bảng kéo thả: giá trị của gia đình đối với <b>cá nhân</b> hay <b>xã hội</b>.","Rút ra: vì sao mỗi người cần có trách nhiệm với gia đình?"],
+crit:["Nêu được ít nhất 5 việc cụ thể","Xếp đúng ít nhất 8/10 thẻ giá trị","Trả lời được câu hỏi “vì sao”"]});
+add({cls:"alt",html:`<p class="eyebrow">Tiết 1 · Hoạt động 2</p><h2>Vai trò của em trong tổ chức cuộc sống gia đình</h2>
+<div class="g3">${[["🧹 Việc nhà","Dọn dẹp, giặt giũ, nấu ăn, đi chợ theo phân công."],["💰 Chi tiêu","Tiết kiệm, cùng bàn kế hoạch chi tiêu, không đòi hỏi quá khả năng."],["👵 Chăm sóc","Quan tâm ông bà, cha mẹ; kèm cặp em nhỏ học bài."],["📅 Sắp xếp","Cùng lên lịch sinh hoạt, sự kiện, ngày giỗ, sinh nhật."],["🤝 Gắn kết","Tạo không khí vui vẻ, tổ chức bữa cơm, hoạt động chung."],["📚 Bản thân","Học tập tốt, tự lập, giữ gìn sức khỏe – bớt lo cho cha mẹ."]].map(([a,b],i)=>rvCard(a,b,i%2)).join('')}</div>`});
+const chips=[["Nuôi dưỡng, chăm sóc, che chở",1],["Hình thành nhân cách, lối sống",1],["Chỗ dựa tinh thần khi gặp khó khăn",1],["Nơi học kĩ năng sống đầu tiên",1],["Giúp mỗi người cảm thấy được yêu thương",1],["Tế bào của xã hội",0],["Duy trì nòi giống, nguồn nhân lực",0],["Giữ gìn, trao truyền truyền thống văn hóa",0],["Góp phần phát triển kinh tế",0],["Góp phần ổn định trật tự xã hội",0]];
+add({id:"sort",html:`<p class="eyebrow">Tiết 1 · Hoạt động 2 – Trò chơi phân loại</p><h2>Giá trị của gia đình</h2>
+<p class="hint">Kéo thẻ (hoặc bấm chọn thẻ rồi bấm vào cột). Xong bấm “Kiểm tra”.</p>
+<div class="pool" id="pool"></div>
+<div class="row" style="flex:1"><div class="zone z1" data-k="1"><h3>👤 Đối với cá nhân</h3><div class="chips"></div></div><div class="zone z2" data-k="0"><h3>🏙️ Đối với xã hội</h3><div class="chips"></div></div></div>
+<div class="row" style="align-items:center"><button class="btn" onclick="checkSort()">Kiểm tra</button><button class="btn ghost" onclick="render()">Làm lại</button><p class="fb" id="sortfb"></p></div>`,init:initSort});
+homework("Sau tiết 1",["Hỏi bố mẹ (nếu được phép) về <b>các khoản chi chính</b> của gia đình trong một tháng – không cần con số chính xác.","Quan sát: gia đình em chi nhiều nhất cho khoản nào? Có khoản nào có thể tiết kiệm?","Làm thêm <b>1 việc nhà</b> mà em chưa từng làm."]);
+
+/* ---------- TIẾT 2 ---------- */
+task({tag:"Tiết 2 · Hoạt động 3",title:"Thu nhập, chi tiêu, lối sống và chi phí sinh hoạt",mode:"Nhóm 4–6 HS → cả lớp",time:"20 phút",secs:480,product:"Bảng ngân sách giả định + 3 kết luận",
+steps:["Phân loại các khoản chi: <b>thiết yếu</b> hay <b>không thiết yếu</b>.","Dùng “Mô phỏng ngân sách” trên màn hình: thử 3 kịch bản (thu nhập giảm, chi tiêu bốc đồng, lối sống tiết kiệm).","Nhóm ghi lại: thay đổi nào làm gia đình thâm hụt? Vì sao?","Rút ra 3 kết luận về thu nhập – chi tiêu – lối sống."],
+crit:["Phân loại đúng các khoản chi","Giải thích được tác động của từng kịch bản","Đề xuất được ít nhất 2 cách cân đối chi tiêu"]});
+add({cls:"alt",html:`<p class="eyebrow">Tiết 2 · Hoạt động 3</p><h2>Ba yếu tố tác động đến chi phí sinh hoạt</h2>
+<div class="g3">${rvCard("💵 Thu nhập thực tế","Là số tiền thực nhận sau khi trừ thuế, bảo hiểm… Thu nhập thực tế quyết định gia đình có thể chi bao nhiêu; giá cả tăng mà thu nhập không đổi thì sức mua giảm.")}
+${rvCard("🛒 Quyết định chi tiêu","Chi theo kế hoạch, ưu tiên khoản thiết yếu giúp cân đối; mua sắm bốc đồng, chạy theo khuyến mãi, vay mượn tiêu dùng dễ gây thâm hụt.",1)}
+${rvCard("🏡 Lối sống","Lối sống giản dị, tiết kiệm điện nước, nấu ăn ở nhà làm giảm chi phí; lối sống đua đòi, ăn ngoài nhiều, đổi đồ liên tục làm chi phí tăng.")}</div>
+<div class="say"><p><b>Ghi nhớ:</b> Chi phí sinh hoạt không chỉ phụ thuộc vào <b>có bao nhiêu tiền</b> mà còn vào <b>cách mỗi thành viên chi tiêu và sống</b>.</p></div>`});
+
+const BUD=[["Ăn uống","need",5500000],["Nhà ở, điện, nước, mạng","need",3000000],["Học tập","need",2000000],["Đi lại, xăng xe","need",1200000],["Y tế, bảo hiểm","need",800000],["Hiếu hỉ, biếu tặng","want",1000000],["Mua sắm, giải trí","want",2000000],["Tiết kiệm, dự phòng","save",2500000]];
+add({id:"budget",html:`<div class="row" style="justify-content:space-between;align-items:center"><p class="eyebrow">Tiết 2 · Hoạt động 3 – Mô phỏng ngân sách gia đình (số liệu giả định)</p><button class="btn ghost" style="color:var(--navy);font-size:18px;padding:6px 16px" onclick="budReset()">↺ Đặt lại</button></div>
+<div class="row" style="align-items:center;gap:18px"><h3 style="font-size:30px">Thu nhập thực tế/tháng:</h3><input id="inc" type="number" step="500000" style="font-size:30px;width:250px;padding:6px 12px;border-radius:12px;border:2px solid #C9D3E3;font-weight:800;color:var(--navy)" oninput="budCalc()"><span style="font-size:26px">đồng · gia đình 4 người</span></div>
+<div class="row" style="flex:1;align-items:stretch">
+<div class="col" style="flex:1.25;gap:8px" id="budRows"></div>
+<div class="col" style="flex:1"><div class="card" style="gap:6px"><p class="num">Kết quả</p><p>Tổng chi: <b id="tot"></b></p><p>Còn lại: <b id="left"></b></p><p id="stat" style="font-size:30px;font-weight:800"></p><p id="ratio" class="hint"></p></div>
+<div class="card o" style="gap:10px"><p class="num">Thử kịch bản</p>
+<button class="btn" onclick="scen(1)">📉 Thu nhập giảm 30%</button><button class="btn o" onclick="scen(2)">🛍️ Chi tiêu bốc đồng (+4 triệu mua sắm, ăn ngoài)</button><button class="btn" style="background:var(--green)" onclick="scen(3)">🌱 Lối sống tiết kiệm</button></div></div></div>`,init:budInit});
+
+task({tag:"Tiết 2 · Hoạt động 4",title:"Thể hiện sự chăm sóc chu đáo đến các thành viên",mode:"Nhóm (bốc hộp quà)",time:"5′ chuẩn bị + 2′ diễn/nhóm",secs:300,product:"Tiểu phẩm đóng vai 2 phút",
+steps:["Đại diện nhóm chọn 1 hộp quà để nhận tình huống.","Thảo luận: người thân cần gì? Em nói gì, làm gì?","Phân vai và diễn trước lớp trong 2 phút.","Nhóm khác nhận xét: đã chu đáo chưa? Có thể làm thêm gì?"],
+crit:["Thể hiện sự quan tâm bằng cả lời nói và việc làm","Việc làm cụ thể, phù hợp với người thân","Thái độ ân cần, tôn trọng"]});
+const gifts4=[["Ông bà tuổi cao","Ông bà sống cùng nhà, sức khỏe yếu, hay quên uống thuốc."],["Mẹ mệt mỏi","Mẹ đi làm về muộn, trông rất mệt, việc nhà còn nhiều."],["Bố áp lực công việc","Dạo này bố ít nói, hay thở dài sau giờ làm."],["Em nhỏ ôn thi","Em trai lớp 9 sắp thi vào lớp 10, rất căng thẳng."],["Người thân ở xa","Anh trai đi làm xa, lâu rồi chưa về thăm nhà."]];
+add({html:`<p class="eyebrow">Tiết 2 · Hoạt động 4</p><h2>Hộp quà bí mật: Chăm sóc chu đáo</h2>
+<p class="hint">Mỗi nhóm chọn một hộp quà. Chuẩn bị 5 phút · diễn 2 phút.</p>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;flex:1">${gifts4.map(([a,b],i)=>`<div class="gift" style="height:100%" onclick="openGift(this,'Tình huống ${i+1} · ${a}','${b}')">🎁<br>${i+1}</div>`).join('')}</div>
+<div class="say rv" onclick="this.classList.add('on')"><p><b>Chăm sóc chu đáo là…</b> <span class="tap">– bấm để xem</span></p><p class="ans">Để ý đến nhu cầu của từng người · hỏi han, lắng nghe · giúp bằng việc làm cụ thể · kiên trì mỗi ngày, không chỉ dịp đặc biệt.</p></div>`});
+homework("Sau tiết 2",["Thực hiện <b>1 việc chăm sóc</b> cụ thể cho một người thân và ghi lại phản ứng của họ.","Ghi lại (ước lượng) các khoản chi của gia đình em trong 1 tuần – <b>chỉ dùng cho bản thân</b>, không bắt buộc chia sẻ số liệu thật trên lớp."]);
+
+/* ---------- TIẾT 3 ---------- */
+task({tag:"Tiết 3 · Hoạt động 5",title:"Ghế nóng: Chủ động giải quyết vấn đề trong gia đình",mode:"Cả lớp (1 bạn ngồi ghế nóng)",time:"15 phút",secs:300,product:"Cách giải quyết của bạn ngồi ghế nóng",
+steps:["Bốc thăm 1 tình huống.","1 bạn ngồi ghế nóng trình bày: em sẽ làm gì, theo 4 bước?","Cả lớp đặt câu hỏi phản biện.","Lớp bổ sung, GV nhận xét."],
+crit:["Nêu đủ 4 bước: tìm hiểu – chia sẻ – đề xuất – hành động","Giải pháp phù hợp với vai trò người con","Thái độ bình tĩnh, tôn trọng"]});
+const hot=[["Bố mất việc","Bố vừa mất việc, cả nhà lo lắng về chi tiêu và học phí của em."],["Bố mẹ mâu thuẫn","Bố mẹ thường cãi nhau về chuyện tiền bạc."],["Em nghiện game","Em trai lớp 8 chơi game đến khuya, học sa sút, không nghe ai."],["Chọn nguyện vọng","Em muốn học xa nhà, bố mẹ muốn em học gần để tiết kiệm."],["Ông ốm nặng","Ông bị ốm nặng đúng mùa em ôn thi tốt nghiệp."]];
+add({id:"hot",cls:"dark",html:`<p class="eyebrow">Tiết 3 · Hoạt động 5</p><h2>Ghế nóng: Em sẽ làm gì?</h2>
+<p class="lead">Trả lời theo 4 bước: tìm hiểu → chia sẻ → đề xuất → hành động.</p>
+<div class="card" style="flex:1;justify-content:center;align-items:center;text-align:center"><p class="num" id="hotT">Bốc thăm tình huống</p><p id="hotB" style="font-size:44px;font-weight:700;color:#fff;line-height:1.3">🔥</p></div>
+<div class="row"><button class="btn o" onclick="drawHot()">🎲 Bốc thăm tình huống</button><button class="btn ghost" onclick="startTimer(180)">⏱ 3 phút</button></div>`});
+
+task({tag:"Tiết 3 · Hoạt động 6",title:"Thể hiện vai trò trong tổ chức cuộc sống gia đình",mode:"Nhóm 4–6 HS",time:"12 phút",secs:600,product:"Kế hoạch tổ chức 1 hoạt động gia đình",
+steps:["Bốc thăm 1 hoạt động gia đình cần tổ chức.","Lập kế hoạch: mục đích · thời gian · ai làm gì · chi phí dự kiến.","Ghi rõ <b>phần việc của em</b> trong kế hoạch.","Trình bày 1 phút, lớp góp ý."],
+crit:["Kế hoạch có đủ 4 mục","Phân công hợp lí cho mọi thành viên","Chi phí phù hợp với điều kiện gia đình"]});
+const challenges=["Bữa cơm cuối tuần do em nấu chính","Tổng vệ sinh nhà cửa đón Tết","Mừng thọ ông bà","Chuyến dã ngoại tiết kiệm cho cả nhà","Ngày giỗ trong gia đình","Kế hoạch “Tuần không lãng phí điện nước”","Sinh nhật bất ngờ cho mẹ","Lịch phân công việc nhà một tuần"];
+add({id:"chal",cls:"alt",html:`<p class="eyebrow">Tiết 3 · Hoạt động 6</p><h2>Bốc thăm hoạt động gia đình</h2>
+<div class="row" style="flex:1"><div class="card" style="flex:1.2;justify-content:center;align-items:center;text-align:center"><p class="num">Nhóm em sẽ tổ chức</p><p id="chalT" style="font-size:42px;font-weight:800;color:var(--navy);line-height:1.3">🎲</p><button class="btn o" onclick="drawChal()">Bốc thăm</button></div>
+<div class="col" style="flex:1">${[["Mục đích","Vì sao tổ chức? Mong muốn điều gì?"],["Thời gian, địa điểm","Khi nào? Ở đâu? Bao lâu?"],["Phân công","Ai làm gì? <b>Phần việc của em</b>?"],["Chi phí dự kiến","Bao nhiêu? Tiết kiệm bằng cách nào?"]].map(([a,b],i)=>`<div class="card ${i%2?'o':''}" style="padding:16px 24px"><p class="num">${a}</p><p>${b}</p></div>`).join('')}</div></div>`});
+
+task({tag:"Tiết 3 · Hoạt động 7",title:"Phân tích chi phí sinh hoạt trong gia đình em",mode:"Cá nhân → cặp đôi",time:"15 phút",secs:600,product:"Phiếu phân tích chi phí + 3 đề xuất",
+steps:["Dựa vào ghi chép ở nhà, chia các khoản chi thành nhóm: thiết yếu · không thiết yếu · tiết kiệm.","Xác định khoản chiếm tỉ lệ lớn nhất và nguyên nhân (thu nhập, quyết định chi tiêu hay lối sống?).","Đề xuất <b>3 việc em làm được</b> để giảm chi phí.","Chia sẻ với bạn bên cạnh (chỉ chia sẻ nhận xét, không cần nêu số tiền)."],
+crit:["Phân nhóm đúng các khoản chi","Chỉ ra được nguyên nhân","3 đề xuất cụ thể, em tự làm được"]});
+add({cls:"alt",html:`<p class="eyebrow">Tiết 3 · Hoạt động 7 – Gợi ý</p><h2>Em có thể góp phần giảm chi phí sinh hoạt</h2>
+<div class="g4">${[["💡 Điện","Tắt thiết bị khi không dùng; tận dụng ánh sáng tự nhiên."],["🚿 Nước","Khóa vòi khi không dùng; tái sử dụng nước rửa rau."],["🍲 Ăn uống","Ăn cơm nhà, lên thực đơn tuần, không bỏ phí thức ăn."],["📱 Cá nhân","Hạn chế mua sắm theo trào lưu; giữ gìn đồ dùng."],["📚 Học tập","Mượn, trao đổi sách cũ; học online miễn phí có chọn lọc."],["🚲 Đi lại","Đi xe đạp, đi bộ, phương tiện công cộng."],["♻️ Đồ dùng","Sửa chữa, tái sử dụng trước khi mua mới."],["📝 Ghi chép","Cùng gia đình ghi chép chi tiêu hằng tháng."]].map(([a,b],i)=>rvCard(a,b,i%2)).join('')}</div>`});
+homework("Sau tiết 3",["Cùng gia đình thực hiện <b>1 đề xuất tiết kiệm</b> em đã nêu.","Chọn <b>3 việc thể hiện trách nhiệm</b> em sẽ cam kết làm trong 4 tuần tới."]);
+
+/* ---------- TIẾT 4 ---------- */
+task({tag:"Tiết 4 · Hoạt động 8",title:"Thể hiện trách nhiệm đối với gia đình",mode:"Cá nhân → cả lớp",time:"20 phút",secs:600,product:"Bản cam kết trách nhiệm 4 tuần",
+steps:["2–3 bạn chia sẻ kết quả việc chăm sóc người thân và đề xuất tiết kiệm đã làm.","Mỗi HS viết bản cam kết: 3 việc · tần suất · người xác nhận.","Dán cam kết lên “Cây trách nhiệm” của lớp.","Sau 4 tuần, báo cáo trong giờ Sinh hoạt lớp."],
+crit:["Mỗi việc làm cụ thể, đo được","Có người thân xác nhận","Phù hợp với lịch ôn thi tốt nghiệp"]});
+add({cls:"alt",html:`<p class="eyebrow">Tiết 4 · Hoạt động 8</p><h2>Bản cam kết “Em – người con có trách nhiệm”</h2>
+<div class="row" style="flex:1;align-items:stretch"><div class="card" style="flex:1.4"><p class="num">Mẫu cam kết</p>
+<p style="font-size:27px;line-height:1.7;color:var(--navy)">Trong 4 tuần tới, em cam kết:<br>1. ……………………………… (mấy lần/tuần)<br>2. ……………………………… (mấy lần/tuần)<br>3. ……………………………… (mấy lần/tuần)<br>Người xác nhận: ………………… · Kí tên: …………</p></div>
+<div class="col" style="flex:1">${[["Chăm sóc","Nấu 1 bữa/tuần; hỏi han ông bà mỗi tối."],["Chia sẻ","Nói chuyện với bố mẹ 15 phút/ngày."],["Tiết kiệm","Ghi chép chi tiêu cá nhân hằng tuần."]].map(([a,b],i)=>rvCard("Ví dụ · "+a,b,i%2)).join('')}</div></div>`});
+
+const QS=[["Việc làm nào thể hiện sự chủ động tham gia giải quyết vấn đề trong gia đình?",["Chờ bố mẹ tự giải quyết","Tìm hiểu nguyên nhân, cùng bàn bạc và làm phần việc của mình","Tự quyết định thay bố mẹ","Kể chuyện gia đình lên mạng xã hội"],1],
+["Thu nhập thực tế là:",["Tổng số tiền ghi trong hợp đồng","Số tiền thực nhận sau khi trừ các khoản bắt buộc","Số tiền vay được","Số tiền tiết kiệm được"],1],
+["Khoản chi nào là thiết yếu?",["Mua điện thoại đời mới","Đi du lịch nước ngoài","Tiền điện, nước sinh hoạt","Mua quần áo theo trào lưu"],2],
+["Lối sống nào giúp giảm chi phí sinh hoạt?",["Ăn ngoài thường xuyên","Đổi đồ dùng liên tục","Tiết kiệm điện nước, nấu ăn ở nhà","Mua sắm theo khuyến mãi"],2],
+["Giá trị nào là giá trị của gia đình đối với xã hội?",["Chỗ dựa tinh thần","Nơi được yêu thương","Tế bào của xã hội, duy trì nòi giống","Nơi nghỉ ngơi"],2],
+["Bố mẹ mâu thuẫn, người con nên:",["Bênh vực một bên","Bỏ ra ngoài cho yên","Bình tĩnh, chọn lúc phù hợp chia sẻ, làm cầu nối","Than phiền với bạn bè"],2],
+["Chăm sóc chu đáo người thân là:",["Chỉ tặng quà vào dịp lễ","Để ý nhu cầu, hỏi han, giúp đỡ bằng việc làm cụ thể hằng ngày","Đưa tiền cho người thân","Nhờ người khác chăm sóc"],1],
+["Gia đình gặp khó khăn kinh tế, học sinh lớp 12 nên:",["Đòi mua sắm như cũ","Cắt giảm chi tiêu cá nhân, chia sẻ việc nhà, học tập tốt","Bỏ học đi làm ngay","Không quan tâm"],1]];
+add({cls:"accent",html:`<p class="eyebrow">Tiết 4 · Tổng kết</p><h1>Rung chuông vàng</h1>
+<div class="col" style="margin-top:10px">${["Mỗi câu có <b>15 giây</b> – giơ thẻ <b>A – B – C – D</b>.","Trả lời sai thì ngồi xuống.","Mỗi bạn có <b>1 lần</b> “phao cứu trợ” từ khán giả.","Bạn trụ lại cuối cùng mang điểm về cho tổ!"].map((t,i)=>`<div class="row" style="align-items:center"><span class="pill" style="background:var(--navy);font-size:26px;min-width:56px;text-align:center">${i+1}</span><p style="font-size:30px">${t}</p></div>`).join('')}</div>`});
+QS.forEach((q,k)=>add({html:`<div class="row" style="justify-content:space-between;align-items:center"><p class="eyebrow">Rung chuông vàng · Câu ${k+1}/${QS.length}</p><button class="btn o" onclick="startTimer(15)">⏱ 15 giây</button></div>
+<h2 style="font-size:44px">${q[0]}</h2><div class="opts q" data-ans="${q[2]}">${q[1].map((t,i)=>`<button class="opt" onclick="pick(this,${i})"><b>${"ABCD"[i]}.</b> ${t}</button>`).join('')}</div>
+<p class="fb"></p><div><button class="btn ghost" style="color:var(--navy)" onclick="showAns(this)">Hiện đáp án</button></div>`}));
+
+task({tag:"Tiết 4 · Tổng kết",title:"Tự đánh giá sau chủ đề",mode:"Cá nhân",time:"5 phút",secs:300,product:"Phiếu tự đánh giá đã hoàn thành",
+steps:["Chấm 1–5 cho từng nội dung trong bảng.","Khoanh tròn nội dung em làm tốt nhất.","Viết 1 điều em muốn làm tốt hơn cho gia đình.","Nộp phiếu cho GVCN."],
+crit:["Chấm đủ 5 nội dung","Trung thực với bản thân","Có 1 mục tiêu cụ thể"]});
+add({cls:"alt",html:`<p class="eyebrow">Tiết 4 · Tổng kết</p><h2>Em đã làm được gì cho gia đình?</h2>
+<table><tr><th>Nội dung</th><th>Tự chấm (1–5)</th></tr>
+<tr><td>Chủ động tham gia giải quyết vấn đề nảy sinh trong gia đình</td><td>…/5</td></tr>
+<tr><td>Thực hiện tốt vai trò trong tổ chức cuộc sống gia đình</td><td>…/5</td></tr>
+<tr><td>Hiểu và góp phần cân đối chi phí sinh hoạt</td><td>…/5</td></tr>
+<tr><td>Chăm sóc chu đáo các thành viên</td><td>…/5</td></tr>
+<tr><td>Thực hiện cam kết trách nhiệm đã đề ra</td><td>…/5</td></tr></table>`});
+
+add({id:"rank",cls:"dark",html:`<p class="eyebrow">Kết quả thi đua</p><h2>Bảng xếp hạng các tổ</h2><div class="col" id="rankList" style="flex:1;justify-content:center"></div>`,init:showRank});
+add({cls:"dark",html:`<p class="eyebrow">Thông điệp</p><div class="col" style="flex:1;justify-content:center;gap:36px">
+<p style="font-size:58px;font-weight:800;line-height:1.25">Trưởng thành không phải là rời xa gia đình,<br>mà là biết gánh vác cùng gia đình.</p>
+<p class="lead">Nhiệm vụ tiếp nối: thực hiện bản cam kết 4 tuần và báo cáo trong giờ Sinh hoạt lớp.</p></div>`});
+
+/* ---------- Budget simulator ---------- */
+let budVals=[],incVal=18000000;
+const vnd=n=>n.toLocaleString('vi-VN')+' đ';
+function budInit(){budVals=BUD.map(b=>b[2]);incVal=18000000;budDraw()}
+function budReset(){budInit()}
+function budDraw(){stage.querySelector('#inc').value=incVal;stage.querySelector('#budRows').innerHTML=BUD.map(([n,t],i)=>`<div class="row" style="align-items:center;gap:12px;background:#fff;border-radius:12px;padding:6px 14px;border-left:8px solid ${t=='need'?'var(--blue)':t=='want'?'var(--orange)':'var(--green)'}"><span style="font-size:22px;flex:1">${n} <small style="color:#6B7689">(${t=='need'?'thiết yếu':t=='want'?'không thiết yếu':'tiết kiệm'})</small></span><input type="number" step="100000" value="${budVals[i]}" data-i="${i}" style="font-size:22px;width:170px;padding:4px 8px;border-radius:8px;border:2px solid #D5DDEA" oninput="budVals[this.dataset.i]=+this.value||0;budCalc()"></div>`).join('');budCalc()}
+function budCalc(){incVal=+stage.querySelector('#inc').value||0;const tot=budVals.reduce((a,b)=>a+b,0),left=incVal-tot;
+ const need=budVals.reduce((a,v,i)=>a+(BUD[i][1]=='need'?v:0),0),want=budVals.reduce((a,v,i)=>a+(BUD[i][1]=='want'?v:0),0),save=budVals.reduce((a,v,i)=>a+(BUD[i][1]=='save'?v:0),0);
+ stage.querySelector('#tot').textContent=vnd(tot);stage.querySelector('#left').textContent=vnd(left);
+ const st=stage.querySelector('#stat');if(left<0){st.textContent='⚠️ Thâm hụt '+vnd(-left);st.style.color='var(--red)'}else{st.textContent='✔ Cân đối được';st.style.color='var(--green)'}
+ const pc=v=>incVal?Math.round(v/incVal*100)+'%':'–';stage.querySelector('#ratio').textContent=`Thiết yếu ${pc(need)} · Không thiết yếu ${pc(want)} · Tiết kiệm ${pc(save)} (so với thu nhập)`}
+function scen(k){budInit();if(k==1){incVal=Math.round(18000000*0.7)}if(k==2){budVals[6]+=4000000}if(k==3){budVals[0]=4500000;budVals[1]=2500000;budVals[6]=800000;budVals[5]=700000;budVals[7]=4200000}budDraw();stage.querySelector('#inc').value=incVal;budCalc();beep(600,.1)}
+
+/* ============ ENGINE ============ */
+let cur=0;const stage=document.getElementById('stage');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function render(){const s=S[cur];stage.innerHTML=`<div class="slide ${s.cls||''}">${s.html}</div>`;
+ // re-evaluate shuffles that are inside templates for sort slide
+ if(s.id==="sort"){stage.querySelector('#pool').innerHTML=shuffle(chips.map((c,i)=>i)).map(i=>`<div class="chip" draggable="true" data-i="${i}" data-k="${chips[i][1]}">${chips[i][0]}</div>`).join('')}
+ if(s.init)s.init();document.getElementById('count').textContent=(cur+1)+' / '+S.length;}
+function go(d){cur=Math.max(0,Math.min(S.length-1,cur+d));render()}
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${k})`}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.isContentEditable)return;
+ const k=e.key;if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();go(1)}else if(k==='ArrowLeft'||k==='PageUp'){go(-1)}
+ else if(k==='Home'){cur=0;render()}else if(k==='End'){cur=S.length-1;render()}
+ else if(k==='f'||k==='F')fs();else if(k==='d'||k==='D')toggleScore();else if(k==='t'||k==='T')toggleTimer();else if(k==='Escape')help(false)});
+function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
+function help(v){document.getElementById('help').classList.toggle('show',v)}
+
+/* sound (offline, WebAudio) */
+let AC;function beep(f=880,d=.15,type='sine',vol=.25){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const good=()=>{beep(660,.12);setTimeout(()=>beep(990,.2),120)};const bad=()=>beep(200,.3,'sawtooth',.15);
+
+/* reveal-gift */
+function openGift(el,t,b){if(el.classList.contains('open'))return;el.classList.add('open');el.innerHTML=`<b>${t}</b>${b}`;good()}
+
+/* quiz */
+function pick(btn,i){const box=btn.closest('.q');if(box.dataset.done)return;const a=+box.dataset.ans;const fb=box.parentElement.querySelector('.fb');
+ if(i===a){btn.classList.add('ok');box.dataset.done=1;fb.textContent='🎉 Chính xác!';fb.style.color='var(--green)';good()}
+ else{btn.classList.add('no');fb.textContent='Chưa đúng, thử lại nhé!';fb.style.color='var(--red)';bad()}}
+function showAns(b){const box=b.closest('.slide').querySelector('.q');const a=+box.dataset.ans;box.querySelectorAll('.opt')[a].classList.add('ok');box.dataset.done=1;good()}
+
+/* drag sort */
+let selChip=null;
+function initSort(){const pool=stage.querySelector('#pool');
+ stage.querySelectorAll('.chip').forEach(c=>{c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text',c.dataset.i);selChip=c});
+  c.addEventListener('click',()=>{stage.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));selChip=c;c.classList.add('sel')})});
+ stage.querySelectorAll('.zone').forEach(z=>{const box=z.querySelector('.chips');
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});z.addEventListener('dragleave',()=>z.classList.remove('over'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');if(selChip){box.appendChild(selChip);selChip.classList.remove('sel','ok','no');selChip=null}});
+  z.addEventListener('click',e=>{if(selChip&&!e.target.classList.contains('chip')){box.appendChild(selChip);selChip.classList.remove('sel','ok','no');selChip=null}})});
+ pool.addEventListener('dragover',e=>e.preventDefault());pool.addEventListener('drop',e=>{e.preventDefault();if(selChip){pool.appendChild(selChip);selChip=null}});}
+function checkSort(){let ok=0,tot=0;stage.querySelectorAll('.zone').forEach(z=>z.querySelectorAll('.chip').forEach(c=>{tot++;const r=c.dataset.k===z.dataset.k;c.classList.toggle('ok',r);c.classList.toggle('no',!r);if(r)ok++}));
+ const left=stage.querySelector('#pool').children.length;const fb=stage.querySelector('#sortfb');
+ fb.textContent=`Đúng ${ok}/${chips.length}`+(left?` · còn ${left} thẻ chưa xếp`:'')+(ok===chips.length?' – Tuyệt vời! 🎉':'');fb.style.color=ok===chips.length?'var(--green)':'var(--navy)';ok===chips.length?good():beep(500,.15)}
+
+/* hot seat & challenge */
+let hotLeft=[];function drawHot(){if(!hotLeft.length)hotLeft=shuffle(hot.map((h,i)=>i));const i=hotLeft.pop();let n=0;const T=stage.querySelector('#hotT'),B=stage.querySelector('#hotB');
+ const iv=setInterval(()=>{const r=hot[Math.floor(Math.random()*hot.length)];B.textContent=r[0];beep(400+Math.random()*400,.05);if(++n>14){clearInterval(iv);T.textContent='Tình huống '+(i+1)+' · '+hot[i][0];B.textContent=hot[i][1];good()}},80)}
+function drawChal(){let n=0;const T=stage.querySelector('#chalT');const iv=setInterval(()=>{T.textContent=challenges[Math.floor(Math.random()*challenges.length)];beep(500+Math.random()*300,.04);if(++n>16){clearInterval(iv);good()}},80)}
+
+/* scoreboard */
+let teams=[{n:"Tổ 1",p:0},{n:"Tổ 2",p:0},{n:"Tổ 3",p:0},{n:"Tổ 4",p:0}];
+function drawTeams(){document.getElementById('teams').innerHTML=teams.map((t,i)=>`<div class="team"><input value="${t.n}" onchange="teams[${i}].n=this.value"><button onclick="pt(${i},-1)">−</button><span class="pt">${t.p}</span><button onclick="pt(${i},1)">+</button></div>`).join('')}
+function pt(i,d){teams[i].p=Math.max(0,teams[i].p+d);drawTeams();d>0?beep(880,.1):beep(300,.1);if(S[cur].id==='rank')showRank()}
+function resetScore(){teams.forEach(t=>t.p=0);drawTeams()}
+function toggleScore(v){const e=document.getElementById('score');e.classList.toggle('show',v===undefined?!e.classList.contains('show'):v)}
+function showRank(){const l=stage.querySelector('#rankList');if(!l)return;const r=teams.map(t=>({...t})).sort((a,b)=>b.p-a.p);const mx=Math.max(1,r[0].p);
+ l.innerHTML=r.map((t,i)=>`<div class="row" style="align-items:center"><span style="font-size:44px;width:70px">${["🥇","🥈","🥉","🎖️"][i]}</span><span style="font-size:34px;font-weight:800;width:220px">${t.n}</span><div style="flex:1;background:#2A3B63;border-radius:12px;height:46px"><div style="height:100%;width:${t.p/mx*100}%;background:${i?'#5B8DEF':'#F28C28'};border-radius:12px;transition:width 1s"></div></div><span style="font-size:38px;font-weight:800;width:110px;text-align:right">${t.p} đ</span></div>`).join('')}
+
+/* timer */
+let tLeft=0,tIv=null,tPaused=false;
+function toggleTimer(v){const e=document.getElementById('timer');e.classList.toggle('show',v===undefined?!e.classList.contains('show'):v)}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function startTimer(s){toggleTimer(true);clearInterval(tIv);tLeft=s;tPaused=false;document.getElementById('tpause').textContent='⏸';const el=document.getElementById('tval');el.classList.remove('end');el.textContent=fmt(tLeft);
+ tIv=setInterval(()=>{if(tPaused)return;tLeft--;el.textContent=fmt(Math.max(0,tLeft));if(tLeft<=5&&tLeft>0)beep(700,.08);if(tLeft<=0){clearInterval(tIv);el.classList.add('end');beep(523,.25);setTimeout(()=>beep(659,.25),250);setTimeout(()=>beep(784,.5),500)}},1000)}
+function pauseTimer(){tPaused=!tPaused;document.getElementById('tpause').textContent=tPaused?'▶':'⏸'}
+
+drawTeams();fit();render();
+</script>
+</body>
+</html>

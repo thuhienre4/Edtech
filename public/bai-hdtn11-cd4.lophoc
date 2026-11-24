@@ -1,0 +1,285 @@
+{
+ "format": "lophoc-1",
+ "id": "hdtn11cd4",
+ "title": "HĐTN 11 · Chủ đề 4 · Cả nhà cùng giải: Trách nhiệm với gia đình",
+ "author": "HĐTN, HN 11 – Kết nối tri thức",
+ "subject": "HĐTN, HN 11 · Chủ đề 4 · trò chơi 15–25 phút",
+ "updated": 1795392000000,
+ "slides": [
+  {
+   "id": "hdtn11cd4-01",
+   "type": "text",
+   "title": "Cả nhà cùng giải",
+   "text": "HĐTN, HN 11 · Chủ đề 4: Trách nhiệm với gia đình\n5 chuyên mục: Giải mã từ khoá · Quan tâm, chăm sóc · Hoá giải mâu thuẫn · Chi tiêu, tiết kiệm · Tình huống gia đình\nTrả lời trên điện thoại: đúng và nhanh thì được nhiều điểm hơn",
+   "note": "Dùng làm tiết khởi động (chơi 2 chuyên mục) hoặc tổng kết chủ đề (chơi cả bài). Muốn chơi kiểu bảng ô điểm theo đội, có vòng quay thưởng – phạt: mở “HĐTN 11 · Chủ đề 4” ở mục Công cụ offline.\nĐối chiếu SGK KNTT: Quan tâm ↔ HĐ1, HĐ5 · Mâu thuẫn ↔ HĐ2, HĐ5 · Việc nhà ↔ HĐ3, HĐ6 · Chi tiêu ↔ HĐ4, HĐ7, HĐ8."
+  },
+  {
+   "id": "hdtn11cd4-02",
+   "type": "poll",
+   "title": "Check in: em thuộc đội nào?",
+   "opts": [
+    "Đội 1",
+    "Đội 2",
+    "Đội 3",
+    "Đội 4"
+   ],
+   "note": "⏱ 1 phút."
+  },
+  {
+   "id": "hdtn11cd4-03",
+   "type": "text",
+   "title": "Giải mã từ khoá 1",
+   "text": "Gợi ý 1: Là việc làm mỗi ngày và không tốn tiền.\nGợi ý 2: Nhìn vào mắt người nói, không ngắt lời, không vội phán xét.\nGợi ý 3: Giúp người thân cảm thấy mình được thấu hiểu.",
+   "note": "Đáp án: Lắng nghe (tích cực). Kỹ năng nền tảng để thể hiện sự quan tâm và hoá giải mâu thuẫn trong gia đình.\nĐọc lần lượt từng gợi ý; học sinh gõ đáp án ở slide sau."
+  },
+  {
+   "id": "hdtn11cd4-04",
+   "type": "cloud",
+   "title": "Từ khoá 1 là gì? (gõ đáp án)",
+   "note": "Đáp án: Lắng nghe (tích cực). Chấp nhận cách diễn đạt tương đương."
+  },
+  {
+   "id": "hdtn11cd4-05",
+   "type": "text",
+   "title": "Giải mã từ khoá 2",
+   "text": "Gợi ý 1: Ghi tên từng thành viên cùng các việc nhà.\nGợi ý 2: Giúp không ai phải ôm hết mọi việc một mình.\nGợi ý 3: Thường được dán lên tủ lạnh hoặc cửa bếp.",
+   "note": "Đáp án: Bảng phân công việc nhà. Giúp sắp xếp công việc gia đình hợp lí và tự giác thực hiện trách nhiệm.\nĐọc lần lượt từng gợi ý; học sinh gõ đáp án ở slide sau."
+  },
+  {
+   "id": "hdtn11cd4-06",
+   "type": "cloud",
+   "title": "Từ khoá 2 là gì? (gõ đáp án)",
+   "note": "Đáp án: Bảng phân công việc nhà. Chấp nhận cách diễn đạt tương đương."
+  },
+  {
+   "id": "hdtn11cd4-07",
+   "type": "text",
+   "title": "Giải mã từ khoá 3",
+   "text": "Gợi ý 1: Là một khoản tiền được để riêng.\nGợi ý 2: Chỉ dùng khi có việc bất ngờ như ốm đau, hỏng xe.\nGợi ý 3: Nên bằng vài tháng chi tiêu thiết yếu của gia đình.",
+   "note": "Đáp án: Quỹ dự phòng (quỹ khẩn cấp). Giúp gia đình không bị động khi gặp rủi ro tài chính.\nĐọc lần lượt từng gợi ý; học sinh gõ đáp án ở slide sau."
+  },
+  {
+   "id": "hdtn11cd4-08",
+   "type": "cloud",
+   "title": "Từ khoá 3 là gì? (gõ đáp án)",
+   "note": "Đáp án: Quỹ dự phòng (quỹ khẩn cấp). Chấp nhận cách diễn đạt tương đương."
+  },
+  {
+   "id": "hdtn11cd4-09",
+   "type": "text",
+   "title": "Giải mã từ khoá 4",
+   "text": "Gợi ý 1: Là một cách chia thu nhập theo tỉ lệ.\nGợi ý 2: Một nửa thu nhập dành cho nhu cầu thiết yếu.\nGợi ý 3: Phần còn lại: 30% cho mong muốn, 20% để tiết kiệm.",
+   "note": "Đáp án: Quy tắc 50/30/20. Một gợi ý tham khảo khi lập kế hoạch chi tiêu; mỗi gia đình điều chỉnh theo thu nhập thực tế.\nĐọc lần lượt từng gợi ý; học sinh gõ đáp án ở slide sau."
+  },
+  {
+   "id": "hdtn11cd4-10",
+   "type": "cloud",
+   "title": "Từ khoá 4 là gì? (gõ đáp án)",
+   "note": "Đáp án: Quy tắc 50/30/20. Chấp nhận cách diễn đạt tương đương."
+  },
+  {
+   "id": "hdtn11cd4-11",
+   "type": "quiz",
+   "title": "Quan tâm, chăm sóc: Việc làm nào thể hiện sự quan tâm thường xuyên đến ông bà?",
+   "opts": [
+    "Chỉ hỏi thăm vào dịp Tết",
+    "Gọi điện trò chuyện, nhắc ông bà uống thuốc đều đặn",
+    "Mua quà thật đắt tiền mỗi năm một lần",
+    "Đăng ảnh ông bà lên mạng xã hội"
+   ],
+   "ans": 1,
+   "time": 20,
+   "note": "Quan tâm thường xuyên là những việc nhỏ, lặp lại hằng ngày, xuất phát từ tình cảm thật."
+  },
+  {
+   "id": "hdtn11cd4-12",
+   "type": "quiz",
+   "title": "Quan tâm, chăm sóc: Mẹ đi làm về rất mệt. Em nên làm gì?",
+   "opts": [
+    "Xin tiền mua đồ ngay",
+    "Kể chuyện điểm kém cho xong",
+    "Chủ động nấu cơm, rót nước, hỏi han để mẹ nghỉ ngơi",
+    "Vào phòng đóng cửa chơi game"
+   ],
+   "ans": 2,
+   "time": 20,
+   "note": "Để ý trạng thái của người thân và hành động đúng lúc là biểu hiện của sự quan tâm."
+  },
+  {
+   "id": "hdtn11cd4-13",
+   "type": "quiz",
+   "title": "Quan tâm, chăm sóc: Em út bị điểm kém nên rất buồn. Cách quan tâm phù hợp nhất là gì?",
+   "opts": [
+    "Trêu cho em bớt buồn",
+    "Mách ngay với bố mẹ",
+    "Ngồi cạnh, lắng nghe và giúp em ôn lại bài",
+    "Kệ em, tự khắc hết buồn"
+   ],
+   "ans": 2,
+   "time": 20,
+   "note": "Đồng cảm trước, hỗ trợ sau. Anh chị là chỗ dựa gần gũi của em nhỏ."
+  },
+  {
+   "id": "hdtn11cd4-14",
+   "type": "tf",
+   "title": "Quan tâm, chăm sóc – Đúng hay sai: “Quan tâm người thân phải là những việc lớn, tốn kém.”",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 20,
+   "note": "Một lời hỏi thăm, một bữa cơm cùng nhau, một việc nhà làm giúp đều là sự quan tâm."
+  },
+  {
+   "id": "hdtn11cd4-15",
+   "type": "quiz",
+   "title": "Hoá giải mâu thuẫn: Việc đầu tiên nên làm khi xảy ra mâu thuẫn trong gia đình là gì?",
+   "opts": [
+    "Nói lớn để người khác phải nghe",
+    "Bình tĩnh, kiềm chế cảm xúc",
+    "Bỏ ra khỏi nhà",
+    "Kể với bạn bè trên mạng"
+   ],
+   "ans": 1,
+   "time": 20,
+   "note": "Khi đang nóng giận, lời nói dễ làm tổn thương nhau và khiến mâu thuẫn lớn hơn."
+  },
+  {
+   "id": "hdtn11cd4-16",
+   "type": "quiz",
+   "title": "Hoá giải mâu thuẫn: Nguyên nhân phổ biến dẫn đến mâu thuẫn giữa cha mẹ và con tuổi mới lớn là gì?",
+   "opts": [
+    "Khác biệt thế hệ và thiếu chia sẻ với nhau",
+    "Nhà quá rộng",
+    "Con học quá giỏi",
+    "Cha mẹ quá bận nên không có gì để nói"
+   ],
+   "ans": 0,
+   "time": 20,
+   "note": "Khác biệt về suy nghĩ, sở thích, cách dùng thời gian và điện thoại… nếu không được chia sẻ sẽ dễ thành xung đột."
+  },
+  {
+   "id": "hdtn11cd4-17",
+   "type": "quiz",
+   "title": "Hoá giải mâu thuẫn: Câu nói nào giúp “hạ nhiệt” khi tranh luận với bố mẹ?",
+   "opts": [
+    "“Bố mẹ chẳng hiểu gì cả!”",
+    "“Nhà bạn ấy có ai cấm đâu!”",
+    "“Con hiểu bố mẹ lo cho con. Mình nói chuyện lại được không ạ?”",
+    "“Tuỳ, con không quan tâm nữa.”"
+   ],
+   "ans": 2,
+   "time": 20,
+   "note": "Thừa nhận thiện ý của người khác và đề nghị trao đổi lại sẽ mở đường cho đối thoại."
+  },
+  {
+   "id": "hdtn11cd4-18",
+   "type": "quiz",
+   "title": "Chi tiêu, tiết kiệm: Khoản nào là chi tiêu thiết yếu của gia đình?",
+   "opts": [
+    "Trà sữa cuối tuần",
+    "Tiền điện, nước, học phí",
+    "Vật phẩm trong game",
+    "Phụ kiện điện thoại mới"
+   ],
+   "ans": 1,
+   "time": 20,
+   "note": "Chi thiết yếu được ưu tiên trước; các khoản “mong muốn” chỉ chi khi còn dư."
+  },
+  {
+   "id": "hdtn11cd4-19",
+   "type": "quiz",
+   "title": "Chi tiêu, tiết kiệm: Nguyên tắc quan trọng nhất khi lập kế hoạch chi tiêu là gì?",
+   "opts": [
+    "Tổng chi không vượt quá thu nhập",
+    "Mua theo xu hướng",
+    "Chi hết rồi tính tiếp",
+    "Ưu tiên mua đồ giảm giá dù không cần"
+   ],
+   "ans": 0,
+   "time": 20,
+   "note": "Kế hoạch chi tiêu phải phù hợp với thu nhập thực tế và có một phần để tiết kiệm."
+  },
+  {
+   "id": "hdtn11cd4-20",
+   "type": "quiz",
+   "title": "Chi tiêu, tiết kiệm: Lan muốn mua chiếc xe đạp giá 2.400.000 đồng sau 6 tháng. Mỗi tháng Lan cần tiết kiệm bao nhiêu?",
+   "opts": [
+    "300.000 đồng",
+    "400.000 đồng",
+    "450.000 đồng",
+    "600.000 đồng"
+   ],
+   "ans": 1,
+   "time": 20,
+   "note": "2.400.000 : 6 = 400.000. Mục tiêu tiết kiệm cần cụ thể: bao nhiêu tiền, trong bao lâu, để làm gì."
+  },
+  {
+   "id": "hdtn11cd4-21",
+   "type": "quiz",
+   "title": "Chi tiêu, tiết kiệm: Cách nào giúp gia đình kiểm soát chi tiêu hiệu quả nhất?",
+   "opts": [
+    "Ghi chép thu chi và xem lại cuối tháng",
+    "Nhớ trong đầu là đủ",
+    "Giao hết cho một người, không bàn bạc",
+    "Không đặt hạn mức cho khoản nào"
+   ],
+   "ans": 0,
+   "time": 20,
+   "note": "Có thể ghi vào sổ hoặc dùng ứng dụng; cả nhà cùng xem để điều chỉnh kế hoạch."
+  },
+  {
+   "id": "hdtn11cd4-22",
+   "type": "text",
+   "title": "Tình huống gia đình 1",
+   "text": "Lịch học thêm của Nam rất dày, nhưng mẹ giao Nam nấu cơm tối 3 buổi một tuần. Nam nên sắp xếp thế nào?\nĐội thảo luận 60 giây rồi trình bày.",
+   "note": "Gợi ý đáp án: Lập thời gian biểu tuần; chuẩn bị nguyên liệu từ trước; chọn món nhanh; trao đổi với mẹ để đổi buổi trùng lịch học, không bỏ trách nhiệm."
+  },
+  {
+   "id": "hdtn11cd4-23",
+   "type": "text",
+   "title": "Tình huống gia đình 2",
+   "text": "Bố mẹ to tiếng với nhau ngay trước mặt Hoa. Hoa nên làm gì?\nĐội thảo luận 60 giây rồi trình bày.",
+   "note": "Gợi ý đáp án: Giữ bình tĩnh, không xen vào bằng thái độ gay gắt; khi mọi người đã nguôi, nhẹ nhàng nói cảm nhận của mình; nếu mâu thuẫn kéo dài, chia sẻ với người lớn tin cậy hoặc thầy cô."
+  },
+  {
+   "id": "hdtn11cd4-24",
+   "type": "text",
+   "title": "Tình huống gia đình 3",
+   "text": "Hai anh em cãi nhau vì tranh dùng chung một chiếc máy tính. Em sẽ đề xuất cách giải quyết nào?\nĐội thảo luận 60 giây rồi trình bày.",
+   "note": "Gợi ý đáp án: Ngồi lại nói rõ nhu cầu của từng người; ưu tiên việc học; lập lịch dùng máy theo khung giờ; thống nhất quy tắc và cùng giữ."
+  },
+  {
+   "id": "hdtn11cd4-25",
+   "type": "text",
+   "title": "Tình huống gia đình 4",
+   "text": "Thu nhập của gia đình em vừa giảm. Hãy đề xuất 3 việc em có thể làm để cùng gia đình vượt qua.\nĐội thảo luận 60 giây rồi trình bày.",
+   "note": "Gợi ý đáp án: Cắt giảm khoản chi “mong muốn” của bản thân; tiết kiệm điện nước; tự giác làm thêm việc nhà; cùng cả nhà lập lại kế hoạch chi tiêu; động viên tinh thần bố mẹ."
+  },
+  {
+   "id": "hdtn11cd4-26",
+   "type": "wheel",
+   "title": "Ai trình bày cho đội?",
+   "note": "Dùng cho các slide tình huống: quay chọn bạn trình bày."
+  },
+  {
+   "id": "hdtn11cd4-27",
+   "type": "order",
+   "title": "Sắp xếp trình tự hoá giải một xung đột trong gia đình",
+   "items": [
+    "Bình tĩnh, kiềm chế cảm xúc",
+    "Lắng nghe, tìm nguyên nhân",
+    "Cùng tìm giải pháp",
+    "Thực hiện và làm hoà"
+   ],
+   "note": "Mục tiêu không phải là ai thắng ai thua, mà là cả nhà hiểu nhau hơn."
+  },
+  {
+   "id": "hdtn11cd4-28",
+   "type": "cloud",
+   "title": "Tuần này em sẽ làm một việc cụ thể nào để thể hiện trách nhiệm với gia đình?",
+   "note": "⏱ 5 phút. Mở Bảng xếp hạng (phím B) để công bố người thắng."
+  }
+ ]
+}

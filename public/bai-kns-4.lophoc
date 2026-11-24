@@ -1,0 +1,300 @@
+{
+ "format": "lophoc-1",
+ "id": "kns04",
+ "title": "KNS 4 · Giao tiếp và hợp tác: lắng nghe, góp ý, giải quyết mâu thuẫn",
+ "author": "Lớp học chung",
+ "subject": "Kỹ năng sống · Khởi động",
+ "updated": 1795400003000,
+ "slides": [
+  {
+   "id": "kns4-01",
+   "type": "text",
+   "title": "Cùng nhau thì làm được nhiều hơn",
+   "text": "Trong nhóm, em là ai?\nĐua tên lửa: thử sức hợp tác\nĐúng hay sai về giao tiếp\nXử lí tình huống trong nhóm\nSắp xếp các bước giải quyết mâu thuẫn\nLật ô bí mật và vòng quay thử thách",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Bài mẫu khởi động trước các hoạt động làm việc nhóm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-02",
+   "type": "poll",
+   "title": "Khi làm việc nhóm, em thường là người…",
+   "text": "",
+   "image": "",
+   "opts": [
+    "💡 Đưa ra ý tưởng",
+    "📋 Tổ chức, phân công",
+    "🔧 Bắt tay làm",
+    "🤝 Kết nối, động viên mọi người"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Chốt: nhóm tốt cần đủ các vai; không vai nào quan trọng hơn vai nào.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-03",
+   "type": "race",
+   "title": "Thử sức hợp tác: đội nào về đích trước?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đồng lòng",
+    "Chia sẻ",
+    "Tin tưởng",
+    "Tôn trọng"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Sau lượt 1, hỏi đội thắng: \"Đội em đã làm gì khác?\" rồi bấm Đua lại.",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-04",
+   "type": "tf",
+   "title": "Lắng nghe tốt là im lặng chờ đến lượt mình nói.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Lắng nghe tích cực: nhìn người nói, gật đầu, không ngắt lời, hỏi lại hoặc nói lại ý bạn để chắc mình hiểu đúng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-05",
+   "type": "tf",
+   "title": "Khi góp ý, nên nhận xét về việc làm, không chê bai con người.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐÚNG. Ví dụ: \"Phần kết luận còn ngắn\" thay vì \"Cậu làm ẩu quá\".",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-06",
+   "type": "quiz",
+   "title": "Cách khen nào giúp bạn biết rõ mình đã làm tốt điều gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "\"Bạn giỏi quá!\"",
+    "\"Phần mở đầu bạn kể một câu chuyện nên cả lớp rất chú ý.\"",
+    "\"Cũng được.\"",
+    "\"Hơn tớ là được.\""
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Lời khen cụ thể cho bạn biết nên giữ điều gì. Áp dụng cho cả góp ý: cụ thể, kèm gợi ý.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-07",
+   "type": "quiz",
+   "title": "Ý kiến của em bị cả nhóm phản đối. Em nên làm gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Giận và không tham gia nữa",
+    "Lắng nghe lí do, giải thích thêm, chấp nhận nếu nhóm vẫn chọn cách khác",
+    "Cãi đến khi nhóm đồng ý",
+    "Tự làm theo ý mình"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Hợp tác không có nghĩa là luôn đồng ý, mà là cùng hướng về mục tiêu chung.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-08",
+   "type": "order",
+   "title": "Giải quyết mâu thuẫn với bạn: sắp xếp đúng thứ tự",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Bình tĩnh lại",
+    "Nói cảm nhận của mình bằng thông điệp \"tôi\"",
+    "Lắng nghe bạn nói",
+    "Cùng đưa ra các cách giải quyết",
+    "Chọn một cách và cùng thực hiện"
+   ],
+   "note": "⏱ 1 phút. Nhắc: bước 1 rất quan trọng: đang giận thì nói gì cũng dễ làm tổn thương.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-09",
+   "type": "react",
+   "title": "Phản xạ nhanh: tập trung lắng nghe tín hiệu",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Liên hệ: muốn phản hồi đúng thì phải tập trung vào người nói, giống như tập trung chờ màu xanh.",
+   "mode": "",
+   "goal": 5,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-10",
+   "type": "reveal",
+   "title": "Đoán từ khoá: nền tảng của mọi cuộc trò chuyện",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Nói \"Tớ thấy buồn khi…\" thay cho \"Cậu lúc nào cũng…\" gọi là gì?",
+     "Thông điệp \"tôi\""
+    ],
+    [
+     "Nhìn người nói, gật đầu, hỏi lại là biểu hiện của kĩ năng gì?",
+     "Lắng nghe tích cực"
+    ],
+    [
+     "Đặt mình vào vị trí của người khác để hiểu họ gọi là gì?",
+     "Thấu cảm"
+    ],
+    [
+     "Ánh mắt, nét mặt, cử chỉ được gọi chung là ngôn ngữ gì?",
+     "Ngôn ngữ cơ thể"
+    ],
+    [
+     "Ba lời nên nói thường xuyên: cảm ơn, xin lỗi và…?",
+     "Làm ơn / Nhờ bạn"
+    ],
+    [
+     "Khi bạn đang nói, có nên vừa nghe vừa xem điện thoại?",
+     "Không"
+    ],
+    [
+     "Kể một lần nhóm em làm tốt nhờ hợp tác.",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "Ô 7 là câu thảo luận. Từ khoá: Tôn trọng.",
+   "mode": "",
+   "goal": 0,
+   "word": "Tôn trọng",
+   "drop": false
+  },
+  {
+   "id": "kns4-11",
+   "type": "wheel",
+   "title": "Ai nhận thử thách giao tiếp?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp. Bạn được gọi nhận thử thách ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns4-12",
+   "type": "wheel",
+   "title": "Vòng quay thử thách giao tiếp",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Khen một bạn bằng một câu cụ thể",
+    "Nói lại ý vừa nghe của bạn bên cạnh",
+    "Đóng vai: góp ý cho bạn đi học muộn",
+    "Giới thiệu bạn ngồi cạnh trong 20 giây",
+    "Nói lời cảm ơn với một người trong lớp",
+    "Đóng vai: xin lỗi khi làm hỏng đồ của bạn",
+    "Miễn thử thách + tràng pháo tay"
+   ],
+   "note": "Ô đã trúng không quay lại.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  },
+  {
+   "id": "kns4-13",
+   "type": "cloud",
+   "title": "Một từ mô tả người đồng đội em muốn làm việc cùng?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Hỏi: \"Em đã là người đồng đội như vậy chưa?\"",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

@@ -11,11 +11,15 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
+const zlib = require('zlib');
 const { execFile } = require('child_process');
 const assets = require('./assets');
 const progress = require('./progress');
-const { createHotspot, HOTSPOT_IP } = require('./hotspot');
+const { createHotspot, peersCommand, HOTSPOT_IP, WANT_PEERS } = require('./hotspot');
 const { createCaptive, shouldRedirect, NAME: CAPTIVE_NAME } = require('./captive');
+const createGames = require('./games');
+const { createLicense } = require('./license');
+const VERSION = (() => { try { return require('./package.json').version; } catch (e) { return ''; } })();
 
 const IS_EXE = (() => { try { return require('node:sea').isSea(); } catch (e) { return false; } })();
 const BASE = process.env.LOPHOC_DIR || (IS_EXE ? path.dirname(process.execPath) : __dirname);
@@ -24,6 +28,8 @@ const SETTINGS_FILE = path.join(BASE, 'cai-dat.json');
 const SESSION_FILE = path.join(BASE, 'phien-day-hien-tai.json');
 const SCORED = new Set(['quiz', 'tf', 'match', 'order']);
 const ASKED = new Set(['quiz', 'tf', 'poll', 'cloud', 'match', 'order']);
+const GAMES = new Set(['race', 'react', 'reveal']);          // trò chơi khởi động: điểm cộng ngay, không chờ công bố
+const LIVE_ONLY = new Set(['wheel', 'race', 'react', 'reveal']);   // chỉ chơi được trên lớp, không có trong bài tự học
 
 /* ---------- tiện ích ---------- */
 const now = () => Date.now();
@@ -45,14 +51,32 @@ const slug = s => clean(s, 60).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(
   .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'bai-giang';
 
 /* ---------- cài đặt ---------- */
-const settings = Object.assign({ pin: String(1000 + crypto.randomInt(9000)), wifiSsid: '', wifiPass: '', hotspot: '' }, readJSON(SETTINGS_FILE, {}));
+const SETTINGS_VERSION = 2;
+const newPin = () => String(crypto.randomInt(100000, 1000000));
+/* cai-dat.json có số phiên bản; file của bản cũ được nâng cấp một lần khi mở chương trình.
+ *   pin            mã PIN 6 số, chỉ cần khi mở màn giáo viên từ máy khác
+ *   remoteTeacher  true = cho phép mở màn giáo viên từ máy khác (mặc định tắt)
+ *   wifiSsid/Pass  Wi-Fi thầy cô tự nhập (khi không dùng Wi-Fi lớp từ laptop)
+ *   hotspot        'auto' = tự bật Wi-Fi lớp khi mở chương trình, 'off' = thầy cô đã tắt
+ *   hsSsid/hsPass/hsBand  tên, mật khẩu, băng tần Wi-Fi lớp do laptop phát */
+/* Mỗi lần mở đều kiểm tra lại (không dựa vào số phiên bản), nên file sửa tay hay file cũ đều được sửa đúng. */
+function migrateSettings(s) {
+  if (s.hotspot !== 'off') s.hotspot = 'auto';
+  if (!/^\d{6}$/.test(String(s.pin || ''))) s.pin = newPin();       // PIN 4 số dò được trong vài giây
+  if (typeof s.remoteTeacher !== 'boolean') s.remoteTeacher = false;
+  s.version = SETTINGS_VERSION;
+  return s;
+}
+const loadSettings = raw => migrateSettings(Object.assign({ wifiSsid: '', wifiPass: '' }, raw));
+const settings = loadSettings(readJSON(SETTINGS_FILE, {}));
 writeJSON(SETTINGS_FILE, settings);
 const hotspot = createHotspot(settings, () => writeJSON(SETTINGS_FILE, settings), () => broadcast());
 const captive = createCaptive(HOTSPOT_IP, () => broadcast());
+const license = createLicense(settings, () => writeJSON(SETTINGS_FILE, settings));
 /* Wi-Fi học sinh cần vào: Wi-Fi lớp do laptop phát khi đang bật, nếu không thì Wi-Fi thầy cô tự nhập. */
 const classWifi = () => (hotspot.state.on ? { ssid: settings.hsSsid, pass: settings.hsPass } : { ssid: settings.wifiSsid, pass: settings.wifiPass });
 /* Mấy công cụ offline của bản 1.x, mở được ngay trong chương trình. */
-const TOOLS = ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom', 'phieu-hd8'];
+const TOOLS = ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom', 'phieu-hd8', 'hdtn10-chu-de-4', 'hdtn11-chu-de-4', 'hdtn12-chu-de-4'];
 
 /* ---------- kho bài giảng ---------- */
 function lessonFile(id) { return path.join(DIRS.lessons, `${id}.lophoc`); }
@@ -69,7 +93,7 @@ function findLessonPath(id) {
 function loadLesson(id) { const p = findLessonPath(id); return p ? normalizeLesson(readJSON(p, null)) : null; }
 function normalizeLesson(l) {
   if (!l || !Array.isArray(l.slides)) return null;
-  l.slides = l.slides.map(s => Object.assign({ id: uid(), type: 'text', title: '', text: '', image: '', opts: [], ans: 0, time: 0, pairs: [], items: [], note: '' }, s));
+  l.slides = l.slides.map(s => Object.assign({ id: uid(), type: 'text', title: '', text: '', image: '', opts: [], ans: 0, time: 0, pairs: [], items: [], note: '', mode: '', goal: 0, word: '', drop: false }, s));
   l.slides.forEach(s => { if (s.type === 'tf' && (!Array.isArray(s.opts) || s.opts.length !== 2)) s.opts = ['Đúng', 'Sai']; });
   return l;
 }
@@ -93,6 +117,7 @@ function saveLesson(lesson) {
   if (!l) throw httpError(400, 'Bài giảng không hợp lệ.');
   l.format = 'lophoc-1'; l.id = l.id || uid(10); l.updated = now();
   l.title = clean(l.title, 150) || 'Bài giảng mới';
+  imgCache.clear();
   const existing = findLessonPath(l.id);
   writeJSON(existing || lessonFile(l.id), l);
   return l;
@@ -106,20 +131,41 @@ function deleteLesson(id) {
 }
 
 /* ---------- buổi học ---------- */
-let session = null;            // { lessonId, lesson, slide, shown, started, students, tokens, resp, reveal, wheel, picked }
-function persist() { try { session ? writeJSON(SESSION_FILE, Object.assign({}, session, { lesson: undefined })) : fs.rmSync(SESSION_FILE, { force: true }); } catch (e) { /* bỏ qua */ } }
+let session = null;            // { lessonId, lesson, slide, shown, started, students, tokens, resp, reveal, wheel, picked, game }
+let persistT = null;
+function persist() {
+  clearTimeout(persistT); persistT = null;
+  if (session) session.last = now();
+  try { session ? writeJSON(SESSION_FILE, Object.assign({ version: 1 }, session, { lesson: undefined })) : fs.rmSync(SESSION_FILE, { force: true }); } catch (e) { /* bỏ qua */ }
+}
+/* Cả lớp cùng bấm trả lời: gộp các lần ghi file trong 300 ms thành một (máy cũ ổ chậm không bị khựng). */
+function persistSoon() { if (!persistT) { persistT = setTimeout(persist, 300); if (persistT.unref) persistT.unref(); } }
+const flushPersist = () => { if (persistT) persist(); };
+const games = createGames({ get: () => session, now, clean, httpError: (...a) => httpError(...a), persistSoon });
+const gameIds = () => new Set(session.lesson.slides.filter(s => GAMES.has(s.type)).map(s => s.id));
+/* Buổi học bỏ quên (laptop tắt giữa giờ, hôm sau mới mở): quá 8 tiếng không hoạt động thì tự lưu kết quả và đóng,
+ * để buổi sau không vào nhầm lớp cũ. Lỡ tắt chương trình giữa giờ rồi mở lại ngay thì vẫn dạy tiếp như cũ. */
+const STALE_MS = 8 * 3600 * 1000;
+let notice = '';
 function resumeSession() {
   const saved = readJSON(SESSION_FILE, null);
   if (!saved || !saved.lessonId || !saved.students) return;
   const lesson = loadLesson(saved.lessonId);
   if (!lesson) return;
-  session = Object.assign({ resp: {}, reveal: {}, wheel: {}, picked: {} }, saved, { lesson });
+  session = Object.assign({ resp: {}, reveal: {}, wheel: {}, picked: {}, game: {} }, saved, { lesson });
+  const idle = now() - (saved.last || saved.shown || saved.started || 0);
+  if (idle <= STALE_MS) return;
+  const when = new Date(session.started).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+  let file = '';
+  try { file = saveResults(); } catch (e) { /* vẫn đóng buổi học */ }
+  notice = `Buổi học “${clean(lesson.title, 80)}” (${when}) để quá lâu nên đã tự kết thúc.` + (file ? ` Kết quả đã lưu: ${file}` : ' Buổi đó chưa có học sinh nào.');
+  session = null; persist();
 }
 function startSession(id) {
   const lesson = loadLesson(id);
   if (!lesson) throw httpError(404, 'Không tìm thấy bài giảng.');
   if (session) saveResults();
-  session = { lessonId: lesson.id, lesson, slide: -1, shown: now(), started: now(), students: {}, tokens: {}, resp: {}, reveal: {}, wheel: {}, picked: {} };
+  session = { lessonId: lesson.id, lesson, slide: -1, shown: now(), started: now(), students: {}, tokens: {}, resp: {}, reveal: {}, wheel: {}, picked: {}, game: {} };
   persist();
 }
 const currentSlide = () => (session && session.slide >= 0 ? session.lesson.slides[session.slide] : null);
@@ -149,15 +195,17 @@ function answer(student, slideId, v, cms) {
   if (SCORED.has(s.type) && box[student.id]) return;                    // chỉ tính lần trả lời đầu
   if (s.type === 'cloud') v = (Array.isArray(v) ? v : []).map(w => clean(w, 30)).filter(Boolean).slice(0, 3);
   box[student.id] = Object.assign({ v, at: now() }, grade(s, v, cms));
-  persist();
+  persistSoon();
 }
-function points(studentId) {
-  let pts = 0;
-  for (const box of Object.values(session.resp)) if (box[studentId] && box[studentId].pts) pts += box[studentId].pts;
-  return pts;
-}
-function ranking() {
-  return Object.values(session.students).map(s => ({ id: s.id, name: s.name, pts: points(s.id) }))
+/* Một lượt qua mọi câu trả lời (không phải mỗi học sinh một lượt).
+ * revealedOnly: điểm học sinh thấy chỉ tính câu đã công bố, để điểm nhảy không lộ đúng/sai trước giờ. */
+function ranking(revealedOnly = false) {
+  const pts = {}, live = gameIds();
+  for (const [slideId, box] of Object.entries(session.resp)) {
+    if (revealedOnly && !session.reveal[slideId] && !live.has(slideId)) continue;
+    for (const [sid, a] of Object.entries(box)) if (a.pts) pts[sid] = (pts[sid] || 0) + a.pts;
+  }
+  return Object.values(session.students).map(s => ({ id: s.id, name: s.name, pts: pts[s.id] || 0 }))
     .sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name, 'vi'));
 }
 function result(s) {
@@ -193,12 +241,14 @@ function teacherSlide(s) {
   if (s.type === 'match') { out.pairs = s.pairs; out.left = s.pairs.map(p => p[0]); out.right = matchRight(s); }
   if (s.type === 'order') { out.items = orderItems(s); out.itemsKey = s.items; }
   if (ASKED.has(s.type)) out.result = result(s);
-  if (s.type === 'wheel') out.wheel = session.wheel[s.id] || null;
+  if (LIVE_ONLY.has(s.type)) Object.assign(out, games.view(s));
   return out;
 }
 function teacherState() {
-  const base = { now: now(), urls: urls(), wifi: classWifi(), fw: firewall, netWarn: urls().length ? '' : 'Laptop chưa vào Wi-Fi nào.',
-    hotspot: hotspot.view(), captive: hotspot.state.on ? captive.status : null };
+  const u = urls();
+  const base = { now: now(), urls: u, wifi: classWifi(), fw: firewall, netWarn: u.length ? '' : 'Laptop chưa vào Wi-Fi nào.', notice,
+    remote: { on: !!settings.remoteTeacher, pin: settings.pin },
+    hotspot: hotspot.view(), captive: hotspot.state.on ? captive.status : null, license: license.view(), version: VERSION };
   if (!session) return Object.assign(base, { session: null });
   const s = currentSlide(), box = s ? (session.resp[s.id] || {}) : {};
   return Object.assign(base, {
@@ -212,12 +262,13 @@ function teacherState() {
     rank: ranking(),
   });
 }
-function studentState(token) {
+function studentState(token, rank) {
   if (!session) return { now: now(), session: null };
   const st = session.students[session.tokens[token]];
   if (!st) return { now: now(), session: sessionInfo(), me: null };
-  const rank = ranking(), idx = rank.findIndex(r => r.id === st.id);
-  const out = { now: now(), session: sessionInfo(), me: { id: st.id, name: st.name, pts: points(st.id), rank: idx + 1, of: rank.length }, top: rank.slice(0, 5) };
+  rank = rank || ranking(true);
+  const idx = rank.findIndex(r => r.id === st.id);
+  const out = { now: now(), session: sessionInfo(), me: { id: st.id, name: st.name, pts: rank[idx].pts, rank: idx + 1, of: rank.length }, top: rank.slice(0, 5) };
   const s = currentSlide();
   if (s) {
     const rv = !!session.reveal[s.id], mine = (session.resp[s.id] || {})[st.id];
@@ -231,7 +282,8 @@ function studentState(token) {
     if (rv && (s.type === 'quiz' || s.type === 'tf')) v.result = { ans: s.ans };
     if (rv && s.type === 'match') v.result = { pairs: s.pairs };
     if (rv && s.type === 'order') v.result = { items: s.items };
-    if (s.type === 'wheel' && session.wheel[s.id]) { const w = session.wheel[s.id]; v.wheel = { seq: w.seq, name: w.name, at: w.at, me: w.sid === st.id }; }
+    if (LIVE_ONLY.has(s.type)) Object.assign(v, games.view(s, st.id));
+    if (s.type === 'reveal' && !v.done) v.img = '';       // ảnh bí mật chỉ gửi xuống điện thoại khi đã công bố
     out.slide = v;
   } else out.slide = null;
   return out;
@@ -241,17 +293,41 @@ function studentState(token) {
 const clients = new Set();         // { res, kind: 'gv'|'hs', token, sid }
 const online = new Set();
 function refreshOnline() { online.clear(); for (const c of clients) if (c.sid) online.add(c.sid); }
-let pushT = null;
-function broadcast() { clearTimeout(pushT); pushT = setTimeout(pushAll, 40); }
+/* Với 40+ điện thoại, sóng Wi-Fi là thứ khan nhất. Vì vậy:
+ *  - thao tác của thầy cô đẩy đi sau 40 ms; học sinh vào lớp / trả lời / mất kết nối được gộp trong 250 ms;
+ *  - mỗi màn hình chỉ nhận gói mới khi nội dung của nó thật sự đổi (cả lớp đang trả lời trắc nghiệm thì
+ *    điện thoại các bạn khác không nhận gì, chỉ màn giáo viên cập nhật);
+ *  - trạng thái tính một lần cho mỗi học sinh, bảng điểm một lần cho cả lượt;
+ *  - điện thoại "chết" giữ hàng đợi quá lớn thì bị cắt để không giữ bộ nhớ (nó tự nối lại khi sống lại). */
+const FAST = 40, SLOW = 250, MAX_BACKLOG = 256 * 1024;
+let pushT = null, pushDue = 0;
+function broadcast(ms = FAST) {
+  const due = now() + ms;
+  if (pushT && pushDue <= due) return;
+  clearTimeout(pushT); pushDue = due;
+  pushT = setTimeout(() => { pushT = null; pushAll(); }, ms);
+}
+const body = o => { const rest = Object.assign({}, o); delete rest.now; return JSON.stringify(rest); };
+const frame = (b, t) => `data: {"now":${t}${b.length > 2 ? ',' : ''}${b.slice(1)}\n\n`;
+function write(c, text) {
+  if (c.res.writableLength > MAX_BACKLOG) { clients.delete(c); c.res.destroy(); return; }
+  try { c.res.write(text); } catch (e) { /* đóng sau */ }
+}
+function stateFor(c, rank) { return c.kind === 'gv' ? teacherState() : studentState(c.token, rank); }
 function pushAll() {
   refreshOnline();
-  const gv = JSON.stringify(teacherState());
+  const t = now(), rank = session ? ranking(true) : null, cache = new Map();
   for (const c of clients) {
-    const data = c.kind === 'gv' ? gv : JSON.stringify(studentState(c.token));
-    try { c.res.write(`data: ${data}\n\n`); } catch (e) { /* đóng sau */ }
+    const key = c.kind === 'gv' ? 'gv' : 'hs:' + ((session && session.tokens[c.token]) || '');
+    let b = cache.get(key);
+    if (b === undefined) { b = body(stateFor(c, rank)); cache.set(key, b); }
+    if (b === c.last) continue;
+    c.last = b; write(c, frame(b, t));
   }
 }
-setInterval(() => { for (const c of clients) { try { c.res.write('event: ping\ndata: 1\n\n'); } catch (e) { } } }, 15000).unref();
+function pushOne(c) { c.last = body(stateFor(c)); write(c, frame(c.last, now())); }
+setInterval(() => { for (const c of clients) write(c, 'event: ping\ndata: 1\n\n'); }, 15000).unref();
+setInterval(() => { if (session && games.tick(currentSlide(), online)) broadcast(); }, 250).unref();
 
 /* ---------- mạng ---------- */
 function urls() {
@@ -271,25 +347,40 @@ function checkFirewall() {
     broadcast();
   });
 }
+/* Chạy lệnh PowerShell với quyền quản trị (Windows hỏi Có / Yes). */
+function elevate(cmd, done) {
+  execFile('powershell', ['-NoProfile', '-Command', `Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList '-NoProfile','-Command',"${cmd.replace(/"/g, '`"')}"`], { windowsHide: true }, () => done());
+}
 function fixFirewall() {
   if (process.platform !== 'win32') return;
   const exe = process.execPath.replace(/'/g, "''");
   const cmd = `netsh advfirewall firewall delete rule name=LopHocChung; netsh advfirewall firewall add rule name=LopHocChung dir=in action=allow program='${exe}' enable=yes profile=any; netsh advfirewall firewall add rule name=LopHocChung dir=in action=allow protocol=TCP localport=${PORT} profile=any`;
   firewall.busy = true; broadcast();
-  execFile('powershell', ['-NoProfile', '-Command', `Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList '-NoProfile','-Command',"${cmd.replace(/"/g, '`"')}"`], { windowsHide: true }, () => {
-    firewall.busy = false; checkFirewall();
+  elevate(cmd, () => { firewall.busy = false; checkFirewall(); });
+}
+/* Wi-Fi lớp từ laptop: nâng giới hạn 8 máy của Windows lên WANT_PEERS rồi bật lại điểm phát sóng. */
+function raisePeers() {
+  if (process.platform !== 'win32' || hotspot.state.busy) return;
+  const wasOn = hotspot.state.on;
+  Object.assign(hotspot.state, { busy: true, msg: 'Đang mở rộng Wi-Fi lớp… Windows sẽ hỏi quyền: hãy bấm Có / Yes.' }); broadcast();
+  elevate(peersCommand(WANT_PEERS), async () => {
+    hotspot.state.busy = false;
+    await hotspot.refreshPeers();
+    if (wasOn) { const st = await hotspot.set(true); if (st.on) captive.start(PORT); } else broadcast();
   });
 }
 
 /* ---------- kết quả buổi học ---------- */
 function resultRows() {
-  const asked = session.lesson.slides.filter(s => ASKED.has(s.type));
-  const head = ['STT', 'Họ và tên', 'Vào lớp lúc', 'Tổng điểm', ...asked.map((s, i) => `Câu ${i + 1}: ${clean(s.title, 50)}`)];
+  const asked = session.lesson.slides.filter(s => ASKED.has(s.type) || GAMES.has(s.type));
+  let q = 0, gm = 0;
+  const head = ['STT', 'Họ và tên', 'Vào lớp lúc', 'Tổng điểm', ...asked.map(s => (GAMES.has(s.type) ? `Trò chơi ${++gm}: ` : `Câu ${++q}: `) + clean(s.title, 50))];
   const rows = ranking().map((r, i) => {
     const st = session.students[r.id];
     return [i + 1, r.name, new Date(st.joined).toLocaleTimeString('vi-VN'), r.pts, ...asked.map(s => {
       const a = (session.resp[s.id] || {})[r.id];
       if (!a) return '';
+      if (GAMES.has(s.type)) return a.pts ? `+${a.pts}` : '';
       if (SCORED.has(s.type)) return a.ok ? `Đúng (+${a.pts})` : (a.frac > 0 ? `Đúng ${Math.round(a.frac * 100)}% (+${a.pts})` : 'Sai');
       if (s.type === 'poll') return validOpts(s)[a.v] || '';
       if (s.type === 'cloud') return (a.v || []).join(', ');
@@ -312,7 +403,31 @@ function saveResults() {
 /* ---------- HTTP ---------- */
 function httpError(status, message) { const e = new Error(message); e.status = status; return e; }
 const isLocal = req => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
-const pinOk = (req, pin) => isLocal(req) || String(pin || '') === settings.pin;
+/* Màn giáo viên từ máy khác (máy tính bảng…):
+ *  - mặc định tắt; thầy cô bật trên laptop ("Cho phép mở từ máy khác");
+ *  - nhập đúng PIN một lần thì máy đó nhận cookie đăng nhập (HttpOnly), PIN không nằm trên địa chỉ trang;
+ *  - sai 5 lần: khoá máy đó 1 phút, mỗi lần sai tiếp theo khoá gấp đôi (tối đa 30 phút) → không dò được PIN. */
+const teacherCookies = new Set();
+const pinFails = new Map();          // địa chỉ IP → { n, until }
+const COOKIE = 'lhgv';
+const cookieOf = req => { const m = new RegExp(`(?:^|;\\s*)${COOKIE}=([a-f0-9]{32})`).exec(req.headers.cookie || ''); return m ? m[1] : ''; };
+const sameSecret = (a, b) => crypto.timingSafeEqual(crypto.createHash('sha256').update(String(a)).digest(), crypto.createHash('sha256').update(String(b)).digest());
+function teacherAuth(req, pin) {
+  if (isLocal(req)) return { ok: true };
+  if (!settings.remoteTeacher) return { ok: false, status: 403, msg: 'Màn hình giáo viên đang chỉ mở được trên laptop. Trên laptop, bật “Cho phép mở từ máy khác” ở mục Vào lớp.' };
+  const c = cookieOf(req);
+  if (c && teacherCookies.has(c)) return { ok: true };
+  if (!pin) return { ok: false, status: 403, msg: 'Cần nhập mã PIN.' };
+  const ip = req.socket.remoteAddress, f = pinFails.get(ip) || { n: 0, until: 0 };
+  if (f.until > now()) return { ok: false, status: 429, msg: `Nhập sai nhiều lần. Thử lại sau ${Math.ceil((f.until - now()) / 1000)} giây.` };
+  if (sameSecret(pin, settings.pin)) { pinFails.delete(ip); return { ok: true, fresh: true }; }
+  f.n++;
+  if (f.n >= 5) f.until = now() + Math.min(30 * 60000, 60000 * 2 ** (f.n - 5));
+  pinFails.set(ip, f);
+  return { ok: false, status: f.until > now() ? 429 : 403, msg: f.until > now() ? `Nhập sai nhiều lần. Thử lại sau ${Math.ceil((f.until - now()) / 1000)} giây.` : 'Mã PIN chưa đúng.' };
+}
+function issueCookie(res) { const c = crypto.randomBytes(16).toString('hex'); teacherCookies.add(c); res.setHeader('Set-Cookie', `${COOKIE}=${c}; HttpOnly; SameSite=Strict; Path=/`); }
+const pinOk = (req, pin) => teacherAuth(req, pin).ok;
 function send(res, status, body, type = 'application/json; charset=utf-8', extra = {}) {
   res.writeHead(status, Object.assign({ 'Content-Type': type, 'Cache-Control': 'no-store' }, extra));
   res.end(type.startsWith('application/json') ? JSON.stringify(body) : body);
@@ -326,13 +441,38 @@ function readBody(req, limit = 60 * 1024 * 1024) {
   });
 }
 
+/* Trang và script: nén gzip (nhỏ đi 3–5 lần trên sóng yếu) và trả 304 khi điện thoại đã có bản giống hệt. */
+const imgCache = new Map();
+const packed = new Map();
+function sendPage(req, res, name, type) {
+  const text = assets.page(name);
+  let p = packed.get(name);
+  if (!p || p.text !== text) {
+    const raw = Buffer.from(text);
+    p = { text, raw, gz: zlib.gzipSync(raw, { level: 9 }), etag: `"${crypto.createHash('md5').update(raw).digest('hex')}"` };
+    packed.set(name, p);
+  }
+  const head = { 'Content-Type': type, 'Cache-Control': 'no-cache', ETag: p.etag, Vary: 'Accept-Encoding' };
+  if (req.headers['if-none-match'] === p.etag) { res.writeHead(304, head); return res.end(); }
+  const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+  res.writeHead(200, Object.assign(head, gz ? { 'Content-Encoding': 'gzip' } : {}, { 'Content-Length': (gz ? p.gz : p.raw).length }));
+  res.end(req.method === 'HEAD' ? undefined : gz ? p.gz : p.raw);
+}
+const HTML = 'text/html; charset=utf-8', JS = 'text/javascript; charset=utf-8';
+
 const routes = {
-  'GET /': (req, res) => send(res, 200, assets.page('hs.html'), 'text/html; charset=utf-8'),
-  'GET /gv': (req, res) => send(res, 200, assets.page('gv.html'), 'text/html; charset=utf-8'),
-  'GET /tien-do': (req, res) => send(res, 200, assets.page('tien-do.html'), 'text/html; charset=utf-8'),
-  'GET /common.js': (req, res) => send(res, 200, assets.page('common.js'), 'text/javascript; charset=utf-8'),
-  'GET /qrkit.js': (req, res) => send(res, 200, assets.page('qrkit.js'), 'text/javascript; charset=utf-8'),
-  'GET /api/check': (req, res, q) => send(res, 200, { ok: pinOk(req, q.get('pin')) }),
+  'GET /': (req, res) => sendPage(req, res, 'hs.html', HTML),
+  'GET /gv': (req, res) => sendPage(req, res, 'gv.html', HTML),
+  'GET /tien-do': (req, res) => sendPage(req, res, 'tien-do.html', HTML),
+  'GET /common.js': (req, res) => sendPage(req, res, 'common.js', JS),
+  'GET /qrkit.js': (req, res) => sendPage(req, res, 'qrkit.js', JS),
+  'GET /i18n.js': (req, res) => sendPage(req, res, 'i18n.js', JS),
+  'GET /i18n-en.js': (req, res) => sendPage(req, res, 'i18n-en.js', JS),
+  'POST /api/check': async (req, res) => {
+    const b = await readBody(req, 4096), a = teacherAuth(req, String(b.pin || ''));
+    if (a.fresh) issueCookie(res);
+    send(res, 200, { ok: a.ok, msg: a.ok ? '' : a.msg });
+  },
   'GET /api/lessons': (req, res, q) => { needPin(req, q.get('pin')); send(res, 200, { dir: DIRS.lessons, lessons: listLessons() }); },
   'GET /api/lesson': (req, res, q) => {
     needPin(req, q.get('pin'));
@@ -356,12 +496,23 @@ const routes = {
     throw httpError(400, 'Thao tác không hợp lệ.');
   },
   'GET /img': (req, res, q) => {
-    const l = session && session.lessonId === q.get('l') ? session.lesson : loadLesson(q.get('l'));
-    const s = l && l.slides.find(x => x.id === q.get('s'));
-    const m = s && /^data:([^;]+);base64,(.*)$/s.exec(s.image || '');
-    if (!m) throw httpError(404, 'Không có ảnh.');
-    res.writeHead(200, { 'Content-Type': m[1], 'Cache-Control': 'public, max-age=31536000, immutable' });
-    res.end(Buffer.from(m[2], 'base64'));
+    // Cả lớp cùng tải một ảnh: giải mã base64 một lần rồi giữ trong bộ nhớ.
+    const key = `${q.get('l')}|${q.get('s')}|${q.get('v')}`;
+    let img = imgCache.get(key);
+    if (!img) {
+      const l = session && session.lessonId === q.get('l') ? session.lesson : loadLesson(q.get('l'));
+      const s = l && l.slides.find(x => x.id === q.get('s'));
+      const m = s && /^data:([^;]+);base64,(.*)$/s.exec(s.image || '');
+      if (!m) throw httpError(404, 'Không có ảnh.');
+      const buf = Buffer.from(m[2], 'base64');
+      img = { type: m[1], buf, etag: `"${crypto.createHash('md5').update(buf).digest('hex')}"` };
+      if (imgCache.size >= 120) imgCache.delete(imgCache.keys().next().value);
+      imgCache.set(key, img);
+    }
+    const head = { 'Content-Type': img.type, 'Cache-Control': 'public, max-age=31536000, immutable', ETag: img.etag };
+    if (req.headers['if-none-match'] === img.etag) { res.writeHead(304, head); return res.end(); }
+    res.writeHead(200, Object.assign(head, { 'Content-Length': img.buf.length }));
+    res.end(img.buf);
   },
   'GET /events': (req, res, q) => {
     const kind = q.get('gv') ? 'gv' : 'hs';
@@ -369,9 +520,11 @@ const routes = {
     res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
     res.write('retry: 2000\n\n');
     const token = q.get('token') || '';
-    const c = { res, kind, token, sid: session && session.tokens[token] };
-    clients.add(c); broadcast();
-    req.on('close', () => { clients.delete(c); broadcast(); });
+    const c = { res, kind, token, sid: session && session.tokens[token], last: null };
+    req.socket.setNoDelay(true);
+    clients.add(c); refreshOnline(); pushOne(c);       // máy mới nhận ngay trạng thái của mình
+    broadcast(SLOW);                                   // các máy khác (màn giáo viên: chấm xanh) cập nhật sau
+    req.on('close', () => { clients.delete(c); broadcast(SLOW); });
   },
   'POST /api/s': async (req, res) => {
     const b = await readBody(req, 64 * 1024);
@@ -384,13 +537,23 @@ const routes = {
       if (!sid) { sid = uid(8); session.students[sid] = { id: sid, name, cid: clean(b.cid, 40), joined: now() }; }
       session.students[sid].name = name;
       const token = uid(16); session.tokens[token] = sid;
-      persist(); broadcast();
+      games.arrive(currentSlide());
+      persistSoon(); broadcast(SLOW);
       return send(res, 200, { token });
     }
     if (b.type === 'answer') {
       if (!session || !session.students[session.tokens[b.token]]) throw httpError(401, 'Buổi học đã kết thúc hoặc bạn đã bị xoá khỏi lớp.');
       answer(session.students[session.tokens[b.token]], b.slide, b.v, Number(b.cms) || 0);
-      broadcast();
+      broadcast(SLOW);
+      return send(res, 200, { ok: true });
+    }
+    if (b.type === 'game') {
+      const st = session && session.students[session.tokens[b.token]];
+      if (!st) throw httpError(401, 'Buổi học đã kết thúc hoặc bạn đã bị xoá khỏi lớp.');
+      const s = currentSlide();
+      if (!s || s.id !== b.slide) return send(res, 200, { ok: false });      // thầy cô đã chuyển slide: bỏ qua lặng lẽ
+      games.student(s, st.id, b);
+      broadcast(SLOW);
       return send(res, 200, { ok: true });
     }
     throw httpError(400, 'Thao tác không hợp lệ.');
@@ -398,10 +561,25 @@ const routes = {
   'POST /api/t': async (req, res) => {
     const b = await readBody(req); needPin(req, b.pin);
     const t = b.type;
-    if (t === 'start') { startSession(b.id); broadcast(); return send(res, 200, { ok: true }); }
+    if (t === 'license') { const r = license.activate(b.key); if (!r.ok) throw httpError(400, r.msg); broadcast(); return send(res, 200, r); }
+    if (t === 'start') { if (!license.canTeach()) throw httpError(403, license.blockedMsg()); startSession(b.id); notice = ''; broadcast(); return send(res, 200, { ok: true }); }
+    if (t === 'dismiss') { notice = ''; broadcast(); return send(res, 200, { ok: true }); }
     if (t === 'wifi') { settings.wifiSsid = clean(b.ssid, 32); settings.wifiPass = clean(b.pass, 63); writeJSON(SETTINGS_FILE, settings); broadcast(); return send(res, 200, { ok: true }); }
     if (t === 'hotspot') {
       hotspot.set(!!b.on).then(st => (st.on ? captive.start(PORT) : captive.stop()));
+      return send(res, 200, { ok: true });
+    }
+    if (t === 'peers') { raisePeers(); return send(res, 200, { ok: true }); }
+    if (t === 'remote' || t === 'newPin' || t === 'hsNewPass') {
+      if (!isLocal(req)) throw httpError(403, 'Chỉ đổi được trên laptop chạy chương trình.');
+      if (t === 'remote') settings.remoteTeacher = !!b.on;
+      if (t === 'newPin' || (t === 'remote' && !b.on)) { if (t === 'newPin') settings.pin = newPin(); teacherCookies.clear(); }   // máy khác phải nhập lại PIN
+      if (t === 'hsNewPass') hotspot.newPass().then(st => (st.on ? captive.start(PORT) : null));
+      writeJSON(SETTINGS_FILE, settings); broadcast();
+      return send(res, 200, { ok: true });
+    }
+    if (t === 'hotspotBand') {
+      hotspot.setBand(b.band).then(st => (st.on ? captive.start(PORT) : null));
       return send(res, 200, { ok: true });
     }
     if (t === 'hotspotSettings') {
@@ -409,18 +587,16 @@ const routes = {
       return send(res, 200, { ok: true });
     }
     if (!session) throw httpError(409, 'Chưa có buổi học nào đang mở.');
-    if (t === 'goto') { const v = Math.max(-1, Math.min(session.lesson.slides.length - 1, Number(b.v))); if (v !== session.slide) { session.slide = v; session.shown = now(); } }
+    if (t === 'goto') { const v = Math.max(-1, Math.min(session.lesson.slides.length - 1, Number(b.v))); if (v !== session.slide) { session.slide = v; session.shown = now(); games.arrive(currentSlide()); } }
     else if (t === 'reveal') { const s = currentSlide(); if (s) session.reveal[s.id] = !!b.v; }
-    else if (t === 'resetSlide') { const s = currentSlide(); if (s) { delete session.resp[s.id]; delete session.reveal[s.id]; session.shown = now(); } }
+    else if (t === 'resetSlide') { const s = currentSlide(); if (s) { delete session.resp[s.id]; delete session.reveal[s.id]; games.reset(s); games.arrive(s); session.shown = now(); } }
     else if (t === 'spin') {
       const s = currentSlide(); if (!s || s.type !== 'wheel') throw httpError(400, 'Slide này không phải vòng quay.');
-      const ids = Object.keys(session.students); if (!ids.length) throw httpError(409, 'Chưa có học sinh nào trong lớp.');
-      let picked = session.picked[s.id] || []; let pool = ids.filter(id => !picked.includes(id));
-      if (!pool.length) { picked = []; pool = ids; }
-      const sid = pool[crypto.randomInt(pool.length)];
-      session.picked[s.id] = picked.concat(sid);
-      const prev = session.wheel[s.id];
-      session.wheel[s.id] = { seq: (prev ? prev.seq : 0) + 1, sid, name: session.students[sid].name, at: now() };
+      games.spin(s);
+    }
+    else if (t === 'game') {
+      const s = currentSlide(); if (!s || !LIVE_ONLY.has(s.type)) throw httpError(400, 'Slide này không phải trò chơi.');
+      games.teacher(s, b.op, b);
     }
     else if (t === 'kick') { delete session.students[b.id]; for (const [tok, sid] of Object.entries(session.tokens)) if (sid === b.id) delete session.tokens[tok]; for (const box of Object.values(session.resp)) delete box[b.id]; }
     else if (t === 'export') { const file = saveResults(); persist(); return send(res, 200, { tsv: resultRows().map(r => r.join('\t')).join('\n'), file }); }
@@ -431,7 +607,7 @@ const routes = {
   },
   'POST /api/fixnet': async (req, res) => { const b = await readBody(req); needPin(req, b.pin); fixFirewall(); send(res, 200, { ok: true }); },
 };
-function needPin(req, pin) { if (!pinOk(req, pin)) throw httpError(403, 'Mã PIN chưa đúng.'); }
+function needPin(req, pin) { const a = teacherAuth(req, pin); if (!a.ok) throw httpError(a.status, a.msg); }
 Object.assign(routes, progress.routes({ DIRS, needPin, readBody, send, httpError, loadLesson, assets, BASE, slug, uid, clean }));
 
 function knownHosts() { return new Set(urls().map(x => new URL(x).hostname).concat(['localhost', '127.0.0.1', HOTSPOT_IP])); }
@@ -444,7 +620,7 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
   const tool = /^\/cong-cu\/([a-z0-9-]+)\.html$/.exec(u.pathname);
-  if (req.method === 'GET' && tool && TOOLS.includes(tool[1])) return send(res, 200, assets.page(`cong-cu-${tool[1]}.html`), 'text/html; charset=utf-8');
+  if (req.method === 'GET' && tool && TOOLS.includes(tool[1])) return sendPage(req, res, `cong-cu-${tool[1]}.html`, HTML);
   const handler = routes[`${req.method} ${u.pathname}`];
   try {
     if (!handler) throw httpError(404, 'Không tìm thấy.');
@@ -455,27 +631,40 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+// Giữ kết nối lâu hơn mặc định 5 giây: điện thoại gửi câu trả lời không phải bắt tay TCP lại trên sóng yếu.
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 70000;
+
 let PORT = Number(process.env.PORT) || 80;
 function listen(port) {
   PORT = port;
+  // Đóng cửa sổ đen / Ctrl+C: ghi nốt câu trả lời đang chờ ghi.
+  if (!process.listeners('exit').includes(flushPersist)) {
+    process.on('exit', flushPersist);
+    process.on('exit', () => hotspot.stopWatch());
+    for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP', 'SIGBREAK']) process.on(sig, () => { flushPersist(); process.exit(0); });
+  }
   server.once('error', err => {
     if ((err.code === 'EADDRINUSE' || err.code === 'EACCES') && port === 80) return listen(8080);
     console.error('Không mở được cổng', port, err.message); process.exit(1);
   });
   server.listen(port, '0.0.0.0', () => {
     for (const dir of Object.values(DIRS)) fs.mkdirSync(dir, { recursive: true });
-    if (!listLessons().length) assets.installSample(DIRS.lessons);
+    assets.installSample(DIRS.lessons);
     resumeSession(); checkFirewall();
     hotspot.start().then(st => { if (st.on) captive.start(port); });
     const local = `http://localhost${port === 80 ? '' : ':' + port}`;
-    console.log('\n  LỚP HỌC CHUNG 2.0 — dạy học không cần Internet\n');
+    console.log(`\n  LỚP HỌC CHUNG ${VERSION} — dạy học không cần Internet\n`);
+    const lic = license.view();
+    console.log(lic.mode === 'licensed' ? `  Bản quyền          : ${lic.to}${lic.org ? ' – ' + lic.org : ''}`
+      : lic.mode === 'trial' ? `  Bản dùng thử       : còn ${lic.daysLeft} ngày` : '  Bản quyền          : hết hạn, nhập mã kích hoạt ở màn hình giáo viên');
     console.log(`  Màn hình giáo viên : ${local}/gv`);
     console.log(`  Theo dõi tiến độ   : ${local}/tien-do`);
     console.log(`  Học sinh vào       : ${urls().join('  ') || '(laptop chưa vào Wi-Fi)'}`);
-    console.log(`  Mã PIN giáo viên   : ${settings.pin}  (khi mở màn giáo viên từ máy khác)`);
+    console.log(settings.remoteTeacher ? `  Mã PIN giáo viên   : ${settings.pin}  (khi mở màn giáo viên từ máy khác)` : '  Màn hình giáo viên : chỉ mở trên laptop này (bật mở từ máy khác ở mục Vào lớp)');
     console.log('\n  Giữ cửa sổ này mở trong suốt giờ học. Đóng cửa sổ là tắt chương trình.\n');
     if (process.platform === 'win32' && !process.env.LOPHOC_NO_BROWSER) execFile('cmd', ['/c', 'start', '', `${local}/gv`], { windowsHide: true }, () => {});
   });
 }
 if (require.main === module) listen(PORT);
-module.exports = { server, listen, hotspot, captive, _test: { grade, shuffle, slug, state: () => session, teacherState, studentState, startSession, answer, ranking } };
+module.exports = { server, listen, hotspot, captive, license, _test: { grade, shuffle, slug, state: () => session, teacherState, studentState, startSession, answer, ranking, games, teacherAuth, issueCookie, migrateSettings, loadSettings, resumeSession, settings, notice: () => notice } };

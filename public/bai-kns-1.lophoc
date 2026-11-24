@@ -1,0 +1,282 @@
+{
+ "format": "lophoc-1",
+ "id": "kns01",
+ "title": "KNS 1 · Khởi động kĩ năng sống: 8 trò chơi đầu giờ",
+ "author": "Lớp học chung",
+ "subject": "Kỹ năng sống · Khởi động",
+ "updated": 1795400000000,
+ "slides": [
+  {
+   "id": "kns1-01",
+   "type": "text",
+   "title": "Khởi động kĩ năng sống",
+   "text": "Hôm nay em thế nào? Gọi tên cảm xúc\nĐua tên lửa: sức mạnh của hợp tác\nPhản xạ nhanh: bình tĩnh trước khi hành động\nĐúng hay sai, xử lí tình huống\nLật ô bí mật: đoán kĩ năng hôm nay\nVòng quay thử thách kĩ năng sống",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Bài mẫu: bấm Nhân bản để làm bài của mình. Mở Sảnh chờ (phím Q) cho học sinh quét mã. Mỗi trò 2–4 phút, chọn 3–4 trò cho một buổi.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns1-02",
+   "type": "poll",
+   "title": "Hôm nay em đang cảm thấy thế nào?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "😄 Vui, hào hứng",
+    "🙂 Bình thường",
+    "😴 Mệt, buồn ngủ",
+    "😟 Lo lắng, căng thẳng"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Kĩ năng nhận biết cảm xúc. Không hỏi riêng em nào chọn \"lo lắng\"; chỉ nói: \"Cảm xúc nào cũng bình thường, quan trọng là mình gọi được tên nó.\" Cả lớp thử thở hộp: hít vào 4 giây, giữ 4 giây, thở ra 4 giây.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns1-03",
+   "type": "race",
+   "title": "Đội nào hợp tác tốt nhất?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Lắng nghe",
+    "Hợp tác",
+    "Kiên trì",
+    "Sáng tạo"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Mỗi đội mang tên một kĩ năng. Lượt 1 chơi bình thường. Trước lượt 2 cho các đội 30 giây bàn chiến thuật (thay nhau chạm, cổ vũ nhau) rồi bấm Đua lại. Chốt: cùng mục tiêu + phân công + động viên = hợp tác.",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns1-04",
+   "type": "react",
+   "title": "Bình tĩnh và nhanh: ai phản xạ tốt nhất?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Chạm khi còn đỏ là bị loại lượt đó. Chốt: \"Nhanh mà vội thì hỏng việc. Gặp tình huống bất ngờ, hãy dừng 1 giây, quan sát, rồi mới hành động.\"",
+   "mode": "",
+   "goal": 5,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns1-05",
+   "type": "tf",
+   "title": "Khi có cháy trong toà nhà, nên đi thang máy để thoát ra nhanh hơn.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Thang máy có thể mất điện, kẹt, đầy khói. Đi thang bộ, cúi thấp người, che mũi miệng bằng khăn ướt. Gọi 114.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns1-06",
+   "type": "tf",
+   "title": "Bạn thân hỏi mật khẩu Zalo/Facebook của em thì có thể cho, vì là bạn thân.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Mật khẩu chỉ của riêng mình, kể cả với bạn thân. Bật xác thực 2 lớp; lỡ chia sẻ thì đổi mật khẩu ngay.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns1-07",
+   "type": "quiz",
+   "title": "Một bạn trong nhóm không làm phần việc được giao. Việc ĐẦU TIÊN em nên làm là gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Báo ngay với thầy cô để trừ điểm bạn",
+    "Gặp riêng bạn, hỏi lí do và cùng tìm cách",
+    "Làm thay luôn cho nhanh",
+    "Kể với cả lớp cho bạn xấu hổ"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Giải quyết mâu thuẫn: tìm hiểu nguyên nhân trước, nói \"Tớ thấy… tớ mong…\" thay vì \"Cậu lúc nào cũng…\". Đã trao đổi mà không được mới nhờ thầy cô.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns1-08",
+   "type": "quiz",
+   "title": "Người lạ nhắn: \"Em trúng thưởng điện thoại, gửi mã OTP để nhận quà\". Em làm gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Gửi mã OTP để nhận quà",
+    "Hỏi thêm thông tin rồi gửi",
+    "Không gửi, chặn số và báo người lớn",
+    "Chia sẻ tin vui lên mạng"
+   ],
+   "ans": 2,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Không bao giờ đưa mã OTP cho ai. \"Trúng thưởng bất ngờ\" là dấu hiệu lừa đảo. Chặn, báo bố mẹ hoặc thầy cô.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns1-09",
+   "type": "reveal",
+   "title": "Kĩ năng bí mật hôm nay là gì?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Số điện thoại gọi cấp cứu y tế là số mấy?",
+     "115"
+    ],
+    [
+     "Số điện thoại báo cháy, cứu nạn là số mấy?",
+     "114"
+    ],
+    [
+     "Kĩ thuật SMART thường dùng để làm việc gì?",
+     "Đặt mục tiêu"
+    ],
+    [
+     "Ma trận Eisenhower chia công việc theo hai tiêu chí nào?",
+     "Quan trọng và khẩn cấp"
+    ],
+    [
+     "Quy tắc 20-20-20 khi dùng màn hình giúp bảo vệ bộ phận nào?",
+     "Mắt"
+    ],
+    [
+     "Bị bắt nạt trên mạng, có nên nhắn lại để cãi nhau không?",
+     "Không: lưu bằng chứng, chặn, báo người lớn tin cậy"
+    ],
+    [
+     "Nói \"Tớ buồn vì…\" thay cho \"Cậu thật là…\" gọi là kiểu thông điệp gì?",
+     "Thông điệp \"tôi\""
+    ],
+    [
+     "Kể một lần em thấy được lắng nghe. Lúc đó em cảm thấy thế nào?",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "Bấm một ô để hỏi cả lớp, rồi bấm Lật ô. Ô 8 là câu thảo luận: gọi 1–2 em trả lời rồi lật. Học sinh đoán từ khoá trên điện thoại (3 lượt, không phân biệt dấu). Chốt: lắng nghe = nhìn người nói, không ngắt lời, hỏi lại để hiểu đúng.",
+   "mode": "",
+   "goal": 0,
+   "word": "Lắng nghe",
+   "drop": false
+  },
+  {
+   "id": "kns1-10",
+   "type": "wheel",
+   "title": "Ai sẽ nhận thử thách kĩ năng sống?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp. Bạn được gọi nhận thử thách ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns1-11",
+   "type": "wheel",
+   "title": "Vòng quay thử thách kĩ năng sống",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Giới thiệu bản thân trong 30 giây",
+    "Khen một bạn bằng một câu cụ thể",
+    "Đóng vai: từ chối lời rủ thử thuốc lá điện tử",
+    "Chỉ ra lối thoát hiểm gần lớp nhất",
+    "Nêu 1 cách giảm căng thẳng trước kì thi",
+    "Nói lời xin lỗi đúng cách (3 bước)",
+    "Kể 1 việc nhà em đã làm hôm qua",
+    "Miễn thử thách + tràng pháo tay"
+   ],
+   "note": "Gợi ý: từ chối = nói \"Không\" rõ ràng, nêu lí do, đề nghị việc khác. Xin lỗi 3 bước = nhận lỗi, nói ra điều bạn đã phải chịu, sửa sai. Ô đã trúng không quay lại.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  },
+  {
+   "id": "kns1-12",
+   "type": "cloud",
+   "title": "Một kĩ năng sống em muốn rèn luyện trong tuần này? (1–3 từ)",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Đọc to các từ nổi bật, gợi ý mỗi em chọn một việc nhỏ làm được ngay hôm nay.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "format": "lophoc-1",
+ "id": "khoidong01",
+ "title": "Khởi động vui: 5 trò chơi đầu giờ",
+ "author": "Lớp học chung",
+ "subject": "Khởi động · dùng cho mọi môn",
+ "updated": 1795392000000,
+ "slides": [
+  {
+   "id": "khoidong-01",
+   "type": "text",
+   "title": "Khởi động vui đầu giờ",
+   "text": "Vào Wi-Fi lớp, quét mã, nhập họ tên\nĐua tên lửa theo đội\nAi phản xạ nhanh nhất lớp?\nLật ô bí mật, đoán từ khoá\nVòng quay thử thách và gọi tên",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Bài mẫu: chép thành bài của mình bằng nút Nhân bản, rồi đổi câu hỏi và từ khoá theo bài học.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "khoidong-02",
+   "type": "race",
+   "title": "Tên lửa của đội nào về đích trước?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đỏ",
+    "Xanh",
+    "Vàng",
+    "Lục"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Điện thoại mỗi em hiện màu đội. Bấm Bắt đầu đua, đếm 3-2-1 rồi cả lớp chạm liên tục. Nên chơi 2 lượt: bấm Đua lại sau lượt đầu.",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "khoidong-03",
+   "type": "react",
+   "title": "Ai phản xạ nhanh nhất lớp?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Nhắc các em đặt sẵn ngón tay trên màn hình. Chạm khi còn đỏ là bị loại lượt đó.",
+   "mode": "",
+   "goal": 5,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "khoidong-04",
+   "type": "reveal",
+   "title": "Từ khoá của buổi học hôm nay là gì?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Thủ đô của Việt Nam là thành phố nào?",
+     "Hà Nội"
+    ],
+    [
+     "Số nguyên tố nhỏ nhất là số mấy?",
+     "2"
+    ],
+    [
+     "Ở áp suất thường, nước sôi ở bao nhiêu độ C?",
+     "100"
+    ],
+    [
+     "Hành tinh nào gần Mặt Trời nhất?",
+     "Sao Thủy / Thủy tinh / Thuỷ"
+    ],
+    [
+     "\"Thank you\" trong tiếng Việt là gì?",
+     "Cảm ơn / Cám ơn"
+    ],
+    [
+     "Kể một việc giúp em tự tin hơn khi nói trước lớp.",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "Bấm một ô để hỏi cả lớp, rồi bấm Lật ô. Ô 6 là câu thảo luận: gọi 1–2 em trả lời rồi lật. Không có ảnh thì dưới các ô là từ khoá, các ô lật dần thành gợi ý.",
+   "mode": "",
+   "goal": 0,
+   "word": "Tự tin",
+   "drop": false
+  },
+  {
+   "id": "khoidong-05",
+   "type": "wheel",
+   "title": "Ai sẽ nhận thử thách?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "khoidong-06",
+   "type": "wheel",
+   "title": "Vòng quay thử thách",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Kể 3 điều em tự hào về bản thân",
+    "Hát một câu bài hát yêu thích",
+    "Chọn một bạn trả lời thay",
+    "Được cộng tràng pháo tay",
+    "Nói một câu tiếng Anh về hôm nay",
+    "Kể một sự thật thú vị",
+    "Đặt một câu hỏi cho thầy cô",
+    "Khen một bạn trong lớp"
+   ],
+   "note": "Bạn vừa được gọi tên ở slide trước nhận thử thách. Ô đã trúng không quay lại.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  }
+ ]
+}

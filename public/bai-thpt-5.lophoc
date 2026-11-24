@@ -1,0 +1,352 @@
+{
+ "format": "lophoc-1",
+ "id": "thpt05",
+ "title": "THPT 5 · Quản lí tiền bạc: chi tiêu, vay online, cá độ và \"đầu tư\" lừa đảo",
+ "author": "Lớp học chung",
+ "subject": "Kỹ năng sống · THPT",
+ "updated": 1795600004000,
+ "slides": [
+  {
+   "id": "thpt5-01",
+   "type": "text",
+   "title": "Quản lí tiền bạc: chi tiêu, vay online, cá độ và \"đầu tư\" lừa đảo",
+   "text": "Mục tiêu 1: lập được ngân sách chi tiêu cá nhân đơn giản\nMục tiêu 2: nhận ra bẫy vay online, tín dụng đen, \"mua trước trả sau\"\nMục tiêu 3: nhận diện cá độ, cờ bạc online và \"đầu tư\" đa cấp\nMục tiêu 4: đặt một mục tiêu tiết kiệm",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "45 phút. Không hỏi số tiền cụ thể của từng em; ví dụ dùng số tròn.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-02",
+   "type": "race",
+   "title": "Khởi động · Đua tên lửa: đội nào quản lí tiền giỏi nhất?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Tiết kiệm",
+    "Kỉ luật",
+    "Tỉnh táo",
+    "Đầu tư bản thân"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 3 phút.",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-03",
+   "type": "poll",
+   "title": "Khởi động · Tiền tiêu vặt của em thường \"biến mất\" vào đâu nhiều nhất?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "🧋 Ăn uống, trà sữa",
+    "🎮 Game, nạp thẻ",
+    "👕 Quần áo, phụ kiện",
+    "📚 Sách vở, học tập",
+    "🤷 Không rõ nữa"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Đáp án \"không rõ nữa\" là lí do cần ghi chép chi tiêu.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-04",
+   "type": "reveal",
+   "title": "Khám phá · Đoán từ khoá",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Quy tắc 50/30/20 chia tiền cho những nhóm nào?",
+     "Thiết yếu 50% – Mong muốn 30% – Tiết kiệm 20%"
+    ],
+    [
+     "Theo Bộ luật Dân sự 2015, lãi suất vay theo thoả thuận tối đa là bao nhiêu?",
+     "20%/năm"
+    ],
+    [
+     "\"Tín dụng đen\" là gì?",
+     "Cho vay ngoài hệ thống được cấp phép, lãi rất cao, đòi nợ kiểu khủng bố"
+    ],
+    [
+     "\"Mua trước trả sau\" có phải là miễn phí?",
+     "Không: đó là một khoản nợ, trễ hạn bị phạt, ảnh hưởng lịch sử tín dụng"
+    ],
+    [
+     "Cá độ bóng đá, đánh bạc qua mạng ở Việt Nam có hợp pháp không?",
+     "Không: vi phạm pháp luật, dễ mất tiền, sa vào nợ nần"
+    ],
+    [
+     "Thảo luận: Một món em từng mua rồi thấy hối hận? Vì sao?",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 6 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "Tiết kiệm / Tiet kiem",
+   "drop": false
+  },
+  {
+   "id": "thpt5-05",
+   "type": "tf",
+   "title": "Vay qua ứng dụng online chỉ cần ảnh căn cước là có tiền ngay, nên rất tiện và an toàn.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Nhiều app cho vay \"nóng\" thu phí, lãi cắt cổ, đòi quyền truy cập danh bạ để bôi nhọ, khủng bố người thân khi đòi nợ. Học sinh cần tiền: nói chuyện với gia đình.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-06",
+   "type": "tf",
+   "title": "Ghi chép chi tiêu trong 1 tháng giúp em biết tiền \"biến mất\" vào đâu.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐÚNG. Ghi bằng sổ tay hoặc ứng dụng ghi chép; cuối tuần xem lại.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-07",
+   "type": "quiz",
+   "title": "Luyện tập · Bạn rủ \"đầu tư\" tiền ảo: lãi 30% mỗi tháng, rủ thêm người thì được thưởng. Đây là dấu hiệu gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Cơ hội làm giàu nhanh",
+    "Mô hình đa cấp, lừa đảo kiểu \"lấy tiền người sau trả người trước\"",
+    "Hình thức tiết kiệm ngân hàng",
+    "Một trò chơi vô hại"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Lãi cao bất thường + thưởng khi kéo thêm người = dấu hiệu lừa đảo. Người rủ thêm người có thể cũng gặp rắc rối pháp lí.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-08",
+   "type": "quiz",
+   "title": "Luyện tập · Em muốn mua tai nghe 1,2 triệu, mỗi tuần để dành được 100 nghìn. Cách hợp lí nhất?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Vay app online để mua ngay",
+    "Lập kế hoạch để dành khoảng 12 tuần, hoặc chọn loại rẻ hơn",
+    "Lấy tiền đóng học thêm để mua",
+    "Mua trả sau nhiều món một lúc"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Hỏi thêm: \"Có thể rút ngắn thời gian bằng cách nào?\" (bớt một khoản mong muốn, bán đồ cũ, làm việc phù hợp lứa tuổi).",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-09",
+   "type": "match",
+   "title": "Luyện tập · Xếp khoản chi vào đúng nhóm",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Tiền ăn sáng, vé xe buýt",
+     "Thiết yếu"
+    ],
+    [
+     "Trà sữa, nạp game",
+     "Mong muốn"
+    ],
+    [
+     "Bỏ ống mỗi tuần",
+     "Tiết kiệm"
+    ],
+    [
+     "Sách tham khảo, khoá học kĩ năng",
+     "Đầu tư cho bản thân"
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 2 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-10",
+   "type": "order",
+   "title": "Luyện tập · Lập ngân sách tháng: sắp xếp đúng thứ tự",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Ghi lại tổng số tiền có trong tháng",
+    "Trích phần tiết kiệm trước",
+    "Chia cho các khoản thiết yếu",
+    "Phần còn lại dành cho mong muốn",
+    "Cuối tháng xem lại và điều chỉnh"
+   ],
+   "note": "⏱ 2 phút. Nhấn mạnh: tiết kiệm TRƯỚC, tiêu SAU.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-11",
+   "type": "wheel",
+   "title": "Vận dụng · Ai xử lí tình huống tiền bạc?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp. Bạn được gọi nhận tình huống ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-12",
+   "type": "wheel",
+   "title": "Vận dụng · Vòng quay tình huống tiền bạc",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Bạn rủ góp tiền cá độ trận chung kết",
+    "Tin nhắn mời vay 5 triệu không cần thế chấp",
+    "Thấy quảng cáo \"nhân đôi tiền trong 7 ngày\"",
+    "Bạn hỏi mượn tiền lần thứ ba chưa trả",
+    "Muốn mua điện thoại mới vì bạn bè đều có",
+    "Được mời làm \"người mẫu ảnh\" phải đóng phí trước"
+   ],
+   "note": "⏱ 8 phút. Bạn được gọi tên nêu cách xử lí trong 1 phút; cả lớp bổ sung.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  },
+  {
+   "id": "thpt5-13",
+   "type": "text",
+   "title": "Ghi nhớ",
+   "text": "Tiết kiệm trước, tiêu sau; ghi chép chi tiêu\nPhân biệt \"cần\" và \"muốn\" trước khi mua\nKhông vay app online, tín dụng đen; cần tiền thì nói với gia đình\nCá độ, cờ bạc online là phạm pháp và dễ dẫn tới nợ nần\nLãi cao bất thường + rủ thêm người = lừa đảo",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Giao việc: ghi chép chi tiêu 2 tuần, mang lên lớp chia sẻ một điều phát hiện (không cần nêu số tiền).",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-14",
+   "type": "cloud",
+   "title": "Một mục tiêu tiết kiệm của em? (vài từ)",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 2 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt5-15",
+   "type": "poll",
+   "title": "Tự đánh giá · Em tự tin quản lí tiền và tránh các bẫy tài chính ở mức nào?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "⭐ Chưa tự tin",
+    "⭐⭐ Hơi tự tin",
+    "⭐⭐⭐ Khá tự tin",
+    "⭐⭐⭐⭐ Rất tự tin"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Tự đánh giá, không chấm điểm. Em nào chọn 1–2 sao: gợi ý xem lại phần Ghi nhớ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

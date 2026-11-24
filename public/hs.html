@@ -69,14 +69,46 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 .net{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#3A2A16;color:#FCE9D2;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));font-size:14px;text-align:center}
+.bar .lhlang{--lhlang-on:var(--night)}.card{position:relative}.card>.lhlang.corner{position:absolute;top:14px;right:14px;color:var(--muted);--lhlang-on:var(--surface)}
 .net.sync{background:#173A27;color:#DDF1E3}
 body.hasnet main{padding-bottom:80px}
+/* trò chơi */
+.gcard{background:linear-gradient(160deg,#2A1670,#140B3A);color:#F4F2FF;border-color:#3B2A8A}
+.gcard .eyebrow{color:#FFD54A}.gcard .muted{color:#CFC8F5}
+.lwbox{padding:14px 4px 0;max-width:400px;width:100%;margin:0 auto}
+.whres{text-align:center;min-height:64px;display:flex;flex-direction:column;gap:6px;align-self:stretch}
+.gcard .winner{background:linear-gradient(90deg,#FFE29A,#FFC371,#FF5F6D);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.rcard{background:linear-gradient(165deg,var(--c),var(--d));color:#fff;border:0;text-align:center;align-items:center;overflow:hidden}
+.rcard .eyebrow{color:#fff;opacity:.85}
+.rc-team{font-family:var(--display);font-size:30px;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tapbtn{width:min(70vw,280px);aspect-ratio:1/1;border-radius:50%;border:0;color:#fff;font-family:var(--display);font-size:46px;font-weight:900;letter-spacing:.04em;text-shadow:0 3px 10px rgba(0,0,0,.35);
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 16%,var(--c) 58%,var(--d) 100%);box-shadow:0 12px 0 rgba(0,0,0,.25),0 0 0 12px rgba(255,255,255,.22),0 0 60px rgba(255,255,255,.35);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:transform .06s,box-shadow .06s}
+.tapbtn.hit{transform:translateY(8px) scale(.95);box-shadow:0 4px 0 rgba(0,0,0,.25),0 0 0 18px rgba(255,255,255,.3),0 0 90px rgba(255,255,255,.55)}
+.rcb{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px;font-weight:700;width:100%;text-align:left}
+.rcb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcb .b{height:14px;border-radius:7px;background:rgba(0,0,0,.28);overflow:hidden}.rcb .b i{display:block;height:100%;width:0;transition:width .3s linear;box-shadow:0 0 10px rgba(255,255,255,.6)}
+.rcb .n{text-align:right;font-family:var(--num)}
+.rccd{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(42vw,300px);font-weight:900;color:#fff;background:rgba(10,6,30,.55);z-index:30;font-family:var(--display);pointer-events:none;text-shadow:0 0 40px rgba(255,213,74,.9)}
+.rxpad{width:100%;min-height:58vh;border:0;border-radius:22px;color:#fff;font-family:var(--display);font-size:42px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;background:linear-gradient(160deg,#2A1670,#140B3A)}
+.rxpad small{font-size:16px;font-weight:600;font-family:var(--body);opacity:.9}
+.rxpad.wait{background:radial-gradient(circle at 50% 40%,#ff7070,#c1121f 70%,#7a0a14)}
+.rxpad.go{background:radial-gradient(circle at 50% 40%,#9bffc4,#12B76A 70%,#066b3c);font-size:64px}
+.rxpad.early{background:linear-gradient(160deg,#6b2338,#3b0f1d)}
+.rvmini{display:grid;gap:6px}
+.rvmini span{border-radius:10px;min-height:54px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#7E45B8,#3A56D4);font-size:20px;text-align:center;padding:4px;overflow-wrap:anywhere}
+.rvmini span.op{background:var(--ok-soft);color:var(--ok);font-size:13px}.rvmini span.ask{outline:3px solid var(--sun);outline-offset:2px;animation:rvb 1s ease-in-out infinite}
+@keyframes rvb{50%{transform:scale(.95)}}
+.mini3{display:flex;flex-direction:column;gap:4px;font-size:15px}.mini3 div{display:flex;justify-content:space-between;gap:8px}.mini3 b{font-family:var(--num)}
+@media (prefers-reduced-motion:reduce){.rvmini span.ask{animation:none}.tapbtn{transition:none}}
 </style>
 </head>
 <body>
-<div class="bar" id="bar" hidden><span class="dot" id="dot"></span><span class="nm" id="nm"></span><span class="pts" id="pts"></span></div>
+<div class="bar" id="bar" hidden><span class="dot" id="dot"></span><span class="nm" id="nm" translate="no"></span><span class="pts" id="pts"></span><span id="lng"></span></div>
 <main id="main"></main>
 <div class="net" id="net" hidden aria-live="polite"></div>
+<script src="/i18n.js"></script><script src="/i18n-en.js"></script>
 <script src="/common.js"></script>
 <script>
 (function(){
@@ -84,6 +116,8 @@ const H=window.LH,esc=H.esc,$=s=>document.querySelector(s),main=$('#main');
 let token=H.get('lhc-token'),S=null,off=0,conn=null,online=false,downSince=Date.now(),fails=0,mounted='';
 const cid=H.get('lhc-cid')||(()=>{const c=H.uid()+Date.now().toString(36);H.put('lhc-cid',c);return c})();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const I18=window.LH_I18N;if(I18)$('#lng').replaceWith(I18.switcher());
+const langCorner=()=>{const c=main.querySelector('.card');if(c&&I18)c.appendChild(I18.switcher('corner'))};
 function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#16202A;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw';document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
 
 /* ---------- Hàng đợi câu trả lời: lưu trên máy, tự gửi lại khi mạng chập chờn ---------- */
@@ -108,7 +142,7 @@ function joinView(msg){$('#bar').hidden=true;mounted='';
   main.innerHTML=`<div class="card"><span class="eyebrow">Lớp học · không cần Internet</span><h1>Vào lớp</h1><p class="muted">Nhập họ tên để vào lớp. Bạn được điểm danh tự động.</p>
     <label for="jn"><b>Họ và tên</b></label><input type="text" id="jn" value="${esc(last)}" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" enterkeyhint="go">
     <div class="err" id="jerr">${esc(msg||'')}</div><button class="btn pri" id="jgo">Vào lớp</button></div>`;
-  const jn=$('#jn');if(!last)jn.focus();
+  langCorner();const jn=$('#jn');if(!last)jn.focus();
   const go=async()=>{const n=jn.value.trim();if(n.length<2){$('#jerr').textContent='Hãy nhập đầy đủ họ tên.';return}$('#jgo').disabled=true;
     for(let a=1;a<=40;a++){$('#jerr').textContent=a>1?`Mạng yếu, đang thử lại (lần ${a})…`:'Đang vào lớp…';
       try{const r=await H.post('/api/s',{type:'join',name:n,token,cid},8000);token=r.token;H.put('lhc-token',token);H.put('lhc-name',n);H.beep(880,.12);start();return}
@@ -118,7 +152,7 @@ function joinView(msg){$('#bar').hidden=true;mounted='';
 function start(){if(conn)conn.close();conn=H.connect('/events?token='+encodeURIComponent(token),onState,on=>{if(on&&!online)flush();if(!on&&online)downSince=Date.now();online=on;$('#dot').classList.toggle('on',on);net()});flush()}
 
 function onState(st){off=st.now-Date.now();const prev=S;S=st;
-  if(!st.session){$('#bar').hidden=true;mounted='wait';main.innerHTML='<div class="card"><span class="eyebrow">Lớp học</span><h2>Chờ thầy cô mở lớp</h2><p class="muted">Màn hình tự vào lớp khi thầy cô bấm “Dạy bài này”.</p><div class="spin"></div></div>';return}
+  if(!st.session){$('#bar').hidden=true;mounted='wait';main.innerHTML='<div class="card"><span class="eyebrow">Lớp học</span><h2>Chờ thầy cô mở lớp</h2><p class="muted">Màn hình tự vào lớp khi thầy cô bấm “Dạy bài này”.</p><div class="spin"></div></div>';langCorner();return}
   if(!st.me){if(token&&prev&&prev.me){toast('Thầy cô đã bắt đầu buổi học mới. Hãy vào lại.')}if(conn&&token){conn.close();conn=null;H.put('lhc-token',null);token=null;Q.list=[];saveQ()}if(mounted!=='join'){joinView();mounted='join'}if(!conn)conn=H.connect('/events',onState,()=>{});return}
   $('#bar').hidden=false;$('#nm').textContent=st.me.name;$('#pts').textContent=st.me.pts!=null?`${H.vn(st.me.pts)} điểm · #${st.me.rank}`:'';
   refresh()}
@@ -167,8 +201,8 @@ V.poll=(box,sl)=>{setOnce(box,'p'+sl.reveal,`<div class="card">${head(sl)}<div s
 function wordsHTML(sl){const w=sl.result&&sl.result.words;if(!w||!w.length)return'';const mx=w[0].c;return `<div class="card"><h3>Từ khoá của cả lớp</h3><div class="words">${w.slice(0,30).map(x=>`<span style="font-size:${Math.round(14+20*x.c/mx)}px">${esc(x.w)}</span>`).join('')}</div></div>`}
 V.cloud=(box,sl)=>{const mine=sl.mine?sl.mine.v:[];setOnce(box,'c'+sl.reveal,`<div class="card">${head(sl)}
     ${sl.reveal?'<p class="muted small">Thầy cô đã khoá câu trả lời.</p>':`<p class="small muted">Gõ tối đa 3 từ hoặc cụm từ ngắn.</p>${[0,1,2].map(i=>`<input type="text" id="w${i}" maxlength="30" placeholder="Từ ${i+1}${i?' (không bắt buộc)':''}" value="${esc(mine[i]||'')}">`).join('')}<button class="btn pri" id="ws">Gửi</button><p class="small muted" id="wh"></p>`}</div><div id="res"></div>`,
-    ()=>{const b=$('#ws');if(b)b.onclick=()=>{const ws=[0,1,2].map(i=>$('#w'+i).value.trim()).filter(Boolean);if(!ws.length){$('#wh').textContent='Hãy nhập ít nhất một từ.';$('#w0').focus();return}H.beep(700,.06);answer(sl.id,ws)}});
-  const wh=$('#wh');if(wh&&!wh.textContent.startsWith('Hãy'))wh.textContent=pending(sl.id)?'Đang gửi…':(sl.mine?'Đã gửi ✓ Bạn có thể sửa và gửi lại.':'');
+    ()=>{const b=$('#ws');if(b)b.onclick=()=>{const ws=[0,1,2].map(i=>$('#w'+i).value.trim()).filter(Boolean);if(!ws.length){$('#wh').textContent='Hãy nhập ít nhất một từ.';$('#wh').dataset.err=1;$('#w0').focus();return}H.beep(700,.06);answer(sl.id,ws)}});
+  const wh=$('#wh');if(wh&&!wh.dataset.err)wh.textContent=pending(sl.id)?'Đang gửi…':(sl.mine?'Đã gửi ✓ Bạn có thể sửa và gửi lại.':'');
   const r=wordsHTML(sl);if($('#res').dataset.h!==r){$('#res').dataset.h=r;$('#res').innerHTML=r}};
 V.match=(box,sl)=>{const pend=pending(sl.id),mine=sl.mine,rv=sl.reveal,state=rv?'rv':(mine?'sent':(pend?'pend':'ask'));
   const chosen=mine?mine.v:(pend?pend.v:null);
@@ -196,13 +230,92 @@ V.order=(box,sl)=>{const pend=pending(sl.id),mine=sl.mine,rv=sl.reveal,state=rv?
     ()=>{$('#ol').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=orderDraft[sl.id],i=+(b.dataset.u??b.dataset.d),j=b.dataset.u!=null?i-1:i+1;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];draw()};
       const s=$('#os');if(s)s.onclick=()=>{H.beep(700,.06);answer(sl.id,orderDraft[sl.id].slice())}}))draw();
   scoreFeedback(sl,pend,mine,rv)};
-V.wheel=(box,sl)=>{const w=sl.wheel,ready=w&&Date.now()+off>=w.at+3300,k='w'+(w?w.seq:0)+(ready?'r':'');
-  if(setOnce(box,k,`<div class="card" style="text-align:center;align-items:center">${head(sl)}${!w?'<p class="muted">Chờ thầy cô quay tên…</p>':ready?`<p class="muted">Mời bạn</p><div class="winner">${esc(w.name)}</div>${w.me?'<div class="fb ok" style="align-self:stretch">Đến lượt bạn!</div>':''}`:'<div class="spin"></div><p class="muted">Đang quay…</p>'}</div>`)&&ready&&w.me){H.beep(880,.2);setTimeout(()=>H.beep(1320,.35),180);try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}}};
+/* ---------- trò chơi ---------- */
+const srv=()=>Date.now()+off;
+const gpost=(sl,b)=>H.post('/api/s',Object.assign({token,type:'game',slide:sl.id},b),6000);
+const MEDAL=['🥇','🥈','🥉'];
+V.wheel=(box,sl)=>{const w=sl.wheel,labels=w?w.labels:sl.labels,it=sl.mode==='items';
+  if(setOnce(box,'wh'+(w?w.seq:'0:'+labels.length+':'+labels.join('|').length),`<div class="card gcard" style="align-items:center;text-align:center"><span class="eyebrow">${it?'Vòng quay may mắn':'Vòng quay gọi tên'}</span>${sl.title?`<h2>${esc(sl.title)}</h2>`:''}
+    <div class="lwbox">${labels.length?H.wheel(labels,{rot:w?w.from:0,used:w?w.used:[]}):''}</div><div class="whres" id="whRes">${w?'':'<p class="muted">Chờ thầy cô quay…</p>'}</div></div>`)&&w)
+    H.wheelRun(box.querySelector('.lw'),w,srv,{done:late=>{const r=$('#whRes');if(!r)return;
+      r.innerHTML=`<p class="muted">${it?'Kết quả':'Mời bạn'}</p><div class="winner lh-pop">${esc(w.label)}</div>${w.me?'<div class="fb ok">Đến lượt bạn!</div>':''}`;
+      if(late<2500){if(w.me){H.fanfare();H.confetti();try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}}else H.beep(880,.15,.1)}}})};
+
+/* Đua tên lửa: gom các lần chạm, 0,4 giây gửi một lần (40 điện thoại không làm nghẽn Wi-Fi) */
+let tapN=0,tapBusy=false,tapKey='',myTaps=0;
+setInterval(async()=>{const sl=S&&S.slide;if(!tapN||tapBusy||!sl||sl.type!=='race'||tapKey!==sl.id+':'+sl.startAt)return;const n=tapN;tapBusy=true;
+  try{await gpost(sl,{op:'tap',n});tapN-=n}catch(e){if(e.status&&e.status<500)tapN=0}tapBusy=false},400);
+const raceDone={};
+V.race=(box,sl)=>{const k=sl.team,tm=H.TEAMS[k]||H.TEAMS[0],ph=sl.phase,nm=k!=null&&sl.teams[k]?sl.teams[k].n:'',key=sl.id+':'+sl.startAt;
+  if(tapKey!==key){tapKey=key;tapN=0;myTaps=sl.taps||0}
+  myTaps=Math.max(myTaps,(sl.taps||0)+tapN);
+  const bars=`<div style="display:flex;flex-direction:column;gap:7px;width:100%">${sl.teams.map((t,j)=>`<div class="rcb"><span>${esc(t.n)}</span><span class="b"><i id="rb${j}" style="background:${H.TEAMS[j].c}"></i></span><span class="n" id="rn${j}">0%</span></div>`).join('')}</div>`;
+  const wrap=h=>`<div class="card rcard" style="--c:${tm.c};--d:${tm.d}"><span class="eyebrow">Đua tên lửa</span>${k==null?'<h2>Đang chia đội…</h2>':`<div class="rc-team">Đội ${esc(nm)}</div>`}${h}</div>`;
+  let html;
+  if(ph==='ready')html=wrap(`<p>Khi thầy cô bấm bắt đầu và đếm 3-2-1 xong, chạm liên tục vào nút thật nhanh để đẩy tên lửa của đội!</p>${bars}`);
+  else if(ph==='go')html=wrap(`<button class="tapbtn" id="tapBtn" aria-label="Chạm">CHẠM!</button><div><b id="myT" style="font-size:24px;font-family:var(--num)">${myTaps}</b> lần chạm</div>${bars}`)+'<div class="rccd" id="rcCd" hidden></div>';
+  else{const r=sl.order?sl.order.indexOf(k):-1;html=wrap(`<h2>${r===0?'🏆 Đội bạn về nhất!':r>0?`Đội bạn về thứ ${r+1}`:'Cuộc đua kết thúc'}</h2><p>${sl.pts?`+${H.vn(sl.pts)} điểm cho bạn`:'Bạn chưa chạm lần nào nên chưa có điểm.'}</p>${bars}`)}
+  if(setOnce(box,'rc'+ph+':'+k+':'+sl.startAt,html)){
+    const b=$('#tapBtn');if(b)b.addEventListener('pointerdown',e=>{e.preventDefault();if(srv()<sl.startAt||S.slide.phase!=='go')return;tapN++;myTaps++;const t=$('#myT');if(t)t.textContent=myTaps;
+      b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),60);try{navigator.vibrate&&navigator.vibrate(5)}catch(err){}});
+    if(ph==='done'&&sl.order&&sl.order[0]===k&&!raceDone[key]&&sl.pts){raceDone[key]=1;H.fanfare();H.confetti({colors:[tm.c,tm.d,'#FFFFFF','#FFD54A']})}}
+  sl.teams.forEach((t,j)=>{const i=$('#rb'+j),n=$('#rn'+j);if(i)i.style.width=Math.round(t.p*100)+'%';if(n)n.textContent=Math.round(t.p*100)+'%'})};
+
+/* Phản xạ nhanh: thời gian tính từ lúc chính màn hình này chuyển xanh tới lúc ngón tay chạm */
+let rx={key:'',green:0,res:null};
+const sendReact=async(sl,ms)=>{for(let i=0;i<5;i++){try{await gpost(sl,{op:'react',round:sl.round,ms});return}catch(e){if(e.status&&e.status<500)return;await sleep(500+i*400)}}};
+V.react=(box,sl)=>{const ph=sl.phase,rk=sl.id+':'+sl.round;
+  if(rx.key!==rk)rx={key:rk,green:0,res:sl.mine!=null?sl.mine:null};
+  if(sl.mine!=null&&rx.res==null)rx.res=sl.mine;
+  const st=ph==='wait'?(rx.res!=null?'sent':'play'):ph,res=rx.res;
+  let html;
+  if(st==='idle')html=`<div class="card gcard"><span class="eyebrow">Phản xạ nhanh · ${sl.rounds} lượt</span><h2>${esc(sl.title||'Phản xạ nhanh')}</h2><p>Khi lượt bắt đầu, màn hình chuyển <b style="color:#ff7070">ĐỎ</b>. Chờ tới khi chuyển <b style="color:#7CFFB2">XANH</b> rồi chạm thật nhanh. Chạm sớm là bị loại lượt đó!</p><p class="muted small">Đặt ngón tay sẵn trên màn hình nhé.</p></div>`;
+  else if(st==='play')html=`<button class="rxpad wait" id="rxPad">Chờ màu xanh…<small>Lượt ${sl.round}/${sl.rounds} · đừng chạm khi còn đỏ</small></button>`;
+  else if(st==='sent')html=`<div class="rxpad ${res<0?'early':''}">${res<0?'Sớm quá!':res+' ms'}<small>${res<0?'Lượt này bạn bị loại. Chờ lượt sau nhé.':'Chờ các bạn khác…'}</small></div>`;
+  else html=`<div class="card gcard" style="text-align:center;align-items:center"><span class="eyebrow">Kết quả lượt ${sl.round}/${sl.rounds}</span>${sl.mine==null?'<h2>Bạn chưa chạm lượt này</h2>':sl.mine<0?'<h2>Chạm sớm, lượt này 0 điểm</h2>':`<div class="winner lh-pop" style="font-size:52px">${sl.mine} ms</div><p><b>Hạng ${sl.rank}/${sl.of}</b>${sl.rank<=3?' '+MEDAL[sl.rank-1]:''}</p>`}
+    ${sl.best?`<p class="muted">Kỷ lục của bạn: ${sl.best} ms</p>`:''}${(sl.list||[]).length?`<div class="mini3" style="align-self:stretch">${sl.list.map((x,i)=>`<div><span>${MEDAL[i]} ${esc(x.name)}</span><b>${x.ms} ms</b></div>`).join('')}</div>`:''}
+    <p class="small muted">${sl.round<sl.rounds?'Chờ thầy cô bắt đầu lượt sau…':'Đã hết các lượt chơi.'}</p></div>`;
+  if(setOnce(box,'rx'+sl.round+':'+st,html)&&st==='play'){const pad=$('#rxPad');
+    const loop=t=>{if(!pad.isConnected||rx.res!=null)return;if(srv()>=sl.goAt){rx.green=t;pad.className='rxpad go';pad.innerHTML='CHẠM!';try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}else requestAnimationFrame(loop)};
+    requestAnimationFrame(loop);
+    pad.addEventListener('pointerdown',e=>{e.preventDefault();if(rx.res!=null)return;
+      const ms=rx.green?Math.max(0,Math.round((e.timeStamp>rx.green?e.timeStamp:performance.now())-rx.green)):-1;
+      rx.res=ms<90?-1:ms;if(rx.res>0)H.beep(1000,.08,.12);else{H.beep(200,.25,.15);try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(err){}}
+      sendReact(S.slide,rx.res);refresh()})}};
+
+/* Lật ô bí mật: giữ chữ đang gõ khi màn hình cập nhật */
+let rvDraft={a:'',g:''},rvPrev={id:'',left:3},rvMsg='';const rvDone={};
+V.reveal=(box,sl)=>{const ia=$('#rvA'),ig=$('#rvG');if(ia)rvDraft.a=ia.value;if(ig)rvDraft.g=ig.value;
+  if(rvPrev.id!==sl.id+S.session.shown){rvPrev={id:sl.id+S.session.shown,left:sl.left,open:sl.open};rvMsg='';rvDraft={a:'',g:''}}
+  if(sl.left<rvPrev.left){rvMsg=`Chưa đúng! Còn ${sl.left} lượt đoán.`;rvDraft.g=''}
+  if(sl.open!==rvPrev.open)rvDraft.a='';
+  rvPrev.left=sl.left;rvPrev.open=sl.open;
+  const ans={};(sl.answers||[]).forEach(x=>{ans[x.k]=x.a});const cols=sl.n<=4?2:sl.n<=9?3:4;
+  const grid=`<div class="rvmini" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({length:sl.n},(_,k)=>`<span class="${k in ans?'op':''}${sl.open===k?' ask':''}">${k in ans?(ans[k]?esc(ans[k]):'✓'):k+1}</span>`).join('')}</div>`;
+  let h=`<div class="card"><span class="eyebrow">Lật ô bí mật · ${(sl.answers||[]).length}/${sl.n} ô đã lật</span>${sl.title?`<h2>${esc(sl.title)}</h2>`:''}${sl.done&&sl.img?`<img class="slimg" src="${sl.img}" alt="Ảnh bí mật">`:''}${grid}</div>`;
+  if(!sl.done&&sl.open>=0)h+=`<div class="card"><span class="eyebrow">Ô số ${sl.open+1}</span><h3>${esc(sl.q)}</h3>${!sl.needAns?'<p class="muted">Câu hỏi thảo luận: giơ tay trả lời, thầy cô sẽ lật ô.</p>':sl.mineOk===true?'<div class="fb ok">Chính xác! +200 điểm</div>':sl.mineOk===false?'<div class="fb bad">Chưa đúng. Chờ thầy cô lật ô nhé.</div>'
+    :'<input type="text" id="rvA" maxlength="80" placeholder="Câu trả lời của bạn" enterkeyhint="send" autocomplete="off"><button class="btn pri" id="rvAs">Gửi câu trả lời</button>'}</div>`;
+  if(sl.done)h+=`<div class="card gcard" style="text-align:center;align-items:center"><span class="eyebrow">Từ khoá bí mật</span><div class="winner lh-pop">${esc(sl.word)}</div>${sl.rank?`<div class="fb ok" style="align-self:stretch">Bạn đã đoán đúng, hạng #${sl.rank}!</div>`:''}${(sl.winners||[]).length?`<div class="mini3" style="align-self:stretch">${sl.winners.map((x,i)=>`<div><span>${MEDAL[i]} ${esc(x)}</span></div>`).join('')}</div>`:''}</div>`;
+  else if(sl.rank)h+=`<div class="card gcard"><h2>🎉 Bạn đã đoán ra từ khoá!</h2><p>Bạn là người thứ ${sl.rank} đoán đúng. Giữ bí mật tới khi thầy cô công bố nhé!</p></div>`;
+  else if(sl.left>0)h+=`<div class="card"><b>Đoán từ khoá bí mật</b><p class="small muted">Đoán lúc nào cũng được, càng sớm càng nhiều điểm. Còn ${sl.left} lượt.</p><input type="text" id="rvG" maxlength="60" placeholder="Từ khoá là…" enterkeyhint="send" autocomplete="off"><div class="err" id="rvGe">${esc(rvMsg)}</div><button class="btn" id="rvGs">Đoán</button></div>`;
+  else h+='<div class="card"><p class="muted">Bạn đã dùng hết 3 lượt đoán. Trả lời các ô để giành thêm điểm nhé!</p></div>';
+  const key='rv'+[sl.open,(sl.answers||[]).length,sl.done,sl.mineOk,sl.rank,sl.left,!!sl.img].join(':');
+  if(setOnce(box,key,h)){
+    const a=$('#rvA');if(a){a.value=rvDraft.a;const go=async()=>{const v=a.value.trim();if(!v)return a.focus();const b=$('#rvAs');b.disabled=true;H.beep(700,.06);
+      try{await gpost(sl,{op:'tile',k:sl.open,v})}catch(e){toast(e.message);b.disabled=false}};$('#rvAs').onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()}}
+    const g=$('#rvG');if(g){g.value=rvDraft.g;const go=async()=>{const v=g.value.trim();if(!v)return g.focus();const b=$('#rvGs');b.disabled=true;$('#rvGe').textContent='Đang gửi…';
+      try{await gpost(sl,{op:'guess',v})}catch(e){toast(e.message)}b.disabled=false};$('#rvGs').onclick=go;g.onkeydown=e=>{if(e.key==='Enter')go()}}
+    const k=sl.id+S.session.shown;if(sl.rank&&!rvDone[k]){rvDone[k]=1;H.fanfare();H.confetti()}}};
+
+/* đếm ngược 3-2-1 của cuộc đua trên điện thoại */
+setInterval(()=>{const sl=S&&S.slide;if(!sl||sl.type!=='race'||sl.phase!=='go')return;const cd=$('#rcCd');if(!cd)return;
+  const left=sl.startAt-srv(),t=left>0?String(Math.min(3,Math.ceil(left/1000))):left>-700?'GO!':'';
+  cd.hidden=!t;if(cd.textContent!==t){cd.textContent=t;if(t){H.beep(t==='GO!'?1000:660,.1,.12);cd.classList.remove('lh-pop');void cd.offsetWidth;cd.classList.add('lh-pop')}}},100);
 
 setInterval(()=>{if(!S||!S.slide)return;const sl=S.slide;
   if((sl.type==='quiz'||sl.type==='tf')&&!sl.reveal&&!sl.mine&&!pending(sl.id)){const bar=document.querySelector('#qt i');if(!bar)return;const left=shownAt(qkey(sl))+sl.limit-Date.now();
     bar.style.width=Math.max(0,left/sl.limit*100)+'%';$('#qt').classList.toggle('low',left<5000);if(left<=0)answer(sl.id,-1,sl.limit)}
-  if(sl.type==='wheel'&&sl.wheel)refresh()},250);
+},250);
 token?start():(conn=H.connect('/events',onState,on=>{online=on}),joinView());
 })();
 </script>

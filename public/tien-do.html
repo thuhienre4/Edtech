@@ -25,10 +25,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 input[type=search]{padding:9px 12px;border-radius:10px;border:1px solid var(--line);min-width:220px;font-size:14px}
 .empty{text-align:center;padding:40px 20px}
 .spark{display:inline-flex;gap:2px;align-items:flex-end;height:22px;vertical-align:middle}.spark i{width:6px;border-radius:2px;background:var(--pri)}.spark i.s{background:var(--warn)}
+.lhslot{display:inline-flex}.lhslot .lhlang{--lhlang-on:var(--night,#1B2A4A)}
 </style>
 </head>
 <body>
-<div class="top"><b>Tiến độ học sinh</b><span class="small" style="opacity:.8">Theo dõi qua các buổi học trên lớp và bài tự học</span><span class="sp"></span>
+<div class="top"><b>Tiến độ học sinh</b><span class="small" style="opacity:.8">Theo dõi qua các buổi học trên lớp và bài tự học</span><span class="sp"></span><span class="lhslot"></span>
   <a class="cb" href="/gv">← Màn hình giáo viên</a>
   <label class="cb">Nhập file kết quả tự học<input type="file" id="imp" accept=".json,application/json" multiple hidden></label>
   <a class="cb pri" id="csv" href="/api/progress.csv">Xuất Excel</a></div>
@@ -40,14 +41,15 @@ input[type=search]{padding:9px 12px;border-radius:10px;border:1px solid var(--li
     <p class="small muted">Sắp xếp: em có tỉ lệ đúng thấp nhất lên đầu để thầy cô ưu tiên hỗ trợ. Học sinh được nhận theo họ tên, nên các em cần nhập tên giống nhau ở mọi buổi.</p></div>
   <div class="card"><h2>Theo bài học</h2><div id="lessons"></div></div>
 </div>
+<script src="/i18n.js"></script><script src="/i18n-en.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let pin='';try{pin=sessionStorage.getItem('lhc-pin')||''}catch(e){}
-const pq=()=>pin?'pin='+encodeURIComponent(pin):'';
+const pin='';               // máy khác đã đăng nhập ở màn giáo viên (cookie); trên laptop không cần PIN
+const pq=()=>'';
 $('#csv').href='/api/progress.csv?'+pq();
 const pill=v=>v==null?'<span class="pill none">—</span>':`<span class="pill ${v>=80?'good':v>=50?'mid':'low'}">${v}%</span>`;
-const when=t=>t?new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+const when=t=>t?new Date(t).toLocaleString((window.LH_I18N?LH_I18N.locale:'vi-VN'),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
 let D=null;
 async function load(){const r=await fetch('/api/progress?'+pq(),{cache:'no-store'});if(r.status===403){location.href='/gv';return}D=await r.json();render()}
 function render(){const st=D.students,acc=st.filter(s=>s.accuracy!=null);
@@ -58,7 +60,7 @@ function render(){const st=D.students,acc=st.filter(s=>s.accuracy!=null);
   $('#students').innerHTML=!st.length?'<div class="empty"><h3>Chưa có dữ liệu</h3><p class="muted">Tiến độ được ghi khi thầy cô bấm “Kết thúc buổi học” hoặc “Sao chép bảng kết quả”, và khi học sinh gửi bài tự học.</p></div>'
     :`<table><thead><tr><th>Họ và tên</th><th>Tỉ lệ đúng</th><th>Tham gia trả lời</th><th>Buổi trên lớp</th><th>Bài tự học</th><th>Tổng điểm</th><th>Gần nhất</th><th>Các lần học</th><th>Câu hay sai</th></tr></thead><tbody>
     ${list.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${pill(s.accuracy)}</td><td>${pill(s.participation)}</td><td class="n">${s.classes}</td><td class="n">${s.self||'<span class="pill low">0</span>'}</td>
-      <td class="n">${s.pts.toLocaleString('vi-VN')}</td><td class="small">${when(s.last)}</td>
+      <td class="n">${s.pts.toLocaleString((window.LH_I18N?LH_I18N.locale:'vi-VN'))}</td><td class="small">${when(s.last)}</td>
       <td><span class="spark" title="Xanh: trên lớp · Cam: tự học">${s.history.map(h=>`<i class="${h.kind==='self'?'s':''}" style="height:${h.scored?Math.max(3,Math.round(h.correct/h.scored*22)):3}px" title="${esc(h.lesson)}: ${h.correct}/${h.scored}"></i>`).join('')}</span></td>
       <td class="small">${s.weak.map(w=>`${esc(w.title)} <span class="muted">×${w.n}</span>`).join('<br>')||'<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`;
   $('#lessons').innerHTML=!D.lessons.length?'<p class="muted">Chưa có bài nào được ghi.</p>':`<table><thead><tr><th>Bài học</th><th>Hình thức</th><th>Số lần</th><th>Lượt học sinh</th><th>Tỉ lệ đúng</th><th>Câu nhiều em sai nhất</th></tr></thead><tbody>

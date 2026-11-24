@@ -1,0 +1,175 @@
+{
+ "format": "lophoc-1",
+ "id": "mautrong03",
+ "title": "✏️ Mẫu trống 3 · Đua tên lửa + Đố vui (3 Đúng/Sai, 3 trắc nghiệm)",
+ "author": "✏️ Tên thầy cô",
+ "subject": "✏️ Môn / lớp",
+ "updated": 1795500000000,
+ "slides": [
+  {
+   "id": "mautrong03-01",
+   "type": "text",
+   "title": "✏️ Đua tên lửa và đố vui",
+   "text": "Chia đội, đua tên lửa\nĐúng hay sai?\nTrắc nghiệm nhanh",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Đây là BÀI MẪU TRỐNG. Sửa mọi chỗ có dấu ✏️ rồi bấm Lưu. Slide nào không dùng thì xoá. Có thể đổi tên bài ở ô tên bài phía trên.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "mautrong03-02",
+   "type": "race",
+   "title": "✏️ Tên cuộc đua (ví dụ: Đội nào về đích trước?)",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đội 1",
+    "Đội 2",
+    "Đội 3",
+    "Đội 4"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "✏️ Đặt tên 2–4 đội (tối đa 24 kí tự, ví dụ đặt theo chủ đề bài). Độ dài đường đua: 20 (ngắn) – 40 (vừa) – 60/100/150 (dài). Bấm Bắt đầu đua, sau lượt 1 có thể bấm Đua lại.",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "mautrong03-03",
+   "type": "tf",
+   "title": "✏️ Nhận định 1 (học sinh chọn Đúng hoặc Sai)",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "✏️ Viết một câu nhận định, rồi chọn đáp án Đúng hay Sai (mặc định đang là Đúng). Ghi lời giải thích vào đây.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "mautrong03-04",
+   "type": "tf",
+   "title": "✏️ Nhận định 2 (học sinh chọn Đúng hoặc Sai)",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "✏️ Viết một câu nhận định, rồi chọn đáp án Đúng hay Sai (mặc định đang là Đúng). Ghi lời giải thích vào đây.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "mautrong03-05",
+   "type": "tf",
+   "title": "✏️ Nhận định 3 (học sinh chọn Đúng hoặc Sai)",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "✏️ Viết một câu nhận định, rồi chọn đáp án Đúng hay Sai (mặc định đang là Đúng). Ghi lời giải thích vào đây.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "mautrong03-06",
+   "type": "quiz",
+   "title": "✏️ Câu hỏi trắc nghiệm 1",
+   "text": "",
+   "image": "",
+   "opts": [
+    "✏️ Phương án A",
+    "✏️ Phương án B",
+    "✏️ Phương án C",
+    "✏️ Phương án D"
+   ],
+   "ans": 0,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "✏️ Sửa câu hỏi và 4 phương án, rồi chọn đáp án đúng (mặc định đang là A). Có thể bớt còn 2–3 phương án. Ghi chú này dùng để ghi lời giải thích khi công bố đáp án.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "mautrong03-07",
+   "type": "quiz",
+   "title": "✏️ Câu hỏi trắc nghiệm 2",
+   "text": "",
+   "image": "",
+   "opts": [
+    "✏️ Phương án A",
+    "✏️ Phương án B",
+    "✏️ Phương án C",
+    "✏️ Phương án D"
+   ],
+   "ans": 0,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "✏️ Sửa câu hỏi và 4 phương án, rồi chọn đáp án đúng (mặc định đang là A). Có thể bớt còn 2–3 phương án. Ghi chú này dùng để ghi lời giải thích khi công bố đáp án.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "mautrong03-08",
+   "type": "quiz",
+   "title": "✏️ Câu hỏi trắc nghiệm 3",
+   "text": "",
+   "image": "",
+   "opts": [
+    "✏️ Phương án A",
+    "✏️ Phương án B",
+    "✏️ Phương án C",
+    "✏️ Phương án D"
+   ],
+   "ans": 0,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "✏️ Sửa câu hỏi và 4 phương án, rồi chọn đáp án đúng (mặc định đang là A). Có thể bớt còn 2–3 phương án. Ghi chú này dùng để ghi lời giải thích khi công bố đáp án.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

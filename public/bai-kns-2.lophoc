@@ -1,0 +1,281 @@
+{
+ "format": "lophoc-1",
+ "id": "kns02",
+ "title": "KNS 2 · An toàn quanh em: giao thông, cháy nổ, đuối nước",
+ "author": "Lớp học chung",
+ "subject": "Kỹ năng sống · Khởi động",
+ "updated": 1795400001000,
+ "slides": [
+  {
+   "id": "kns2-01",
+   "type": "text",
+   "title": "An toàn quanh em",
+   "text": "Em đến trường bằng gì?\nĐua tên lửa: 4 đội an toàn\nĐúng hay sai về an toàn\nXử lí tình huống: điện, cháy, đuối nước\nLật ô bí mật: những con số cứu mạng\nVòng quay thử thách",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Bài mẫu khởi động về phòng tránh tai nạn thương tích. Nhấn mạnh: việc đầu tiên luôn là giữ an toàn cho chính mình, rồi gọi người lớn và số khẩn cấp.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns2-02",
+   "type": "poll",
+   "title": "Em thường đến trường bằng cách nào?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "🚶 Đi bộ",
+    "🚲 Xe đạp / xe đạp điện",
+    "🛵 Người thân chở xe máy",
+    "🚌 Xe buýt / ô tô"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Từ kết quả, hỏi nhanh: \"Nhóm của em cần nhớ điều gì nhất?\" (đi bộ: vỉa hè, vạch kẻ đường; xe đạp điện, xe máy: mũ bảo hiểm cài quai; xe buýt: lên xuống khi xe dừng hẳn).",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns2-03",
+   "type": "race",
+   "title": "Đua tên lửa: đội nào về đích an toàn?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Mũ bảo hiểm",
+    "Đèn xanh",
+    "Lối thoát hiểm",
+    "Phao cứu sinh"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Đội thắng nói 1 câu nhắc an toàn gắn với tên đội.",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns2-04",
+   "type": "tf",
+   "title": "Đi xe máy quãng đường ngắn trong xóm thì không cần đội mũ bảo hiểm.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Tai nạn có thể xảy ra ở bất cứ đâu, kể cả đường gần nhà. Đội mũ đạt chuẩn, cài quai vừa khít dưới cằm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns2-05",
+   "type": "tf",
+   "title": "Thấy bạn bị đuối nước, dù không biết bơi em cũng nên nhảy xuống kéo bạn lên ngay.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Hô to gọi người lớn; đứng trên bờ đưa sào, gậy, dây hoặc ném vật nổi (can nhựa, phao, chai rỗng). Không nhảy xuống khi không biết bơi cứu người.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns2-06",
+   "type": "quiz",
+   "title": "Ổ điện trong phòng bốc khói, có tia lửa. Việc ĐẦU TIÊN em làm là gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Dội nước vào ổ điện",
+    "Rút phích cắm bằng tay",
+    "Ngắt cầu dao / aptomat, gọi người lớn",
+    "Mở cửa sổ cho bay hết khói"
+   ],
+   "ans": 2,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Không dùng nước dập lửa do điện. Ngắt nguồn điện trước, tránh xa, gọi người lớn; cháy lan thì gọi 114.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns2-07",
+   "type": "quiz",
+   "title": "Hành lang đầy khói khi có cháy. Em di chuyển thế nào?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Chạy thật nhanh, đứng thẳng người",
+    "Cúi thấp, che mũi miệng bằng khăn ướt, đi theo lối thoát hiểm",
+    "Quay lại phòng lấy đồ quý",
+    "Trốn vào nhà vệ sinh"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Khói bốc lên cao, sát sàn ít khói hơn. Đã thoát ra thì không quay lại lấy đồ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns2-08",
+   "type": "react",
+   "title": "Phản xạ nhanh: sẵn sàng khi có tín hiệu!",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Liên hệ: chuông báo cháy, còi báo động, đèn tín hiệu… cần nghe và phản ứng nhanh nhưng đúng cách, không chen lấn.",
+   "mode": "",
+   "goal": 5,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns2-09",
+   "type": "reveal",
+   "title": "Những con số và quy tắc cứu mạng",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Gọi công an khi cần giúp đỡ: số mấy?",
+     "113"
+    ],
+    [
+     "Báo cháy, cứu nạn cứu hộ: số mấy?",
+     "114"
+    ],
+    [
+     "Cấp cứu y tế: số mấy?",
+     "115"
+    ],
+    [
+     "Tổng đài quốc gia bảo vệ trẻ em: số mấy?",
+     "111"
+    ],
+    [
+     "Qua đường nơi không có đèn tín hiệu, em cần làm gì trước?",
+     "Quan sát hai phía, đi trên vạch kẻ đường nếu có"
+    ],
+    [
+     "Bị bỏng nhẹ, việc đầu tiên nên làm là gì?",
+     "Xả nước mát sạch lên vết bỏng khoảng 20 phút"
+    ],
+    [
+     "Chảy máu cam: nên ngửa đầu ra sau hay hơi cúi về trước?",
+     "Hơi cúi về trước, bóp chặt cánh mũi"
+    ],
+    [
+     "Kể một chỗ có thể nguy hiểm trên đường em đến trường.",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "Các số 111, 113, 114, 115 gọi miễn phí. Ô 8 là câu thảo luận. Từ khoá: An toàn.",
+   "mode": "",
+   "goal": 0,
+   "word": "An toàn",
+   "drop": false
+  },
+  {
+   "id": "kns2-10",
+   "type": "wheel",
+   "title": "Ai nhận thử thách an toàn?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại cho đến khi hết lượt cả lớp. Bạn được gọi nhận thử thách ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "kns2-11",
+   "type": "wheel",
+   "title": "Vòng quay thử thách an toàn",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Đóng vai gọi 114: nói những thông tin gì?",
+    "Chỉ lối thoát hiểm gần lớp nhất",
+    "Cài quai mũ bảo hiểm đúng cách (làm mẫu)",
+    "Kể 3 vật ném được cho người đuối nước",
+    "Nêu 2 việc không làm khi trời mưa giông",
+    "Nhắc 1 quy tắc khi đi xe đạp",
+    "Miễn thử thách + tràng pháo tay"
+   ],
+   "note": "Gọi 114 cần nói: địa chỉ cụ thể, cái gì đang cháy, có người mắc kẹt không, số điện thoại của mình. Mưa giông: không trú dưới cây to, cột điện; không đứng nơi trống trải.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true
+  },
+  {
+   "id": "kns2-12",
+   "type": "cloud",
+   "title": "Một quy tắc an toàn em sẽ nhắc người thân tối nay? (vài từ)",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  }
+ ]
+}

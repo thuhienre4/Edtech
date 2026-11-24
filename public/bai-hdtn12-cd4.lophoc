@@ -1,0 +1,366 @@
+{
+ "format": "lophoc-1",
+ "id": "hdtn12cd4",
+ "title": "HĐTN 12 · Chủ đề 4: Trách nhiệm với gia đình",
+ "author": "HĐTN, HN 12 – Kết nối tri thức",
+ "subject": "HĐTN, HN 12 · Chủ đề 4 · 4 tiết",
+ "updated": 1795392000000,
+ "slides": [
+  {
+   "id": "hdtn12cd4-01",
+   "type": "text",
+   "title": "Trách nhiệm với gia đình",
+   "text": "HĐTN, HN 12 · Kết nối tri thức · Chủ đề 4\nMục tiêu 1: chủ động tham gia giải quyết những vấn đề nảy sinh trong gia đình\nMục tiêu 2: thể hiện vai trò, trách nhiệm trong tổ chức cuộc sống gia đình; thấy được giá trị của gia đình\nMục tiêu 3: phân tích ảnh hưởng của thu nhập, chi tiêu, lối sống đến chi phí sinh hoạt\nMục tiêu 4: thể hiện sự chăm sóc chu đáo đến các thành viên trong gia đình",
+   "note": "Lộ trình: Tiết 1 HĐ1–2 · Tiết 2 HĐ3–4 · Tiết 3 HĐ5–7 · Tiết 4 HĐ8 + Rung chuông vàng. Mô phỏng ngân sách gia đình có trong công cụ “HĐTN 12 · Chủ đề 4” ở mục Công cụ offline."
+  },
+  {
+   "id": "hdtn12cd4-02",
+   "type": "poll",
+   "title": "Check in: em thuộc tổ nào?",
+   "opts": [
+    "Tổ 1",
+    "Tổ 2",
+    "Tổ 3",
+    "Tổ 4"
+   ],
+   "note": "⏱ 1 phút."
+  },
+  {
+   "id": "hdtn12cd4-03",
+   "type": "cloud",
+   "title": "Khởi động – Ai hiểu nhà mình nhất? Món ăn bố/mẹ em thích nhất là gì?",
+   "note": "⏱ 5 phút. Hỏi thêm: hoá đơn tiền điện nhà em tháng trước khoảng bao nhiêu? Việc nhà nào bố/mẹ làm vất vả nhất? Bố/mẹ đang lo lắng điều gì nhất? Suy ngẫm: mình hiểu gia đình đến đâu?"
+  },
+  {
+   "id": "hdtn12cd4-04",
+   "type": "wheel",
+   "title": "Ai trả lời câu hỏi “Ai hiểu nhà mình nhất?”",
+   "note": "Quay 2–3 bạn mỗi câu."
+  },
+  {
+   "id": "hdtn12cd4-05",
+   "type": "text",
+   "title": "Tiết 1 · Hoạt động 1: Vấn đề nảy sinh – Em chủ động thế nào?",
+   "text": "Vấn đề 1 · Kinh tế khó khăn: bố hoặc mẹ bị giảm thu nhập, mất việc.\nVấn đề 2 · Người thân ốm đau: ông/bà hoặc bố/mẹ bị ốm, cần chăm sóc.\nVấn đề 3 · Bất đồng giữa các thành viên: bố mẹ có mâu thuẫn; anh chị em hay cãi nhau.\nVấn đề 4 · Khác biệt thế hệ: ông bà và cha mẹ khác quan điểm về nuôi dạy, chi tiêu.\nNhóm 4–6 HS · 10′ thảo luận + 5′ báo cáo · mỗi vấn đề ít nhất 3 việc làm cụ thể",
+   "note": "Gợi ý: 1 – động viên bố mẹ, cắt giảm chi tiêu cá nhân, nhận thêm việc nhà. 2 – hỏi han, nhắc uống thuốc, nấu ăn, đưa đi khám. 3 – giữ bình tĩnh, không bênh một phía, làm cầu nối. 4 – lắng nghe cả hai phía, tôn trọng người lớn tuổi, đề xuất giải pháp dung hoà."
+  },
+  {
+   "id": "hdtn12cd4-06",
+   "type": "order",
+   "title": "4 bước chủ động giải quyết vấn đề gia đình",
+   "items": [
+    "Tìm hiểu: vấn đề là gì, nguyên nhân, ai bị ảnh hưởng",
+    "Chia sẻ: lắng nghe, nói ra suy nghĩ đúng lúc, đúng cách",
+    "Đề xuất: đưa ra giải pháp, bàn bạc cùng cả nhà",
+    "Hành động: làm phần việc của mình và theo dõi kết quả"
+   ],
+   "note": "Chủ động không có nghĩa là tự quyết thay người lớn – mà là tham gia có trách nhiệm theo khả năng của mình."
+  },
+  {
+   "id": "hdtn12cd4-07",
+   "type": "cloud",
+   "title": "Hoạt động 2: Một việc em có thể làm thêm để tổ chức cuộc sống gia đình?",
+   "note": "Gợi ý 6 vai trò: việc nhà · chi tiêu · chăm sóc · sắp xếp lịch sinh hoạt · gắn kết · bản thân học tốt, tự lập."
+  },
+  {
+   "id": "hdtn12cd4-08",
+   "type": "quiz",
+   "title": "Giá trị của gia đình: “Chỗ dựa tinh thần khi gặp khó khăn” là giá trị đối với…",
+   "opts": [
+    "Cá nhân",
+    "Xã hội"
+   ],
+   "ans": 0,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-09",
+   "type": "quiz",
+   "title": "“Tế bào của xã hội” là giá trị của gia đình đối với…",
+   "opts": [
+    "Cá nhân",
+    "Xã hội"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-10",
+   "type": "quiz",
+   "title": "“Hình thành nhân cách, lối sống” là giá trị của gia đình đối với…",
+   "opts": [
+    "Cá nhân",
+    "Xã hội"
+   ],
+   "ans": 0,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-11",
+   "type": "quiz",
+   "title": "“Giữ gìn, trao truyền truyền thống văn hoá” là giá trị của gia đình đối với…",
+   "opts": [
+    "Cá nhân",
+    "Xã hội"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-12",
+   "type": "quiz",
+   "title": "“Góp phần ổn định trật tự xã hội” là giá trị của gia đình đối với…",
+   "opts": [
+    "Cá nhân",
+    "Xã hội"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": "Đối với cá nhân: nuôi dưỡng, che chở; hình thành nhân cách; chỗ dựa tinh thần; nơi học kĩ năng sống đầu tiên; được yêu thương. Đối với xã hội: tế bào của xã hội; duy trì nòi giống, nguồn nhân lực; trao truyền văn hoá; phát triển kinh tế; ổn định trật tự xã hội.\nVề nhà: hỏi bố mẹ (nếu được phép) các khoản chi chính của gia đình; làm thêm 1 việc nhà chưa từng làm."
+  },
+  {
+   "id": "hdtn12cd4-13",
+   "type": "match",
+   "title": "Tiết 2 · Hoạt động 3: Ba yếu tố tác động đến chi phí sinh hoạt",
+   "pairs": [
+    [
+     "Thu nhập thực tế",
+     "Số tiền thực nhận sau khi trừ thuế, bảo hiểm…; giá tăng mà thu nhập không đổi thì sức mua giảm"
+    ],
+    [
+     "Quyết định chi tiêu",
+     "Chi theo kế hoạch giúp cân đối; mua sắm bốc đồng, vay tiêu dùng dễ thâm hụt"
+    ],
+    [
+     "Lối sống",
+     "Giản dị, tiết kiệm điện nước làm giảm chi phí; đua đòi, ăn ngoài nhiều làm chi phí tăng"
+    ]
+   ],
+   "note": "Ghi nhớ: chi phí sinh hoạt không chỉ phụ thuộc vào có bao nhiêu tiền mà còn vào cách mỗi thành viên chi tiêu và sống."
+  },
+  {
+   "id": "hdtn12cd4-14",
+   "type": "text",
+   "title": "Mô phỏng ngân sách gia đình (số liệu giả định)",
+   "text": "Gia đình 4 người, thu nhập thực tế 18.000.000 đ/tháng.\nThiết yếu: ăn uống 5,5 triệu · nhà ở, điện, nước, mạng 3 triệu · học tập 2 triệu · đi lại 1,2 triệu · y tế 0,8 triệu\nKhông thiết yếu: hiếu hỉ 1 triệu · mua sắm, giải trí 2 triệu · Tiết kiệm: 2,5 triệu\nKịch bản 1: thu nhập giảm 30% · Kịch bản 2: chi tiêu bốc đồng +4 triệu · Kịch bản 3: lối sống tiết kiệm",
+   "note": "Mở công cụ “HĐTN 12 · Chủ đề 4” (Công cụ offline) để chạy mô phỏng trực tiếp. Tổng chi gốc = 18 triệu (vừa cân đối)."
+  },
+  {
+   "id": "hdtn12cd4-15",
+   "type": "quiz",
+   "title": "Thu nhập giảm 30% (còn 12,6 triệu) trong khi chi tiêu giữ nguyên 18 triệu. Gia đình…",
+   "opts": [
+    "Vẫn cân đối",
+    "Thâm hụt 5,4 triệu",
+    "Dư 5,4 triệu",
+    "Thâm hụt 1,8 triệu"
+   ],
+   "ans": 1,
+   "time": 20,
+   "note": "18 − 12,6 = 5,4 triệu. Cần cắt khoản không thiết yếu, tạm giảm tiết kiệm, tìm thêm nguồn thu."
+  },
+  {
+   "id": "hdtn12cd4-16",
+   "type": "quiz",
+   "title": "Thu nhập giữ nguyên, nhưng chi thêm 4 triệu cho mua sắm, ăn ngoài. Đây là tác động của yếu tố nào?",
+   "opts": [
+    "Thu nhập thực tế",
+    "Quyết định chi tiêu",
+    "Giá cả",
+    "Số người trong gia đình"
+   ],
+   "ans": 1,
+   "time": 20,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-17",
+   "type": "text",
+   "title": "Tiết 2 · Hoạt động 4: Hộp quà bí mật – Chăm sóc chu đáo",
+   "text": "1 · Ông bà tuổi cao: sống cùng nhà, sức khoẻ yếu, hay quên uống thuốc.\n2 · Mẹ mệt mỏi: đi làm về muộn, trông rất mệt, việc nhà còn nhiều.\n3 · Bố áp lực công việc: dạo này ít nói, hay thở dài sau giờ làm.\n4 · Em nhỏ ôn thi: em trai lớp 9 sắp thi vào lớp 10, rất căng thẳng.\n5 · Người thân ở xa: anh trai đi làm xa, lâu rồi chưa về thăm nhà.\nChuẩn bị 5 phút · diễn 2 phút/nhóm",
+   "note": "Chăm sóc chu đáo là: để ý nhu cầu của từng người · hỏi han, lắng nghe · giúp bằng việc làm cụ thể · kiên trì mỗi ngày, không chỉ dịp đặc biệt.\nVề nhà: thực hiện 1 việc chăm sóc người thân; ước lượng các khoản chi của gia đình trong 1 tuần (chỉ dùng cho bản thân)."
+  },
+  {
+   "id": "hdtn12cd4-18",
+   "type": "text",
+   "title": "Tiết 3 · Hoạt động 5: Ghế nóng – Em sẽ làm gì?",
+   "text": "1 · Bố mất việc: cả nhà lo lắng về chi tiêu và học phí của em.\n2 · Bố mẹ mâu thuẫn: bố mẹ thường cãi nhau về chuyện tiền bạc.\n3 · Em nghiện game: em trai lớp 8 chơi game đến khuya, học sa sút.\n4 · Chọn nguyện vọng: em muốn học xa nhà, bố mẹ muốn em học gần để tiết kiệm.\n5 · Ông ốm nặng: đúng mùa em ôn thi tốt nghiệp.\nTrả lời theo 4 bước: tìm hiểu → chia sẻ → đề xuất → hành động",
+   "note": "⏱ 3 phút/bạn. Cả lớp đặt câu hỏi phản biện."
+  },
+  {
+   "id": "hdtn12cd4-19",
+   "type": "wheel",
+   "title": "Ai ngồi ghế nóng?",
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-20",
+   "type": "text",
+   "title": "Tiết 3 · Hoạt động 6: Tổ chức một hoạt động gia đình",
+   "text": "Bốc thăm: bữa cơm cuối tuần do em nấu chính · tổng vệ sinh đón Tết · mừng thọ ông bà · dã ngoại tiết kiệm · ngày giỗ · “Tuần không lãng phí điện nước” · sinh nhật bất ngờ cho mẹ · lịch phân công việc nhà một tuần\nKế hoạch gồm: mục đích · thời gian, địa điểm · phân công (ghi rõ phần việc của em) · chi phí dự kiến",
+   "note": "⏱ 12 phút. Hoàn thành khi: đủ 4 mục, phân công hợp lí, chi phí phù hợp với điều kiện gia đình."
+  },
+  {
+   "id": "hdtn12cd4-21",
+   "type": "text",
+   "title": "Tiết 3 · Hoạt động 7: Phân tích chi phí sinh hoạt trong gia đình em",
+   "text": "Chia các khoản chi: thiết yếu · không thiết yếu · tiết kiệm.\nKhoản nào lớn nhất? Do thu nhập, quyết định chi tiêu hay lối sống?\nĐề xuất 3 việc em làm được để giảm chi phí.\nChia sẻ nhận xét với bạn bên cạnh – không cần nêu số tiền.",
+   "note": "Gợi ý: tắt thiết bị khi không dùng · khoá vòi nước · ăn cơm nhà, lên thực đơn tuần · hạn chế mua theo trào lưu · mượn, trao đổi sách cũ · đi xe đạp, đi bộ · sửa chữa trước khi mua mới · cùng gia đình ghi chép chi tiêu."
+  },
+  {
+   "id": "hdtn12cd4-22",
+   "type": "cloud",
+   "title": "Một việc em làm được để giảm chi phí sinh hoạt? (vài từ)",
+   "note": "Về nhà: cùng gia đình thực hiện 1 đề xuất tiết kiệm; chọn 3 việc thể hiện trách nhiệm em sẽ cam kết làm trong 4 tuần tới."
+  },
+  {
+   "id": "hdtn12cd4-23",
+   "type": "text",
+   "title": "Tiết 4 · Hoạt động 8: Bản cam kết “Em – người con có trách nhiệm”",
+   "text": "Trong 4 tuần tới, em cam kết: 3 việc · tần suất (mấy lần/tuần) · người xác nhận\nVí dụ: nấu 1 bữa/tuần; hỏi han ông bà mỗi tối · nói chuyện với bố mẹ 15 phút/ngày · ghi chép chi tiêu cá nhân hằng tuần\nDán cam kết lên “Cây trách nhiệm” của lớp; báo cáo sau 4 tuần trong giờ Sinh hoạt lớp.",
+   "note": "⏱ 20 phút. 2–3 bạn chia sẻ trước kết quả việc chăm sóc và đề xuất tiết kiệm đã làm. Việc làm phải cụ thể, đo được, phù hợp lịch ôn thi tốt nghiệp."
+  },
+  {
+   "id": "hdtn12cd4-24",
+   "type": "cloud",
+   "title": "Một việc trong bản cam kết của em?",
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-25",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 1. Việc làm nào thể hiện sự chủ động tham gia giải quyết vấn đề trong gia đình?",
+   "opts": [
+    "Chờ bố mẹ tự giải quyết",
+    "Tìm hiểu nguyên nhân, cùng bàn bạc và làm phần việc của mình",
+    "Tự quyết định thay bố mẹ",
+    "Kể chuyện gia đình lên mạng xã hội"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-26",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 2. Thu nhập thực tế là:",
+   "opts": [
+    "Tổng số tiền ghi trong hợp đồng",
+    "Số tiền thực nhận sau khi trừ các khoản bắt buộc",
+    "Số tiền vay được",
+    "Số tiền tiết kiệm được"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-27",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 3. Khoản chi nào là thiết yếu?",
+   "opts": [
+    "Mua điện thoại đời mới",
+    "Đi du lịch nước ngoài",
+    "Tiền điện, nước sinh hoạt",
+    "Mua quần áo theo trào lưu"
+   ],
+   "ans": 2,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-28",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 4. Lối sống nào giúp giảm chi phí sinh hoạt?",
+   "opts": [
+    "Ăn ngoài thường xuyên",
+    "Đổi đồ dùng liên tục",
+    "Tiết kiệm điện nước, nấu ăn ở nhà",
+    "Mua sắm theo khuyến mãi"
+   ],
+   "ans": 2,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-29",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 5. Giá trị nào là giá trị của gia đình đối với xã hội?",
+   "opts": [
+    "Chỗ dựa tinh thần",
+    "Nơi được yêu thương",
+    "Tế bào của xã hội, duy trì nòi giống",
+    "Nơi nghỉ ngơi"
+   ],
+   "ans": 2,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-30",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 6. Bố mẹ mâu thuẫn, người con nên:",
+   "opts": [
+    "Bênh vực một bên",
+    "Bỏ ra ngoài cho yên",
+    "Bình tĩnh, chọn lúc phù hợp chia sẻ, làm cầu nối",
+    "Than phiền với bạn bè"
+   ],
+   "ans": 2,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-31",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 7. Chăm sóc chu đáo người thân là:",
+   "opts": [
+    "Chỉ tặng quà vào dịp lễ",
+    "Để ý nhu cầu, hỏi han, giúp đỡ bằng việc làm cụ thể hằng ngày",
+    "Đưa tiền cho người thân",
+    "Nhờ người khác chăm sóc"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-32",
+   "type": "quiz",
+   "title": "Rung chuông vàng · Câu 8. Gia đình gặp khó khăn kinh tế, học sinh lớp 12 nên:",
+   "opts": [
+    "Đòi mua sắm như cũ",
+    "Cắt giảm chi tiêu cá nhân, chia sẻ việc nhà, học tập tốt",
+    "Bỏ học đi làm ngay",
+    "Không quan tâm"
+   ],
+   "ans": 1,
+   "time": 15,
+   "note": ""
+  },
+  {
+   "id": "hdtn12cd4-33",
+   "type": "poll",
+   "title": "Tự đánh giá: em làm tốt nhất nội dung nào?",
+   "opts": [
+    "Chủ động giải quyết vấn đề gia đình",
+    "Thực hiện vai trò tổ chức cuộc sống gia đình",
+    "Góp phần cân đối chi phí sinh hoạt",
+    "Chăm sóc chu đáo các thành viên",
+    "Thực hiện cam kết trách nhiệm"
+   ],
+   "note": "Học sinh chấm 1–5 từng nội dung trong phiếu, viết 1 điều muốn làm tốt hơn cho gia đình, nộp GVCN."
+  },
+  {
+   "id": "hdtn12cd4-34",
+   "type": "text",
+   "title": "Trưởng thành không phải là rời xa gia đình, mà là biết gánh vác cùng gia đình.",
+   "text": "Nhiệm vụ tiếp nối: thực hiện bản cam kết 4 tuần và báo cáo trong giờ Sinh hoạt lớp.",
+   "note": "Mở Bảng xếp hạng (phím B) để tuyên dương."
+  }
+ ]
+}

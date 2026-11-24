@@ -20,6 +20,9 @@ Một chương trình cho cả thầy cô và học sinh:
     BaiGiang\   kho bài giảng (file .lophoc)
     KetQua\     kết quả từng buổi học (file .csv mở bằng Excel) và tiến độ học sinh
     TuHoc\      bài tự học học sinh gửi về
+  Thư mục đi kèm:
+    CongCu\     công cụ offline (mục 5)
+    MauTrong\   bài mẫu trống để thầy cô tự điền câu hỏi (mục 6)
 
 
 2. DẠY TRÊN LỚP
@@ -41,8 +44,26 @@ Một chương trình cho cả thầy cô và học sinh:
   - Nếu điện thoại không vào được: bấm "Sửa lỗi kết nối" trên màn hình giáo viên và chọn
     Có / Yes khi Windows hỏi.
 
+  Ngôn ngữ: bấm VI / EN ở góc màn hình. Mỗi máy tự chọn (học sinh chọn trên điện thoại của mình,
+  bài tự học tải về cũng có nút này). Nội dung bài giảng thầy cô soạn giữ nguyên, không bị dịch.
+
   Mở màn hình giáo viên từ máy khác (ví dụ máy tính bảng): dùng địa chỉ học sinh + /gv,
   nhập mã PIN hiện trong cửa sổ đen.
+
+  Trò chơi khởi động (chèn vào bài như các slide khác, xem bài mẫu "Khởi động vui"):
+    - Vòng quay may mắn: quay tên học sinh (không lặp lại tới khi hết lớp) hoặc các ô thầy cô
+      tự nhập: câu hỏi, thử thách, phần thưởng, chia nhóm. Vòng quay chạy cùng lúc trên màn chiếu
+      và điện thoại; bạn được gọi thấy "Đến lượt bạn!".
+    - Đua tên lửa: lớp được chia đều 2–4 đội, điện thoại hiện màu đội. Bấm "Bắt đầu đua", đếm
+      3-2-1, cả lớp chạm liên tục để đẩy tên lửa. Đội đông hay ít người đều công bằng. Chương
+      trình chặn bấm tự động (tối đa 16 lần chạm mỗi giây).
+    - Phản xạ nhanh: màn hình đỏ, bất ngờ chuyển xanh, ai chạm nhanh nhất thắng. Thời gian đo
+      ngay trên điện thoại nên mạng chậm không bị thiệt; chạm khi còn đỏ bị loại lượt đó.
+    - Lật ô bí mật: mỗi ô một câu hỏi, đúng thì lật ô để lộ dần ảnh hoặc từ khoá. Học sinh đoán
+      từ khoá trên điện thoại (3 lượt, không phân biệt dấu); ai đoán sớm được nhiều điểm hơn.
+      Ảnh bí mật không gửi xuống điện thoại trước khi công bố.
+    Enter = bắt đầu / quay / lật ô. Điểm trò chơi cộng ngay vào bảng xếp hạng và file kết quả.
+    Trò chơi chỉ chơi trên lớp, không có trong bài tự học.
 
 
 3. CHO HỌC SINH TỰ HỌC Ở NHÀ (không cần mạng)
@@ -70,7 +91,8 @@ Một chương trình cho cả thầy cô và học sinh:
 
 5. CÔNG CỤ OFFLINE
 ------------------
-  Quiz lớp học, Slide "Làm chủ 24h", Quản lý 24h học viên, Đồng hồ lớp / Zoom:
+  Quiz lớp học, Slide "Làm chủ 24h", Quản lý 24h học viên, Đồng hồ lớp / Zoom,
+  bài giảng HĐTN 10 Chủ đề 4 và HĐTN 12 Chủ đề 4 (slide tương tác 4 tiết):
     - Mở trong chương trình: thư viện bài giảng → thẻ "Công cụ offline".
     - Hoặc mở thẳng file trong thư mục CongCu bằng trình duyệt, không cần chạy chương trình.
 
@@ -78,5 +100,38 @@ Một chương trình cho cả thầy cô và học sinh:
 6. SOẠN BÀI VÀ CHIA SẺ
 ----------------------
   Giống bản trước: "+ Soạn bài mới", thêm ảnh slide xuất từ PowerPoint (File → Export → PNG →
-  All Slides), chèn 9 loại slide/trò chơi. "Xuất file" để gửi bài .lophoc cho đồng nghiệp,
+  All Slides), chèn 12 loại slide/trò chơi. "Xuất file" để gửi bài .lophoc cho đồng nghiệp,
   "Nhập file bài giảng" để nhận bài. Các file .lophoc của bản cũ dùng được ngay: chép vào BaiGiang.
+
+  Bài mẫu trống (thư mục MauTrong): khung bài có sẵn trò chơi, câu hỏi để trống ở chỗ có dấu ✏️.
+  Các mẫu không tự hiện trong Thư viện. Cách dùng:
+    1) Bấm "Nhập file bài giảng", chọn một hoặc nhiều file trong MauTrong.
+    2) Bấm Sửa trên thẻ bài vừa nhập, thay các chỗ ✏️, chọn đáp án đúng, bấm Lưu.
+    3) Nhập lại cùng một mẫu bao nhiêu lần cũng được, mỗi lần ra một bài mới.
+  Có 6 mẫu: Khởi động 5 phút · Lật ô bí mật · Đua tên lửa + Đố vui · Vòng quay thử thách ·
+  Xử lí tình huống · Đầy đủ mọi loại trò chơi. Xem thêm MauTrong\DOC-TRUOC.txt.
+
+
+7. LỚP ĐÔNG: BAO NHIÊU ĐIỆN THOẠI VÀO ĐƯỢC?
+-------------------------------------------
+  Chương trình chịu được cả lớp 50–60 máy; giới hạn thường nằm ở Wi-Fi.
+
+  a) Wi-Fi lớp do laptop phát: Windows mặc định chỉ cho 8 máy.
+     Màn hình giáo viên ghi "Nhận tối đa ... máy". Bấm "Cho phép tới 128 máy" (mức cao nhất
+     Windows cho), chọn Có / Yes khi Windows hỏi (làm một lần là xong). Wi-Fi lớp tắt rồi tự
+     bật lại sau vài giây.
+     Lưu ý: card Wi-Fi của laptop thường chỉ giữ ổn 20–30 máy dù đã mở 128; máy sau có thể
+     vào rất chậm hoặc rớt mạng. Lớp đông hơn, hoặc thấy chậm: dùng cách b.
+     Màn hình giáo viên hiện "x/y máy đang nối Wi-Fi lớp" (Windows tự đếm), cập nhật vài giây
+     một lần. Băng tần: "5 GHz" nhanh và ít nhiễu hơn nhưng vài điện thoại cũ không bắt được;
+     "2,4 GHz" mọi máy đều bắt được; "Tự động" để Windows chọn. Nếu laptop đang vào một Wi-Fi
+     khác, Windows có thể không cho phát 5 GHz và sẽ tự về Tự động (màn hình có báo).
+  b) Bộ phát Wi-Fi riêng (khuyên dùng cho lớp trên 30 em): bộ phát loại thường cũng nhận
+     30–60 máy. Cắm dây mạng từ bộ phát vào laptop nếu được, tắt "Wi-Fi lớp từ laptop".
+     Không cần Internet. Đặt bộ phát giữa lớp, cao hơn đầu học sinh.
+  c) Cách giảm số máy cần kết nối:
+       - Làm theo nhóm 2–3 em một điện thoại (nhập tên nhóm, ví dụ "Nhóm 3 - An, Bình").
+       - Các bạn không có điện thoại vẫn học theo màn chiếu; thầy cô gọi tên bằng Vòng quay.
+       - Cho học sinh tải "Bài tự học" từ hôm trước: phần xem lại không cần mạng trên lớp.
+  d) Ảnh slide càng nhẹ càng tốt: chương trình đã tự thu nhỏ ảnh khi soạn bài. Tránh dán
+     ảnh chụp màn hình rất lớn vào nhiều slide liên tiếp.

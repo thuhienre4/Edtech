@@ -64,7 +64,7 @@ function createCaptive(ip, onChange) {
 function shouldRedirect(host, pathname, knownHosts) {
   const h = String(host || '').toLowerCase().replace(/:\d+$/, '');
   if (!h || knownHosts.has(h) || h === NAME || /^\d+\.\d+\.\d+\.\d+$/.test(h) || h === 'localhost') return false;
-  return !/^\/(api|events|img|common\.js|qrkit\.js)/.test(pathname);
+  return !/^\/(api|events|img|common\.js|qrkit\.js|i18n)/.test(pathname);
 }
 
 module.exports = { createCaptive, answer, shouldRedirect, NAME };
