@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ổn Áp Quá · Ưu đãi ScrapeOps: 1.000 credit API miễn phí</title>
+  <meta name="description" content="Giới thiệu ScrapeOps, công cụ gom proxy cho cào dữ liệu web: 1.000 credit API miễn phí, 100 MB proxy dân cư miễn phí, không cần thẻ tín dụng.">
+  <meta name="theme-color" content="#14313f">
+  <style>
+    :root {
+      --ink: #14313f;
+      --muted: #5d7380;
+      --paper: #f5f7f2;
+      --card: #fffefb;
+      --accent: #f2b35e;
+      --accent-dark: #e39a3a;
+      --green: #187c68;
+      --line: #e3e9e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1040px, calc(100% - 36px)); margin: 0 auto; }
+    header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .01em; text-decoration: none; }
+    .logo-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--ink); color: var(--accent); font-size: 18px; }
+    .pill { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font-size: 12px; font-weight: 700; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center;
+      padding: clamp(28px, 5vw, 56px); border-radius: 26px;
+      background: linear-gradient(120deg, #14313f, #1d6a62); color: #fff;
+    }
+    .eyebrow { color: #bfe3d2; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 12px 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -.03em; }
+    h1 span { color: var(--accent); }
+    .lead { margin: 0 0 24px; color: #dcece6; font-size: 17px; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 12px;
+      background: var(--accent); color: var(--ink); font-weight: 800; text-decoration: none;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .cta:hover { transform: translateY(-2px); background: #ffd28a; }
+    .cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .cta-note { margin-top: 10px; color: #bcd8cf; font-size: 12px; }
+    .offer-box { padding: 22px; border: 1px solid rgba(255,255,255,.25); border-radius: 18px; background: rgba(255,255,255,.07); }
+    .offer { display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed rgba(255,255,255,.2); }
+    .offer:last-child { border-bottom: 0; }
+    .offer strong { min-width: 110px; color: var(--accent); font-size: 26px; line-height: 1; }
+    .offer span { color: #e7f2ee; font-size: 14px; }
+
+    section { margin: 44px 0; }
+    h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em; }
+    .sub { margin: 0 0 20px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .tag { display: inline-block; margin-bottom: 10px; padding: 3px 9px; border-radius: 99px; background: #e5f2e8; color: var(--green); font-size: 11px; font-weight: 800; }
+
+    ol.steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    ol.steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    ol.steps li::before { content: counter(s); display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 10px; background: var(--ink); color: var(--accent); font-weight: 800; }
+
+    details { padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    details + details { margin-top: 10px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin: 10px 0 0; color: var(--muted); }
+
+    .final { padding: 30px; border-radius: 20px; background: #fff4dc; text-align: center; }
+    .final .cta { background: var(--ink); color: #fff; }
+    .final .cta:hover { background: #1f4a5c; }
+
+    footer { padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="./"><span class="logo-mark" aria-hidden="true">Ổ</span>ỔN ÁP QUÁ</a>
+      <span class="pill">Công cụ hay · Ưu đãi thật</span>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <div class="eyebrow">Ưu đãi đang có · ScrapeOps</div>
+        <h1 id="title">Cào dữ liệu web<br><span>không lo bị chặn</span></h1>
+        <p class="lead">ScrapeOps gom nhiều nhà cung cấp proxy về một chỗ, tự chọn nhà cung cấp hợp nhất cho từng website và tự chuyển sang nhà khác khi một nhà bị lỗi. Dùng thử miễn phí, không cần thẻ tín dụng.</p>
+        <a class="cta" href="https://scrapeops.io/?fpr=thu-hien-58c182" target="_blank" rel="sponsored noopener">Nhận 1.000 credit miễn phí <span aria-hidden="true">→</span></a>
+        <div class="cta-note">Đây là liên kết giới thiệu. Bạn không phải trả thêm gì.</div>
+      </div>
+      <div class="offer-box" aria-label="Các ưu đãi miễn phí">
+        <div class="offer"><strong>1.000</strong><span>credit Web Scraping API miễn phí, không cần thẻ tín dụng</span></div>
+        <div class="offer"><strong>100 MB</strong><span>băng thông proxy dân cư (residential) miễn phí</span></div>
+        <div class="offer"><strong>Miễn phí</strong><span>API key cho Parser API và công cụ so sánh proxy</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="products">
+      <h2 id="products">ScrapeOps có gì?</h2>
+      <p class="sub">Hai sản phẩm chính và vài công cụ đi kèm, tóm tắt từ trang chủ scrapeops.io.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Sản phẩm chính</span>
+          <h3>Web Scraping API Aggregator</h3>
+          <p>Gửi một đường link, ScrapeOps lo phần hiển thị trang và vượt chống bot. Trả tiền theo mỗi lần lấy dữ liệu thành công.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Sản phẩm chính</span>
+          <h3>Residential Proxy Aggregator</h3>
+          <p>Proxy dân cư cho ai tự chạy trình duyệt hoặc HTTP client. Có xoay vòng hoặc giữ phiên, chọn quốc gia và thành phố. Trả theo GB.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Công cụ</span>
+          <h3>Theo dõi và lên lịch</h3>
+          <p>Bảng điều khiển theo dõi các tác vụ cào dữ liệu và lên lịch chạy trên máy chủ của bạn.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Công cụ</span>
+          <h3>Parser API</h3>
+          <p>Biến HTML thô thành JSON có cấu trúc, có sẵn bộ phân tích cho nhiều website phổ biến.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Beta</span>
+          <h3>AI Scraper Builder</h3>
+          <p>Tạo mã cào dữ liệu từ vài đường link mẫu, tự sửa khi website thay đổi giao diện.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Miễn phí</span>
+          <h3>Free Proxy Tester</h3>
+          <p>So sánh hơn 20 nhà cung cấp proxy trên website bạn cần, gửi báo cáo tỉ lệ thành công, độ trễ và chi phí.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">Nhận ưu đãi trong 3 bước</h2>
+      <p class="sub">Mất khoảng 2 phút.</p>
+      <ol class="steps">
+        <li><div><strong>Mở trang ScrapeOps</strong> qua <a href="https://scrapeops.io/?fpr=thu-hien-58c182" target="_blank" rel="sponsored noopener">liên kết ưu đãi này</a>.</div></li>
+        <li><div><strong>Bấm "Start free"</strong> và đăng ký tài khoản bằng email. Không cần thẻ tín dụng.</div></li>
+        <li><div><strong>Lấy API key</strong> trong bảng điều khiển và dùng 1.000 credit miễn phí ngay.</div></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Câu hỏi thường gặp</h2>
+      <p class="sub">&nbsp;</p>
+      <details>
+        <summary>Ưu đãi miễn phí có thật không?</summary>
+        <p>Có. Trang chủ ScrapeOps ghi rõ 1.000 credit API miễn phí, không cần thẻ tín dụng, và 100 MB băng thông proxy dân cư miễn phí. Cả hai sản phẩm đều có dùng thử.</p>
+      </details>
+      <details>
+        <summary>Sau khi hết miễn phí thì tính tiền thế nào?</summary>
+        <p>Web Scraping API tính theo mỗi lần lấy dữ liệu thành công, proxy dân cư tính theo GB. Bảng giá chi tiết xem tại trang của ScrapeOps.</p>
+      </details>
+      <details>
+        <summary>ScrapeOps phù hợp với ai?</summary>
+        <p>Lập trình viên, nhóm phân tích dữ liệu, người làm theo dõi giá hoặc nghiên cứu thị trường cần lấy dữ liệu công khai từ website mà không muốn tự quản lý hạ tầng proxy.</p>
+      </details>
+      <details>
+        <summary>Cào dữ liệu có hợp pháp không?</summary>
+        <p>Hãy chỉ lấy dữ liệu công khai, tôn trọng điều khoản sử dụng và tệp robots.txt của website, và không thu thập dữ liệu cá nhân trái phép.</p>
+      </details>
+    </section>
+
+    <section class="final" aria-labelledby="final">
+      <h2 id="final">Thử ScrapeOps miễn phí ngay hôm nay</h2>
+      <p class="sub">1.000 credit API · 100 MB proxy dân cư · không cần thẻ</p>
+      <a class="cta" href="https://scrapeops.io/?fpr=thu-hien-58c182" target="_blank" rel="sponsored noopener">Bắt đầu miễn phí <span aria-hidden="true">→</span></a>
+    </section>
+
+    <footer>
+      <p><strong>Công khai liên kết:</strong> Ổn Áp Quá là trang giới thiệu độc lập, không thuộc ScrapeOps. Các nút trên trang là liên kết giới thiệu (affiliate). Nếu bạn đăng ký qua liên kết này, chúng tôi có thể nhận hoa hồng mà bạn không phải trả thêm.</p>
+      <p>Thông tin ưu đãi lấy từ scrapeops.io ngày 02/12/2026 và có thể thay đổi. Vui lòng kiểm tra điều khoản mới nhất trên trang ScrapeOps.</p>
+      <p>© 2026 Ổn Áp Quá · onapqua.com</p>
+    </footer>
+  </div>
+</body>
+</html>
