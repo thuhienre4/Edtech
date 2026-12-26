@@ -21,6 +21,8 @@ const SAMPLES = [
   ['bai-hd8.lophoc', 'hd8-ren-luyen-pham-chat.lophoc'],
   ['bai-hdtn10-cd4.lophoc', 'hdtn10-chu-de-4-chu-dong-tu-tin.lophoc'],
   ['bai-hdtn11-cd4.lophoc', 'hdtn11-chu-de-4-ca-nha-cung-giai.lophoc'],
+  ['bai-hdtn11-cd4-tro-choi.lophoc', 'hdtn11-chu-de-4-dau-truong-gia-dinh.lophoc'],
+  ['bai-hdtn-ai-hoc-tap.lophoc', 'hdtn-thpt-dung-ai-thong-minh-trong-hoc-tap.lophoc'],
   ['bai-hdtn12-cd4.lophoc', 'hdtn12-chu-de-4-trach-nhiem-voi-gia-dinh.lophoc'],
   ['bai-khoi-dong.lophoc', 'khoi-dong-vui-5-tro-choi.lophoc'],
   ['bai-kns-1.lophoc', 'kns-1-khoi-dong-tong-hop.lophoc'],

@@ -87,12 +87,18 @@ function summary(dir) {
   };
 }
 
+/* Ô CSV/Excel an toàn: chữ bắt đầu bằng = + - @ (hoặc tab, xuống dòng) bị Excel hiểu là công thức,
+ * nên thêm dấu ' phía trước. Số thật (kể cả điểm âm, "+600") giữ nguyên. */
+const NUMERIC = /^[+-]?\d+(?:[.,]\d+)?$/;
+const excelSafe = x => { const t = String(x == null ? '' : x); return !NUMERIC.test(t) && /^[=+\-@\t\r]/.test(t) ? `'${t}` : t; };
+const csvCell = x => `"${excelSafe(x).replace(/"/g, '""')}"`;
+
 function summaryCSV(dir) {
   const s = summary(dir);
   const rows = [['Họ và tên', 'Buổi học trên lớp', 'Bài tự học', 'Tổng điểm', 'Tỉ lệ đúng %', 'Tham gia trả lời %', 'Lần học gần nhất', 'Câu hay sai']]
     .concat(s.students.map(p => [p.name, p.classes, p.self, p.pts, p.accuracy ?? '', p.participation ?? '', p.last ? new Date(p.last).toLocaleString('vi-VN') : '',
       p.weak.map(w => `${w.title} (${w.n})`).join('; ')]));
-  return '﻿' + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  return '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
 }
 
 /* ---------- bài tự học: một file HTML chạy offline trên điện thoại ---------- */
@@ -111,8 +117,32 @@ function selfStudyHTML(assets, lesson, sendTo) {
     .replace('/*__BAI_HOC__*/null', () => JSON.stringify(data).replace(/</g, '\\u003c'));
 }
 
-function routes({ DIRS, needPin, readBody, send, httpError, loadLesson, assets, slug, clean }) {
+/* Giới hạn gửi bài tự học: mỗi máy SUBMIT_MAX lần trong SUBMIT_WINDOW, cả lớp tối đa DAY_MAX file mỗi ngày,
+ * để một máy không làm đầy ổ đĩa laptop bằng hàng nghìn bài giả. */
+const SUBMIT_MAX = 20, SUBMIT_WINDOW = 10 * 60000, DAY_MAX = 2000;
+
+function routes({ DIRS, needPin, readBody, send, httpError, loadLesson, assets, slug, clean, isTeacher, teaching, ipOf, isLocal }) {
   const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
+  const recent = new Map();                 // IP → các lần gửi trong 10 phút gần nhất
+  const today = { day: '', n: 0 };
+  const dayOf = t => new Date(t).toDateString();
+  function countToday() {                   // đếm file TuHoc của hôm nay một lần, sau đó cộng dần
+    const d = dayOf(Date.now());
+    if (today.day === d) return today.n;
+    let n = 0;
+    try { for (const f of fs.readdirSync(DIRS.selfstudy)) { try { if (dayOf(fs.statSync(path.join(DIRS.selfstudy, f)).mtimeMs) === d) n++; } catch (e) { /* bỏ qua */ } } } catch (e) { /* chưa có thư mục */ }
+    Object.assign(today, { day: d, n });
+    return n;
+  }
+  function limitSubmit(req) {
+    const tooMany = () => Object.assign(httpError(429, 'Gửi quá nhiều lần. Thử lại sau ít phút.'), { extra: cors });
+    if (countToday() >= DAY_MAX) throw Object.assign(httpError(429, 'Hôm nay đã nhận đủ số bài tự học. Gửi lại vào ngày mai.'), { extra: cors });
+    if (isLocal && isLocal(req)) return;
+    const ip = ipOf ? ipOf(req) : '', t = Date.now(), list = (recent.get(ip) || []).filter(x => x > t - SUBMIT_WINDOW);
+    if (list.length >= SUBMIT_MAX) { recent.set(ip, list); throw tooMany(); }
+    recent.set(ip, list.concat(t));
+    if (recent.size > 5000) for (const [k, v] of recent) if (!v.some(x => x > t - SUBMIT_WINDOW)) recent.delete(k);
+  }
   function storeSubmission(b) {
     const sub = {
       name: clean(b.name, 60), lessonId: clean(b.lessonId, 40), lesson: clean(b.lesson, 150), finishedAt: Number(b.finishedAt) || Date.now(),
@@ -122,7 +152,9 @@ function routes({ DIRS, needPin, readBody, send, httpError, loadLesson, assets, 
     };
     if (sub.name.length < 2 || !sub.lessonId) throw httpError(400, 'Kết quả tự học thiếu họ tên hoặc bài học.');
     fs.mkdirSync(DIRS.selfstudy, { recursive: true });
-    fs.writeFileSync(path.join(DIRS.selfstudy, `${slug(sub.name)}_${slug(sub.lesson)}_${sub.finishedAt}.json`), JSON.stringify(sub, null, 1));
+    const file = path.join(DIRS.selfstudy, `${slug(sub.name)}_${slug(sub.lesson)}_${sub.finishedAt}.json`);
+    if (!fs.existsSync(file) && today.day === dayOf(Date.now())) today.n++;
+    fs.writeFileSync(file, JSON.stringify(sub, null, 1));
     return recordSelfStudy(DIRS.results, sub);
   }
   return {
@@ -131,10 +163,14 @@ function routes({ DIRS, needPin, readBody, send, httpError, loadLesson, assets, 
       needPin(req, q.get('pin'));
       send(res, 200, summaryCSV(DIRS.results), 'text/csv; charset=utf-8', { 'Content-Disposition': 'attachment; filename="tien-do-hoc-sinh.csv"' });
     },
-    /* Giáo viên tải bài tự học để gửi qua Zalo; học sinh trong lớp cũng tải được bài đang học (không cần PIN). */
+    /* Giáo viên tải bài tự học để gửi qua Zalo. Học sinh cũng tải được (không cần PIN), nhưng KHÔNG tải được bài
+     * đang dạy trên lớp: file tự học có sẵn đáp án, tải giữa giờ là biết trước đáp án câu sắp hỏi. */
     'GET /api/selfstudy': (req, res, q) => {
       const l = loadLesson(q.get('id'));
       if (!l) throw httpError(404, 'Không tìm thấy bài giảng.');
+      if (teaching && teaching() === l.id && !(isTeacher && isTeacher(req, q.get('pin') || ''))) {
+        throw httpError(409, 'Bài tự học sẽ tải được sau khi thầy cô kết thúc buổi học.');
+      }
       const host = req.headers.host || '';
       const sendTo = host && !/^localhost|^127\./.test(host) ? [`http://${host}/api/selfstudy/submit`] : [];
       send(res, 200, selfStudyHTML(assets, l, sendTo.concat(q.getAll('to'))), 'text/html; charset=utf-8',
@@ -142,6 +178,7 @@ function routes({ DIRS, needPin, readBody, send, httpError, loadLesson, assets, 
     },
     'OPTIONS /api/selfstudy/submit': (req, res) => { res.writeHead(204, cors); res.end(); },
     'POST /api/selfstudy/submit': async (req, res) => {
+      limitSubmit(req);                     // chặn trước khi đọc dữ liệu
       const b = await readBody(req, 256 * 1024);
       const added = storeSubmission(b);
       send(res, 200, { ok: true, added }, 'application/json; charset=utf-8', cors);
@@ -156,4 +193,4 @@ function routes({ DIRS, needPin, readBody, send, httpError, loadLesson, assets, 
   };
 }
 
-module.exports = { recordSession, recordSelfStudy, summary, summaryCSV, selfStudyHTML, routes, keyOf };
+module.exports = { recordSession, recordSelfStudy, summary, summaryCSV, selfStudyHTML, routes, keyOf, csvCell, excelSafe };

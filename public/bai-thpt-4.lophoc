@@ -3,21 +3,21 @@
  "id": "thpt04",
  "title": "THPT 4 · Dùng AI thông minh, trung thực trong học tập",
  "author": "Lớp học chung",
- "subject": "Kỹ năng sống · THPT",
- "updated": 1795600003000,
+ "subject": "Kỹ năng sống · THPT · 1–2 tiết",
+ "updated": 1795608000000,
  "slides": [
   {
    "id": "thpt4-01",
    "type": "text",
    "title": "Dùng AI thông minh, trung thực trong học tập",
-   "text": "Mục tiêu 1: hiểu AI làm được gì và hay sai ở đâu\nMục tiêu 2: dùng AI để học hiểu, không để làm thay\nMục tiêu 3: biết kiểm chứng thông tin AI đưa ra\nMục tiêu 4: bảo vệ dữ liệu cá nhân, giữ trung thực học thuật",
+   "text": "Mục tiêu 1: hiểu AI làm được gì và vì sao hay sai\nMục tiêu 2: dùng AI để học hiểu, không để làm thay\nMục tiêu 3: biết kiểm chứng và khai báo khi dùng AI\nMục tiêu 4: bảo vệ dữ liệu cá nhân, giữ trung thực học thuật\nAI là trợ lý. Em là tác giả.",
    "image": "",
    "opts": [],
    "ans": 0,
    "time": 0,
    "pairs": [],
    "items": [],
-   "note": "45 phút. Không cấm đoán; hướng tới dùng có trách nhiệm. Nếu có máy chiếu Internet, có thể minh hoạ trực tiếp một câu trả lời sai của chatbot.",
+   "note": "2 tiết (90 phút), 5 chặng: Khởi động · Hiểu AI · Đèn giao thông AI · Dùng AI thông minh · Vận dụng, cam kết.\nDạy 1 tiết (45 phút): bỏ Đua tên lửa, Phản xạ nhanh, 2 câu Đèn giao thông, Lật ô bí mật và vòng quay thử thách.\nKhông cấm đoán; hướng tới dùng có trách nhiệm. Nếu có máy chiếu Internet, có thể minh hoạ trực tiếp một câu trả lời sai của chatbot.",
    "mode": "",
    "goal": 0,
    "word": "",
@@ -46,6 +46,28 @@
    "drop": false
   },
   {
+   "id": "thpt4-16",
+   "type": "poll",
+   "title": "Bốn góc lớp (đầu giờ) · “Dùng AI làm bài tập là gian lận.” Em nghĩ sao?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đồng ý",
+    "Không đồng ý",
+    "Tùy trường hợp",
+    "Chưa chắc"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 2 phút. Có thể cho HS đứng về 4 góc lớp theo lựa chọn, mời mỗi góc 1 em nói lí do. Cuối giờ hỏi lại câu này để xem cả lớp thay đổi suy nghĩ ra sao.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
    "id": "thpt4-03",
    "type": "race",
    "title": "Khởi động · Đua tên lửa công dân số",
@@ -64,6 +86,65 @@
    "note": "⏱ 3 phút.",
    "mode": "",
    "goal": 40,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-17",
+   "type": "quiz",
+   "title": "Khởi động · Đề “Kể về một thầy cô em nhớ nhất”. Đoạn nào do AI viết?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "A. “Thầy Hùng dạy Lý có thói quen gõ phấn ba cái trước khi giảng. Lần em bị 2 điểm, thầy chỉ đưa tờ nháp: ‘Sai ở đâu, tự tìm.’”",
+    "B. “Người thầy em nhớ nhất là người tận tâm, luôn truyền cảm hứng, dạy chúng em những bài học quý giá về cuộc sống.”"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Đoạn B: chung chung, không có chi tiết riêng. Nhưng AI cũng viết được như A nếu được yêu cầu, và công cụ “phát hiện AI” có thể đổ oan. Đoán thôi chưa đủ, trung thực mới là chìa khoá.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-18",
+   "type": "text",
+   "title": "Hiểu AI · AI không “biết”, AI đoán chữ tiếp theo",
+   "text": "“Món ăn sáng phổ biến ở Hà Nội là …” → phở (62%) · bánh mì (18%) · xôi (12%) …\nAI chọn chữ có khả năng xuất hiện cao, không tra cứu sự thật\nVì vậy câu trả lời trôi chảy chưa chắc đã đúng\nAI có thể bịa nguồn, sai mà vẫn tự tin, thiên vị theo dữ liệu",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 3 phút. Số phần trăm chỉ để minh hoạ. Hỏi lớp: “Nếu hỏi tác giả truyện ‘Chiếc lá cuối mùa’ (không có thật), AI sẽ đoán gì?”",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-19",
+   "type": "quiz",
+   "title": "Hiểu AI · Vì sao AI có thể “bịa” thông tin?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Vì AI cố tình nói dối",
+    "Vì AI đoán chữ có khả năng xuất hiện tiếp theo, không kiểm tra sự thật",
+    "Vì mọi thông tin trên Internet đều sai",
+    "Vì máy tính bị hỏng"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "AI không có ý định lừa, nhưng cũng không “biết” đúng sai. Hiện tượng này gọi là “ảo giác AI”.",
+   "mode": "",
+   "goal": 0,
    "word": "",
    "drop": false
   },
@@ -88,64 +169,39 @@
    "drop": false
   },
   {
-   "id": "thpt4-05",
+   "id": "thpt4-20",
    "type": "tf",
-   "title": "Chép nguyên văn bài AI viết rồi nộp như bài của mình là vi phạm trung thực học thuật.",
+   "title": "AI tóm tắt rất chi tiết truyện ngắn “Chiếc lá cuối mùa” của Nam Cao, chứng tỏ truyện đó có thật.",
    "text": "",
    "image": "",
    "opts": [
     "Đúng",
     "Sai"
    ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Không có truyện này. GV có thể trình diễn “Bắt lỗi AI”: hỏi chatbot câu có bẫy, cả lớp soi chi tiết bịa, rồi kiểm chứng bằng SGK, danh mục tác phẩm.\nChốt: câu trả lời của AI là bản nháp cần kiểm chứng, không phải sự thật.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-21",
+   "type": "react",
+   "title": "Phản xạ nhanh: đừng chạm khi còn đỏ!",
+   "text": "",
+   "image": "",
+   "opts": [],
    "ans": 0,
-   "time": 15,
+   "time": 0,
    "pairs": [],
    "items": [],
-   "note": "ĐÚNG. Giống như chép bài của người khác. Làm theo quy định của thầy cô về việc được dùng AI đến đâu, và ghi rõ khi có dùng.",
+   "note": "⏱ 2 phút. Chạm khi màn còn đỏ là bị loại lượt đó.\nChốt: “Với câu trả lời của AI cũng vậy: dừng một nhịp, đọc kĩ, kiểm chứng rồi mới dùng.”",
    "mode": "",
-   "goal": 0,
-   "word": "",
-   "drop": false
-  },
-  {
-   "id": "thpt4-06",
-   "type": "tf",
-   "title": "Có thể dán ảnh căn cước, điểm số, thông tin cá nhân của bạn bè vào chatbot mà không cần lo.",
-   "text": "",
-   "image": "",
-   "opts": [
-    "Đúng",
-    "Sai"
-   ],
-   "ans": 1,
-   "time": 15,
-   "pairs": [],
-   "items": [],
-   "note": "SAI. Dữ liệu nhập vào có thể được lưu lại. Không đưa thông tin cá nhân của mình và người khác vào công cụ AI.",
-   "mode": "",
-   "goal": 0,
-   "word": "",
-   "drop": false
-  },
-  {
-   "id": "thpt4-07",
-   "type": "quiz",
-   "title": "Khám phá · Cách dùng AI nào giúp em HỌC tốt hơn?",
-   "text": "",
-   "image": "",
-   "opts": [
-    "Chụp đề, chép đáp án AI đưa",
-    "Nhờ AI giải thích lại phần chưa hiểu, rồi tự làm bài và tự kiểm tra",
-    "Nhờ AI viết hộ cả bài văn",
-    "Dùng AI trong giờ kiểm tra"
-   ],
-   "ans": 1,
-   "time": 25,
-   "pairs": [],
-   "items": [],
-   "note": "AI tốt nhất khi là \"gia sư\": giải thích, gợi ý, ra câu hỏi luyện tập, nhận xét bài em đã tự làm.",
-   "mode": "",
-   "goal": 0,
+   "goal": 5,
    "word": "",
    "drop": false
   },
@@ -206,6 +262,262 @@
    "drop": false
   },
   {
+   "id": "thpt4-22",
+   "type": "text",
+   "title": "Đèn giao thông AI",
+   "text": "🟢 Xanh: NÊN, AI làm gia sư, em vẫn tự hiểu và tự làm\n🟡 Vàng: CÂN NHẮC, được nếu thầy cô cho phép, em kiểm chứng và khai báo\n🔴 Đỏ: KHÔNG, gian lận, vi phạm quy chế hoặc xâm phạm người khác",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Các slide sau: HS chọn màu đèn trên điện thoại. Nếu có thời gian, chia nhóm thảo luận trước rồi mới bấm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-23",
+   "type": "quiz",
+   "title": "Đèn gì? · Nhờ AI tạo 10 câu trắc nghiệm để tự ôn trước bài kiểm tra.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "🟢 Xanh: nên làm",
+    "🟡 Vàng: cân nhắc",
+    "🔴 Đỏ: không làm"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "XANH. Dùng AI để luyện tập, em vẫn là người trả lời. Nhớ đối chiếu đáp án với SGK.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-24",
+   "type": "quiz",
+   "title": "Đèn gì? · Dùng AI sửa ngữ pháp cho bài luận tiếng Anh em tự viết.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "🟢 Xanh: nên làm",
+    "🟡 Vàng: cân nhắc",
+    "🔴 Đỏ: không làm"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "VÀNG. Được nếu thầy cô cho phép, em hiểu lỗi mình sai và khai báo.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-25",
+   "type": "quiz",
+   "title": "Đèn gì? · Chụp đề, dùng AI tra đáp án trong giờ kiểm tra.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "🟢 Xanh: nên làm",
+    "🟡 Vàng: cân nhắc",
+    "🔴 Đỏ: không làm"
+   ],
+   "ans": 2,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐỎ. Vi phạm quy chế kiểm tra.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-26",
+   "type": "quiz",
+   "title": "Đèn gì? · Nhờ AI tìm số liệu cho bài nghiên cứu khoa học của nhóm.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "🟢 Xanh: nên làm",
+    "🟡 Vàng: cân nhắc",
+    "🔴 Đỏ: không làm"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "VÀNG. AI hay bịa số liệu: phải tìm tới nguồn gốc và ghi nguồn thật.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-27",
+   "type": "quiz",
+   "title": "Đèn gì? · Dán họ tên, số điện thoại, ảnh của bạn vào app AI để “tạo ảnh vui”.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "🟢 Xanh: nên làm",
+    "🟡 Vàng: cân nhắc",
+    "🔴 Đỏ: không làm"
+   ],
+   "ans": 2,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐỎ. Xâm phạm dữ liệu cá nhân, hình ảnh người khác.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-06",
+   "type": "tf",
+   "title": "Có thể dán ảnh căn cước, điểm số, thông tin cá nhân của bạn bè vào chatbot mà không cần lo.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Dữ liệu nhập vào có thể được lưu lại. Không đưa thông tin cá nhân của mình và người khác vào công cụ AI.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-05",
+   "type": "tf",
+   "title": "Chép nguyên văn bài AI viết rồi nộp như bài của mình là vi phạm trung thực học thuật.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐÚNG. Giống như chép bài của người khác. Làm theo quy định của thầy cô về việc được dùng AI đến đâu, và ghi rõ khi có dùng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-28",
+   "type": "text",
+   "title": "Ba câu hỏi trước khi bấm Enter",
+   "text": "1. Mình còn đang học không? (phần phải tự nghĩ vẫn do mình làm)\n2. Mình sẽ kiểm chứng kết quả chứ?\n3. Mình có dám khai báo với thầy cô không?\nCâu 1 hoặc câu 3 là “Không” → đèn đỏ · Câu 2 là “Không” → đèn vàng · Cả ba “Có” → đèn xanh",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 2 phút. Cho HS thử với một việc cụ thể ở slide sau.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-29",
+   "type": "quiz",
+   "title": "Áp dụng 3 câu hỏi · Em định nhờ AI “viết hộ đoạn mở bài văn nghị luận”. Đèn gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "🟢 Xanh: nên làm",
+    "🟡 Vàng: cân nhắc",
+    "🔴 Đỏ: không làm"
+   ],
+   "ans": 2,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "ĐỎ: câu 1 là “Không”, AI đang làm thay phần em cần tự học. Đổi cách hỏi: nhờ AI gợi ý vài hướng mở bài, giải thích vì sao hay, rồi em tự viết.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-07",
+   "type": "quiz",
+   "title": "Khám phá · Cách dùng AI nào giúp em HỌC tốt hơn?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Chụp đề, chép đáp án AI đưa",
+    "Nhờ AI giải thích lại phần chưa hiểu, rồi tự làm bài và tự kiểm tra",
+    "Nhờ AI viết hộ cả bài văn",
+    "Dùng AI trong giờ kiểm tra"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "AI tốt nhất khi là \"gia sư\": giải thích, gợi ý, ra câu hỏi luyện tập, nhận xét bài em đã tự làm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-30",
+   "type": "match",
+   "title": "Phòng thí nghiệm prompt · Ghép prompt “lười” với prompt “học”",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "“Giải giùm bài 5 trang 42.”",
+     "“Gợi ý bước đầu, đợi em làm rồi chỉ chỗ em sai.”"
+    ],
+    [
+     "“Tóm tắt bài 12 để mai kiểm tra.”",
+     "“Hỏi em 5 câu gợi ý theo trình tự thời gian.”"
+    ],
+    [
+     "“Viết đoạn văn 150 từ về môi trường.”",
+     "“Gợi ý 5 từ vựng và dàn ý để em tự viết.”"
+    ],
+    [
+     "“Làm slide về hệ tuần hoàn.”",
+     "“Gợi ý cấu trúc 5 phần để nhóm tự tìm nội dung.”"
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 3 phút. Công thức prompt học: Vai trò (gia sư…) + Em đang học gì + Xin gợi ý, không xin đáp án + Bước tự kiểm tra (bài tương tự, hỏi lại).\nNhóm đôi: mỗi nhóm viết lại 1 prompt lười của chính mình theo công thức, đọc to cho lớp chấm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
    "id": "thpt4-10",
    "type": "order",
    "title": "Luyện tập · Học một chủ đề mới cùng AI: sắp xếp đúng thứ tự",
@@ -223,6 +535,182 @@
     "Ghi rõ đã dùng AI ở đâu (nếu thầy cô yêu cầu)"
    ],
    "note": "⏱ 2 phút. Chốt: AI hỗ trợ, em là người học và chịu trách nhiệm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-31",
+   "type": "text",
+   "title": "Khai báo dùng AI: bốn dòng là đủ",
+   "text": "Công cụ: [tên công cụ AI]\nDùng ở phần: gợi ý dàn ý mục 2, sửa lỗi chính tả\nMục đích: tìm thêm ý, kiểm tra cách diễn đạt\nEm đã kiểm chứng, chỉnh sửa: đối chiếu số liệu với SGK, tự viết lại đoạn văn",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 3 phút. Mỗi em viết bản khai báo cho một bài tập gần đây (nếu đã từng dùng AI). Khai báo trung thực là thể hiện trách nhiệm; giấu giếm mới là gian lận.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-32",
+   "type": "tf",
+   "title": "Ghi rõ “em có dùng AI để gợi ý dàn ý” nghĩa là em tự thừa nhận gian lận.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. Khai báo đúng quy định là trung thực. Gian lận là dùng AI mà giấu, hoặc dùng ở phần thầy cô không cho phép.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-33",
+   "type": "reveal",
+   "title": "Lật ô bí mật: điều gì làm nên người dùng AI tốt?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "AI tạo thông tin sai nhưng nghe rất thuyết phục: gọi là gì?",
+     "Ảo giác AI"
+    ],
+    [
+     "Đối chiếu thông tin với nguồn độc lập, tin cậy gọi là gì?",
+     "Kiểm chứng"
+    ],
+    [
+     "Ghi rõ đã dùng AI ở phần nào, công cụ nào gọi là gì?",
+     "Khai báo"
+    ],
+    [
+     "Yêu cầu em viết cho AI gọi là gì?",
+     "Câu lệnh (prompt)"
+    ],
+    [
+     "Ảnh, giọng nói, họ tên, địa chỉ là loại thông tin gì?",
+     "Dữ liệu cá nhân"
+    ],
+    [
+     "Thảo luận: một lần em hoặc bạn bị AI “lừa”?",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 5 phút. Từ khoá: TRUNG THỰC. HS gõ đáp án trên điện thoại bất cứ lúc nào; ai đoán ra sớm được nhiều điểm.\nChốt: kiểm chứng, khai báo, bảo vệ dữ liệu đều quy về một chữ: trung thực.",
+   "mode": "",
+   "goal": 0,
+   "word": "Trung thực / Sự trung thực",
+   "drop": false
+  },
+  {
+   "id": "thpt4-34",
+   "type": "quiz",
+   "title": "Đóng vai A · Bạn thân nhắn: “Cho tớ xin bài AI viết của cậu, tớ sửa vài chữ rồi nộp.” Em làm gì?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Gửi luôn, bạn thân mà",
+    "Từ chối, rủ bạn cùng làm và dùng AI để gợi ý dàn ý",
+    "Lờ tin nhắn đi"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Nhóm 4–6 em bốc thăm tình huống A, B hoặc C: 3 phút chuẩn bị, 1 phút diễn, rồi cả lớp bình chọn.\nGửi luôn: tiếp tay gian lận, cả hai cùng chịu trách nhiệm. Lờ đi: tránh sai nhưng chưa giúp bạn. Từ chối và rủ cùng làm: trung thực mà vẫn giữ tình bạn.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-35",
+   "type": "quiz",
+   "title": "Đóng vai B · Bài thuyết trình nhóm có 2 trích dẫn do AI bịa. Mai là hạn nộp, nhóm trưởng bảo “kệ đi”.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Kệ, nộp cho kịp",
+    "Báo nhóm, tìm nguồn thật hoặc bỏ 2 trích dẫn, ghi rõ khai báo",
+    "Tự xoá mà không nói với ai"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Kệ: thông tin sai đến tay người nghe, cả nhóm mất uy tín. Tự xoá: đúng hướng nhưng nhóm cần biết để không lặp lại. Báo nhóm và sửa: kiểm chứng và trung thực.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-36",
+   "type": "quiz",
+   "title": "Đóng vai C · Một bạn dùng app AI ghép mặt bạn cùng lớp vào ảnh chế rồi gửi lên nhóm chat lớp.",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Thả “haha” cho vui",
+    "Không chia sẻ tiếp, nhắn riêng nhờ gỡ, báo GVCN nếu bạn bị tổn thương",
+    "Im lặng vì không phải chuyện của mình"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Thả “haha”: góp phần bắt nạt trên mạng. Im lặng: không làm hại thêm nhưng để bạn chịu một mình. Không chia sẻ, nhờ gỡ, báo GVCN: bảo vệ người bị hại, xử lý bình tĩnh.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-37",
+   "type": "match",
+   "title": "Hướng nghiệp · AI hỗ trợ việc gì, phần nào vẫn cần con người?",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Bác sĩ: AI đọc nhanh phim X-quang",
+     "Con người: thăm khám, quyết định điều trị, thấu cảm"
+    ],
+    [
+     "Nhà báo: AI gỡ băng phỏng vấn",
+     "Con người: kiểm chứng sự thật, đạo đức nghề"
+    ],
+    [
+     "Kĩ sư phần mềm: AI viết code mẫu",
+     "Con người: hiểu người dùng, chịu trách nhiệm sản phẩm"
+    ],
+    [
+     "Luật sư: AI tra cứu văn bản",
+     "Con người: lập luận trước toà, bảo vệ thân chủ"
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 3 phút. Kĩ năng không lỗi thời: tư duy phản biện · sáng tạo · giao tiếp · đạo đức nghề nghiệp · tự học.\nMỗi em viết lên giấy note nghề mơ ước theo hai cột: “AI hỗ trợ” và “Phần cần em”.",
    "mode": "",
    "goal": 0,
    "word": "",
@@ -261,7 +749,9 @@
     "Kể 1 nghề sẽ thay đổi vì AI và kĩ năng cần có",
     "Nêu 1 việc em sẽ không nhờ AI làm thay",
     "Đóng vai: góp ý cho bạn chép bài AI",
-    "Nêu 1 thông tin không bao giờ đưa vào chatbot"
+    "Nêu 1 thông tin không bao giờ đưa vào chatbot",
+    "Đọc to bản khai báo dùng AI của em",
+    "Áp dụng 3 câu hỏi cho việc “nhờ AI làm bài tập Toán về nhà”"
    ],
    "note": "⏱ 8 phút. Câu lệnh tốt gợi ý: \"Hãy giải thích từng bước, đừng cho đáp án cuối, hỏi lại tớ sau mỗi bước.\"",
    "mode": "items",
@@ -273,14 +763,14 @@
    "id": "thpt4-13",
    "type": "text",
    "title": "Ghi nhớ",
-   "text": "AI là gia sư, không phải người làm bài hộ\nLuôn kiểm chứng: AI có thể sai một cách rất tự tin\nKhông đưa dữ liệu cá nhân vào chatbot\nTrung thực: ghi rõ khi có dùng AI\nKĩ năng tự học, tư duy phản biện là thứ AI không thay em được",
+   "text": "AI là gia sư, không phải người làm bài hộ\nTrước khi bấm Enter: còn đang học? sẽ kiểm chứng? dám khai báo?\nLuôn kiểm chứng: AI có thể sai một cách rất tự tin\nKhông đưa dữ liệu cá nhân của mình và người khác vào chatbot\nTrung thực: khai báo khi có dùng AI\nKĩ năng tự học, tư duy phản biện là thứ AI không thay em được",
    "image": "",
    "opts": [],
    "ans": 0,
    "time": 0,
    "pairs": [],
    "items": [],
-   "note": "Giao việc: mỗi em thử nhờ AI giải thích một khái niệm khó, rồi kiểm chứng với SGK; ghi lại một chỗ AI đúng hoặc sai.",
+   "note": "Giao việc: Nhật ký dùng AI 7 ngày. Mỗi lần dùng ghi 5 cột: Em hỏi AI gì? · Màu đèn · Kiểm chứng thế nào? · Em tự làm được gì? · Có khai báo không?\nPhiếu ra cửa 3-2-1: 3 điều học được · 2 tình huống sẽ dùng AI khác đi · 1 câu hỏi còn băn khoăn.",
    "mode": "",
    "goal": 0,
    "word": "",
@@ -298,6 +788,28 @@
    "pairs": [],
    "items": [],
    "note": "⏱ 2 phút.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false
+  },
+  {
+   "id": "thpt4-38",
+   "type": "poll",
+   "title": "Bốn góc lớp (cuối giờ) · “Dùng AI làm bài tập là gian lận.” Giờ em nghĩ sao?",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đồng ý",
+    "Không đồng ý",
+    "Tùy trường hợp",
+    "Chưa chắc"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. So sánh với kết quả đầu giờ. Thường cột “Tùy trường hợp” sẽ tăng: dùng AI không phải lúc nào cũng là gian lận, quan trọng là dùng thế nào và có trung thực không.",
    "mode": "",
    "goal": 0,
    "word": "",

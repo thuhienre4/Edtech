@@ -144,7 +144,13 @@ function joinView(msg){$('#bar').hidden=true;mounted='';
     <div class="err" id="jerr">${esc(msg||'')}</div><button class="btn pri" id="jgo">Vào lớp</button></div>`;
   langCorner();const jn=$('#jn');if(!last)jn.focus();
   const go=()=>{const n=jn.value.trim();if(n.length<2){$('#jerr').textContent='Hãy nhập đầy đủ họ tên.';return}joinAs(n)};
-  $('#jgo').onclick=go;jn.onkeydown=e=>{if(e.key==='Enter')go()}}
+  $('#jgo').onclick=go;jn.onkeydown=e=>{if(e.key==='Enter')go()};hint()}
+/* Máy này vừa ở trong lớp nhưng mất phiên (tắt màn hình, Zalo / trình duyệt tải lại): mời vào lại bằng một nút. */
+async function hint(){if(token)return;let r;try{r=await H.post('/api/s',{type:'hint'},5000)}catch(e){return}
+  const h=r&&r.hint,card=main.querySelector('.card');if(!h||!card||!$('#jgo')||$('#jback'))return;
+  const box=document.createElement('div');box.style.cssText='margin:0 0 14px;padding:12px;border-radius:12px;background:#EAF6EE';
+  box.innerHTML=`<p style="margin:0 0 8px">${esc(`Bạn là ${h.name}? Bạn vừa bị thoát ra khỏi lớp.`)}</p><button class="btn pri" id="jre">${esc(`Vào lại: ${h.name}`)}</button>`;
+  card.insertBefore(box,card.querySelector('label'));$('#jre').onclick=()=>joinAs(h.name,{same:h.id})}
 /* Gửi yêu cầu vào lớp. extra: {same:id} = xác nhận vào lại đúng bạn cũ, {fresh:true} = là bạn khác trùng tên. */
 async function joinAs(n,extra){const btns=main.querySelectorAll('button');btns.forEach(b=>b.disabled=true);
   const err=m=>{const e=$('#jerr');if(e)e.textContent=m};
@@ -168,7 +174,12 @@ function askView(n,a){mounted='';const t=new Date(a.joined-(off||0)),hm=String(t
 function start(){if(conn)conn.close();conn=H.connect('/events?token='+encodeURIComponent(token),onState,on=>{if(on&&!online)flush();if(!on&&online)downSince=Date.now();online=on;$('#dot').classList.toggle('on',on);net()});flush()}
 
 function onState(st){off=st.now-Date.now();const prev=S;S=st;
-  if(!st.session){$('#bar').hidden=true;mounted='wait';main.innerHTML='<div class="card"><span class="eyebrow">Lớp học</span><h2>Chờ thầy cô mở lớp</h2><p class="muted">Màn hình tự vào lớp khi thầy cô bấm “Dạy bài này”.</p><div class="spin"></div></div>';langCorner();return}
+  // Buổi học vừa kết thúc: mời tải bài vừa học để tự học (lúc này máy chủ mới cho tải).
+  if(!st.session){$('#bar').hidden=true;mounted='wait';let lastL=null;try{lastL=JSON.parse(H.get('lhc-last')||'null')}catch(e){}
+    main.innerHTML='<div class="card"><span class="eyebrow">Lớp học</span><h2>Chờ thầy cô mở lớp</h2><p class="muted">Màn hình tự vào lớp khi thầy cô bấm “Dạy bài này”.</p><div class="spin"></div></div>'+
+      (lastL&&lastL.id?`<div class="card"><b>Học lại bài vừa học, không cần mạng</b><p class="small muted">${esc(lastL.title||'')}</p><button class="btn" id="selfDl">Tải bài này để tự học</button></div>`:'');
+    const dl=$('#selfDl');if(dl)dl.onclick=()=>selfStudy(lastL.id);langCorner();return}
+  if(st.me)H.put('lhc-last',JSON.stringify({id:st.session.lesson.id,title:st.session.lesson.title}));
   if(!st.me){if(token&&prev&&prev.me){toast('Thầy cô đã bắt đầu buổi học mới. Hãy vào lại.')}if(conn&&token){conn.close();conn=null;H.put('lhc-token',null);token=null;Q.list=[];saveQ()}if(mounted!=='join'){joinView();mounted='join'}if(!conn)conn=H.connect('/events',onState,()=>{});return}
   $('#bar').hidden=false;$('#nm').textContent=st.me.name;$('#pts').textContent=st.me.pts!=null?`${H.vn(st.me.pts)} điểm · #${st.me.rank}`:'';
   refresh()}
@@ -178,11 +189,16 @@ const V={};
 function refresh(){if(!S||!S.me)return;const sl=S.slide,key=sl?sl.id+':'+S.session.shown:'lobby';
   if(key!==mounted){mounted=key;main.innerHTML='<div id="sv" style="display:flex;flex-direction:column;gap:14px"></div>';window.scrollTo(0,0);V.k=null}
   const box=$('#sv');if(!box)return;
-  if(!sl){if(V.k!=='lobby'){V.k='lobby';box.innerHTML=`<div class="card"><span class="eyebrow">${esc(S.session.lesson.title)}</span><h2>Bạn đã vào lớp</h2><p>Chào <b>${esc(S.me.name)}</b>! Màn hình sẽ tự chuyển theo bài giảng của thầy cô.</p><p class="muted small">Lớp đang có ${S.session.present} bạn.</p></div><div class="card"><b>Học lại ở nhà, không cần mạng</b><p class="small muted">Tải bài này về điện thoại, mở bằng trình duyệt để xem lại slide và làm bài. Kết quả tự gửi cho thầy cô khi em vào lại Wi-Fi lớp.</p><a class="btn" href="/api/selfstudy?id=${encodeURIComponent(S.session.lesson.id)}" download style="text-align:center;text-decoration:none">Tải bài này để tự học</a></div><div class="card"><b>Phiếu học tập</b><p class="small muted">Phiếu tự lưu trên điện thoại, làm được cả khi mất mạng.</p><a class="btn" href="/cong-cu/phieu-hd8.html" style="display:block;text-align:center;text-decoration:none">Mở phiếu HĐ8</a></div>`}return}
+  if(!sl){if(V.k!=='lobby'){V.k='lobby';box.innerHTML=`<div class="card"><span class="eyebrow">${esc(S.session.lesson.title)}</span><h2>Bạn đã vào lớp</h2><p>Chào <b>${esc(S.me.name)}</b>! Màn hình sẽ tự chuyển theo bài giảng của thầy cô.</p><p class="muted small">Lớp đang có ${S.session.present} bạn.</p></div><div class="card"><b>Học lại ở nhà, không cần mạng</b><p class="small muted">Tải bài này về điện thoại, mở bằng trình duyệt để xem lại slide và làm bài. Kết quả tự gửi cho thầy cô khi em vào lại Wi-Fi lớp.</p><button class="btn" id="selfDl" aria-disabled="true" style="opacity:.55">Tải bài này để tự học</button><p class="small muted" style="margin:6px 0 0">Bài tự học sẽ tải được sau khi thầy cô kết thúc buổi học.</p></div><div class="card"><b>Phiếu học tập</b><p class="small muted">Phiếu tự lưu trên điện thoại, làm được cả khi mất mạng.</p><a class="btn" href="/cong-cu/phieu-hd8.html" style="display:block;text-align:center;text-decoration:none">Mở phiếu HĐ8</a></div>`;const dl=$('#selfDl');if(dl)dl.onclick=()=>selfStudy(S.session.lesson.id)}return}
   (V[sl.type]||V.text)(box,sl)}
 const head=sl=>`<span class="eyebrow">${esc(H.TYPES[sl.type].n)} · slide ${S.session.slide+1}/${S.session.lesson.n}</span>${sl.title?`<h2>${esc(sl.title)}</h2>`:''}${sl.img?`<img class="slimg" src="${sl.img}" alt="" loading="lazy">`:''}`;
 function setOnce(box,key,html,bind){if(V.k===key)return false;V.k=key;box.innerHTML=html;bind&&bind();return true}
-function topTable(){const t=S.top||[];return t.length?`<div class="card"><h3>Bảng xếp hạng</h3><table>${t.map((r,i)=>`<tr class="${r.id===S.me.id?'me':''}"><td>${i+1}</td><td>${esc(r.name)}</td><td class="r">${H.vn(r.pts)}</td></tr>`).join('')}</table>${S.me.rank>5?`<p class="small muted">Bạn đang hạng ${S.me.rank}/${S.me.of}.</p>`:''}</div>`:''}
+/* Bài tự học có sẵn đáp án nên máy chủ chỉ cho tải khi bài không còn đang dạy; bị từ chối thì báo đúng lời máy chủ. */
+async function selfStudy(id){try{const r=await fetch('/api/selfstudy?id='+encodeURIComponent(id),{cache:'no-store'});
+  if(!r.ok){toast((await r.text()).trim()||('Lỗi '+r.status));return}
+  const name=((r.headers.get('content-disposition')||'').match(/filename="([^"]+)"/)||[])[1]||'tu-hoc.html',u=URL.createObjectURL(await r.blob()),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){toast('Mạng chậm, chưa tải được.')}}
+function topTable(){const t=S.top||[];return t.length?`<div class="card"><h3>Bảng xếp hạng</h3><table>${t.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td>${esc(r.name)}</td><td class="r">${H.vn(r.pts)}</td></tr>`).join('')}</table>${S.me.rank>5?`<p class="small muted">Bạn đang hạng ${S.me.rank}/${S.me.of}.</p>`:''}</div>`:''}
 
 V.image=(box,sl)=>setOnce(box,'img'+sl.img+sl.title,`<div class="card" style="padding:10px">${sl.img?`<img class="slimg" src="${sl.img}" alt="${esc(sl.title||'Slide bài giảng')}">`:''}${sl.title?`<p style="padding:4px 6px"><b>${esc(sl.title)}</b></p>`:''}</div><p class="small muted" style="text-align:center">Slide ${S.session.slide+1}/${S.session.lesson.n} · xoay ngang điện thoại để xem to hơn</p>`);
 V.text=(box,sl)=>setOnce(box,'txt'+sl.title+sl.text+sl.img,`<div class="card"><span class="eyebrow">Slide ${S.session.slide+1}/${S.session.lesson.n}</span><h2>${esc(sl.title)}</h2><ul class="bul">${H.lines(sl.text).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${sl.img?`<img class="slimg" src="${sl.img}" alt="">`:''}</div>`);

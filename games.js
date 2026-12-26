@@ -270,8 +270,10 @@ module.exports = function createGames({ get, now, clean, httpError, persistSoon 
       const g = S().game[s.id];
       if (!g || g.phase !== 'wait') return false;
       const r = g.res[g.round - 1] || {};
-      const waiting = [...online].some(id => S().students[id] && r[id] == null);
-      return now() > g.endAt || (now() > g.goAt && !waiting && Object.keys(r).length > 0) ? reactEnd(s) : false;
+      // chốt sớm chỉ khi có bạn đang kết nối và tất cả các bạn đó đã chạm (mất mạng cả lớp thì chờ hết giờ lượt)
+      const live = [...online].filter(id => S().students[id]);
+      const waiting = live.some(id => r[id] == null);
+      return now() > g.endAt || (now() > g.goAt && live.length > 0 && !waiting && Object.keys(r).length > 0) ? reactEnd(s) : false;
     },
     reset(s) { delete S().game[s.id]; delete S().wheel[s.id]; delete S().picked[s.id]; },
   };

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài giảng AI trung thực</title>
+<style>
+/* VOICE lively classroom lesson projected on a wide screen, teacher at the controls
+   IDEA a landscape slide show where every slide is a working game, held together by traffic lights: xanh nên, vàng cân nhắc, đỏ không
+   PICTURE each slide's activity drawn large: tally bars, next-word bars, a real traffic light, sticky-note wall
+   COLOUR road-sign yellow cover and statement slides, white work slides, asphalt bar, traffic green / amber / red as working colours
+   TYPE Be Vietnam Pro 800 titles, Be Vietnam Pro text (full Vietnamese diacritics); system fallback offline
+   LAYOUT fixed 1600×900 stage scaled to fit any screen, control bar beneath; on a phone held upright the stage shrinks, so a hint asks to rotate */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171c);--ink:light-dark(#16181d,#eef0f3);--soft:light-dark(#525a68,#aab1be);--line:light-dark(#e1e4e8,#2d313a);--panel:light-dark(#f4f5f7,#1d2027);--go:light-dark(#12804a,#45d38a);--goT:light-dark(#e2f4e9,#16301f);--waitT:light-dark(#fdf1cf,#33290e);--stopT:light-dark(#fbe1df,#3a1c1d);--sign:#ffd23f;--asph:#24272d;--out:light-dark(#d9dce1,#0b0c0f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--out);color:var(--ink);font:22px/1.5 'Be Vietnam Pro','Segoe UI',Arial,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#vp{position:relative;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);box-shadow:0 10px 40px rgba(0,0,0,.18);overflow:hidden}
+.sl{position:absolute;inset:0;padding:56px 80px;display:none;flex-direction:column;gap:24px}
+.sl.on{display:flex;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.sl.y{background:var(--sign);color:#16181d}
+.sl.d{background:var(--asph);color:#eef0f3}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:84px;font-weight:800}
+h2{font-size:50px;font-weight:800}
+h3{font-size:26px;font-weight:700;line-height:1.25}
+p{margin:0}
+.k{font-size:20px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.y .k,.y .soft{color:#3b3f47}.d .k,.d .soft{color:#b9bfca}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.soft{color:var(--soft)}
+.sm{font-size:18px}
+.fill{flex:1;min-height:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.y .card{background:#fff8dc;border-color:#e8c447;color:#16181d}
+.y .card .soft{color:#4a4f58}
+.panel{background:var(--panel);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+button{font:inherit;font-size:20px;font-weight:700;min-height:48px;padding:8px 20px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg)}
+.y button{border-color:#16181d;background:#fff;color:#16181d}
+.y button.pri{background:#16181d;color:#fff}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;background:#16181d;color:#fff;border-radius:99px;padding:6px 18px;font-size:20px;font-weight:700}
+.big{font-size:72px;font-weight:800;line-height:1}
+.go{background:var(--goT)}.wait{background:var(--waitT)}.stop{background:var(--stopT)}
+.note{border-radius:16px;padding:16px 20px}
+.mono{font-family:'Courier New',monospace;font-size:20px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:grid;grid-template-columns:260px minmax(0,1fr) 90px auto;gap:20px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{height:26px;border-radius:10px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:10px;background:var(--ink);transition:width .4s}
+.bar.b i{background:#f59e0b}
+.num{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;white-space:nowrap}
+.legend{display:flex;gap:24px;font-size:18px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--ink);margin-right:8px}
+.legend span.b::before{background:#f59e0b}
+.pick{text-align:left;font-weight:400;font-size:24px;line-height:1.55;border:3px solid var(--line);border-radius:20px;padding:28px;flex:1}
+.pick b{font-size:56px;display:block;line-height:1;margin-bottom:12px}
+.pick[aria-pressed=true]{border-color:var(--ink)}
+.sent{font-size:38px;font-weight:700;line-height:1.3}
+.sent .w{background:var(--sign);color:#16181d;border-radius:10px;padding:0 10px}
+.prow{display:grid;grid-template-columns:300px minmax(0,1fr) 80px;gap:16px;align-items:center;padding:6px 0}
+.prow .bar{height:34px;border-radius:17px}
+.prow .bar i{background:var(--go);border-radius:17px}
+.prow.hit .bar i{background:#f59e0b}
+input[type=range]{width:100%;accent-color:#16181d;height:48px}
+select,input[type=text],textarea{font:inherit;font-size:20px;width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+textarea{resize:none;flex:1;min-height:150px}
+label{font-weight:700;font-size:18px;display:block;margin-bottom:4px}
+.hist{display:flex;gap:8px;flex-wrap:wrap}
+.hist span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:18px}
+.lc{padding:16px 18px;gap:10px;border-top:8px solid var(--line)}
+.lc.g{border-top-color:#22c55e}.lc.yy{border-top-color:#f5b700}.lc.r{border-top-color:#ef4444}
+.lc p{font-size:19px;line-height:1.4}
+.lb{display:flex;gap:8px}
+.lb button{flex:1;font-size:17px;min-height:40px;padding:4px 8px;border-color:var(--line)}
+.lb button.g[aria-pressed=true]{background:#22c55e;border-color:#22c55e;color:#0b2a17}
+.lb button.yy[aria-pressed=true]{background:#f5b700;border-color:#f5b700;color:#2b1f00}
+.lb button.r[aria-pressed=true]{background:#ef4444;border-color:#ef4444;color:#fff}
+.fb{font-size:16px!important;border-radius:10px;padding:8px 10px;line-height:1.35!important}
+.tl{width:170px;background:#16181d;border-radius:36px;padding:20px;display:flex;flex-direction:column;gap:18px;align-items:center;flex:none}
+.tl i{width:120px;height:120px;border-radius:50%;background:#3a3d44;transition:background .3s,box-shadow .3s}
+.tl i.r.on{background:#ef4444;box-shadow:0 0 40px #ef4444}
+.tl i.yy.on{background:#f5b700;box-shadow:0 0 40px #f5b700}
+.tl i.g.on{background:#22c55e;box-shadow:0 0 40px #22c55e}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips button{border-radius:99px;border-color:var(--line);font-weight:600;font-size:18px;min-height:42px;padding:4px 16px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ck li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--panel)}
+.ck li.ok{background:var(--goT)}
+.ck .m{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font-weight:800}
+.ck li.ok .m{background:var(--go);border-color:var(--go);color:var(--bg)}
+.meter{height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--go);transition:width .3s}
+.out{white-space:pre-wrap;background:var(--panel);border:2px dashed var(--soft);border-radius:14px;padding:20px;font-size:21px}
+.opt{text-align:left;font-weight:500;font-size:19px;border-color:var(--line);line-height:1.4;padding:10px 16px}
+.opt[aria-pressed=true]{border-color:var(--ink)}
+.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;overflow:auto;align-content:start}
+.sticky{border-radius:4px 4px 22px 4px;padding:16px;min-height:140px;color:#16181d;font-weight:600;font-size:20px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.sticky button{align-self:flex-end;border:0;background:transparent;color:#16181d;min-height:32px;padding:0 6px;font-size:16px;text-decoration:underline}
+.c0{background:#ffe66d}.c1{background:#bfe9cf}.c2{background:#ffd0c2}.c3{background:#cfe0ff}
+.trow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.trow b{color:var(--go);font-size:24px}
+table{border-collapse:collapse;width:100%;font-size:20px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-size:18px}
+.cover-art{position:absolute;right:80px;bottom:70px}
+nav{background:var(--asph);color:#eef0f3;display:flex;align-items:center;gap:12px;padding:8px max(2vw,12px);flex-wrap:wrap}
+nav button{background:transparent;color:#eef0f3;border-color:#5a5f69;font-size:16px;min-height:44px;padding:4px 14px}
+nav button:hover{background:#353941}
+#cnt{font-variant-numeric:tabular-nums;font-weight:700;font-size:16px;white-space:nowrap}
+#dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+#dots button{width:14px;height:14px;min-height:0;padding:0;border-radius:50%;border:0;background:#5a5f69}
+#dots button[aria-current=true]{background:var(--sign);width:30px;border-radius:7px}
+#tm{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;min-width:70px;text-align:center}
+#tm.late{color:#ff7377}
+#rot{display:none;position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:14px;color:var(--soft)}
+@media(orientation:portrait) and (max-width:700px){#rot{display:block}}
+@media(prefers-reduced-motion:reduce){.sl.on{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+
+<section class="sl y" id="mo-dau" data-m="0">
+<p class="k">HĐTN – Hướng nghiệp · THPT · 2 tiết, 90 phút</p>
+<h1 style="max-width:1050px">Dùng AI thông minh, trung thực trong học tập</h1>
+<p style="font-size:34px;font-weight:700">AI là trợ lý. Em là tác giả.</p>
+<div class="fill"></div>
+<div class="acts"><span class="pill">Trò chơi</span><span class="pill">Thảo luận nhóm</span><span class="pill">Đóng vai</span><span class="pill">Thực hành prompt</span></div>
+<p class="soft sm">Bấm → hoặc phím cách để chuyển trang. Giáo viên điều khiển, học sinh không cần tài khoản AI.</p>
+<div class="cover-art" aria-hidden="true"><div class="tl" style="width:200px"><i class="r on"></i><i class="yy on"></i><i class="g on"></i></div></div>
+</section>
+
+<section class="sl" id="lo-trinh" data-m="0" style="justify-content:space-between">
+<div><p class="k">Yêu cầu cần đạt và lộ trình</p><h2>Sau 2 tiết, em có thể…</h2></div>
+<div class="g3">
+<div class="panel"><h3>Hiểu</h3><p class="soft">Giải thích AI tạo sinh hoạt động thế nào, vì sao nó có thể sai, bịa hoặc thiên vị.</p></div>
+<div class="panel"><h3>Làm</h3><p class="soft">Phân loại tình huống nên / cân nhắc / không nên; viết prompt giúp mình học; khai báo việc dùng AI.</p></div>
+<div class="panel"><h3>Sống</h3><p class="soft">Trung thực, tự chịu trách nhiệm; nhận ra kỹ năng nghề nghiệp cần có thời AI.</p></div>
+</div>
+<div class="g2">
+<div><h3 style="margin-bottom:6px">Tiết 1 · Hiểu AI</h3><div class="trow"><b>10′</b><span>Bốn góc lớp · Đoạn nào do AI viết?</span></div><div class="trow"><b>15′</b><span>AI đoán chữ tiếp theo · Bắt lỗi AI</span></div><div class="trow"><b>20′</b><span>Thảo luận nhóm: Đèn giao thông AI</span></div></div>
+<div><h3 style="margin-bottom:6px">Tiết 2 · Dùng AI thông minh</h3><div class="trow"><b>8′</b><span>Ba câu hỏi trước khi bấm Enter · 6 nguyên tắc</span></div><div class="trow"><b>17′</b><span>Phòng thí nghiệm prompt · Khai báo dùng AI</span></div><div class="trow"><b>20′</b><span>Đóng vai · AI và nghề tương lai · Cam kết</span></div></div>
+</div>
+</section>
+
+<section class="sl" id="bon-goc" data-m="5">
+<div class="hd"><div><p class="k">Khởi động · 5 phút · Cả lớp</p><h2>Bốn góc lớp: “Dùng AI làm bài tập là gian lận.”</h2></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="seg" role="group" aria-label="Lượt đếm"><button id="r0" aria-pressed="true">Đầu giờ</button><button id="r1" aria-pressed="false">Cuối giờ</button></div><div class="legend"><span>Đầu giờ</span><span class="b">Cuối giờ</span></div></div>
+<div id="corners"></div>
+<p class="soft sm">Học sinh đứng về một góc theo quan điểm. Giáo viên bấm + để đếm. Cuối giờ chọn “Cuối giờ” và đếm lại.</p>
+</section>
+
+<section class="sl" id="ai-hay-nguoi" data-m="5">
+<div><p class="k">Khởi động · 5 phút · Giơ tay bình chọn</p><h2>Đoạn nào do AI viết?</h2><p class="soft" style="margin-top:8px">Đề: “Kể về một thầy cô em nhớ nhất.” Bấm vào đoạn được nhiều phiếu nhất.</p></div>
+<div class="g2" style="flex:1">
+<button class="pick" id="gA" aria-pressed="false"><b>A</b>Thầy Hùng dạy Lý năm lớp 8 có thói quen gõ phấn ba cái trước khi giảng. Lần em bị 2 điểm, thầy không mắng, chỉ đưa tờ giấy nháp: “Sai ở đâu, tự tìm.” Em tìm mất cả buổi chiều.</button>
+<button class="pick" id="gB" aria-pressed="false"><b>B</b>Người thầy em nhớ nhất là một người tận tâm, luôn truyền cảm hứng cho học sinh. Thầy không chỉ dạy kiến thức mà còn dạy chúng em những bài học quý giá về cuộc sống.</button>
+</div>
+<div id="gRes" aria-live="polite" style="min-height:90px"></div>
+</section>
+
+<section class="sl" id="ai-doan" data-m="5">
+<div><p class="k">Khám phá · 5 phút</p><h2>AI không “biết”, AI đoán chữ tiếp theo</h2></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;flex:1">
+<div class="panel"><label for="pp">Câu mở đầu</label><select id="pp"></select><p class="sent" id="sent" aria-live="polite"></p><div id="probs"></div><p class="soft" style="font-size:16px">Xác suất do bài giảng đặt ra để minh họa, không lấy từ một AI cụ thể.</p></div>
+<div class="panel"><label for="temp">Độ sáng tạo (nhiệt độ): <span id="tv"></span></label><input type="range" id="temp" min="0.2" max="2" step="0.1" value="1"><div class="acts"><button class="pri" id="pick">AI chọn chữ</button><button id="pick10">Chọn 10 lần</button></div><p class="soft sm">Các lần chọn gần đây</p><div class="hist" id="hist"></div><div class="fill"></div><p class="sm">Câu trả lời <b>trôi chảy</b> không có nghĩa là <b>đúng</b>. AI có thể bịa nguồn, sai mà vẫn tự tin, thiên vị theo dữ liệu.</p></div>
+</div>
+</section>
+
+<section class="sl y" id="bat-loi" data-m="10">
+<div><p class="k">Khám phá · 10 phút · Giáo viên trình diễn</p><h2>Thử thách: Bắt lỗi AI</h2></div>
+<div class="g3" style="flex:1">
+<div class="card" style="justify-content:center;padding:36px"><p class="big">1</p><h3 style="font-size:32px">Hỏi một câu có “bẫy”</h3><p class="soft" style="font-size:26px">Giáo viên hỏi AI: “Tóm tắt truyện ngắn ‘Chiếc lá cuối mùa’ của Nam Cao.” Truyện này không có thật.</p></div>
+<div class="card" style="justify-content:center;padding:36px"><p class="big">2</p><h3 style="font-size:32px">Cả lớp soi lỗi</h3><p class="soft" style="font-size:26px">Chi tiết nào bịa? Có nguồn nào kiểm chứng được không? Giọng văn có tự tin không?</p></div>
+<div class="card" style="justify-content:center;padding:36px"><p class="big">3</p><h3 style="font-size:32px">Kiểm chứng</h3><p class="soft" style="font-size:26px">Đối chiếu SGK, danh mục tác phẩm, trang chính thống. Ghi lại cách đã kiểm chứng.</p></div>
+</div>
+<div class="acts" style="min-height:64px"><button class="pri" id="lesson">Hiện bài học</button><p id="lessonT" style="font-size:28px;font-weight:700"></p></div>
+</section>
+
+<section class="sl" id="den" data-m="20">
+<div class="hd"><div><p class="k">Thảo luận nhóm · 20 phút · Xanh: nên · Vàng: cân nhắc · Đỏ: không</p><h2>Đèn giao thông AI</h2></div><div class="acts"><span id="dsc" class="big" style="font-size:48px"></span><button class="pri" id="chk">Kiểm tra</button><button id="rst">Làm lại</button></div></div>
+<div class="g3" id="cards" style="gap:16px"></div>
+</section>
+
+<section class="sl" id="ba-cau" data-m="3">
+<div><p class="k">Ghi nhớ · 3 phút</p><h2>Ba câu hỏi trước khi bấm Enter</h2></div>
+<div style="display:flex;gap:36px;flex:1">
+<div class="tl" aria-hidden="true"><i class="r" id="lr"></i><i class="yy" id="ly"></i><i class="g" id="lg"></i></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<label for="task">Em định nhờ AI…</label><input type="text" id="task" value="viết hộ đoạn mở bài văn nghị luận">
+<div class="chips" id="taskEx"></div>
+<div id="qs"></div>
+<div id="verdict" class="note" aria-live="polite"></div>
+</div></div>
+</section>
+
+<section class="sl" id="nguyen-tac" data-m="5">
+<div><p class="k">Khám phá · 5 phút</p><h2>6 nguyên tắc dùng AI có trách nhiệm</h2></div>
+<div class="g3" id="rules" style="flex:1"></div>
+<p class="soft sm">Tổng hợp từ Khung nội dung giáo dục trí tuệ nhân tạo cho học sinh phổ thông (Quyết định 2422/QĐ-BGDĐT ngày 18/8/2026).</p>
+</section>
+
+<section class="sl" id="prompt" data-m="12">
+<div class="hd"><div><p class="k">Luyện tập · 12 phút · Nhóm đôi</p><h2>Phòng thí nghiệm prompt</h2></div><p class="soft sm" style="max-width:520px">Công thức: Vai trò + Em đang học gì + Xin gợi ý, không xin đáp án + Tự kiểm tra lại</p></div>
+<div class="g2" style="flex:1">
+<div class="panel"><div class="chips" id="lazy"></div><label for="ptxt">Prompt của em</label><textarea id="ptxt"></textarea><div class="acts"><button id="pex">Xem prompt mẫu</button><button id="pclr">Xóa</button></div></div>
+<div class="panel"><div style="display:flex;align-items:baseline;justify-content:space-between"><h3>Chấm chéo</h3><span class="big" id="psc">0/4</span></div><div class="meter"><i id="pm" style="width:0"></i></div><ul class="ck" id="pck"></ul><p class="soft" style="font-size:16px">Máy dò theo từ khóa nên chỉ để gợi ý; nhóm bạn mới là người chấm chính.</p></div>
+</div>
+</section>
+
+<section class="sl" id="khai-bao" data-m="5">
+<div><p class="k">Luyện tập · 5 phút · Cá nhân</p><h2>Khai báo dùng AI: bốn dòng là đủ</h2></div>
+<div class="g2" style="flex:1">
+<div class="panel" id="decl"></div>
+<div class="panel"><h3>Bản khai báo</h3><div class="out" id="dout"></div><div class="acts"><button class="pri" id="dcopy">Sao chép</button><span id="dmsg" class="soft sm" aria-live="polite"></span></div><div class="fill"></div><p class="note go sm"><b>Khai báo trung thực là thể hiện trách nhiệm.</b> Giấu giếm mới là gian lận.</p></div>
+</div>
+</section>
+
+<section class="sl" id="dong-vai" data-m="10">
+<div><p class="k">Vận dụng · 10 phút · Nhóm 4–6 em: bốc thăm, 3′ chuẩn bị, 1′ diễn</p><h2>Đóng vai: em sẽ xử lý thế nào?</h2></div>
+<div class="g3" id="roles" style="flex:1;align-items:start"></div>
+</section>
+
+<section class="sl" id="nghe" data-m="6">
+<div><p class="k">Hướng nghiệp · 6 phút</p><h2>AI làm được gì trong nghề em chọn, phần nào cần em?</h2></div>
+<div class="chips" id="jobs"></div>
+<div class="g2" style="flex:1"><div class="note go" style="padding:40px;display:flex;flex-direction:column;justify-content:center"><h3 style="font-size:32px">AI hỗ trợ</h3><p id="jai" style="margin-top:12px;font-size:32px;line-height:1.4"></p></div><div class="note wait" style="padding:40px;display:flex;flex-direction:column;justify-content:center"><h3 style="font-size:32px">Phần cần con người</h3><p id="jhu" style="margin-top:12px;font-size:32px;line-height:1.4"></p></div></div>
+<p style="font-size:26px"><b>Kỹ năng không lỗi thời:</b> tư duy phản biện · sáng tạo · giao tiếp · đạo đức nghề nghiệp · tự học</p>
+<p class="soft sm">Mỗi em viết lên giấy note nghề mơ ước của mình theo hai cột trên.</p>
+</section>
+
+<section class="sl" id="cam-ket" data-m="4">
+<div class="hd"><div><p class="k">Tổng kết · 4 phút</p><h2>Bức tường cam kết của lớp</h2></div><p class="soft sm" style="max-width:520px">Lưu trong trình duyệt của máy đang chiếu. Ba ghi chú đầu là ví dụ.</p></div>
+<form class="acts" id="nform"><label for="ntxt" style="position:absolute;left:-9999px">Cam kết mới</label><input type="text" id="ntxt" maxlength="120" placeholder="Khi dùng AI, em sẽ…" style="flex:1"><button class="pri" type="submit">Dán lên tường</button></form>
+<div class="wall fill" id="wall"></div>
+</section>
+
+<section class="sl" id="ve-nha" data-m="0" style="justify-content:space-between">
+<div><p class="k">Phiếu ra cửa và nhiệm vụ về nhà</p><h2>3-2-1 và Nhật ký dùng AI 7 ngày</h2></div>
+<div class="g3"><div class="panel"><p class="big">3</p><p>điều em học được hôm nay</p></div><div class="panel"><p class="big">2</p><p>tình huống em sẽ dùng AI khác đi</p></div><div class="panel"><p class="big">1</p><p>câu hỏi em còn băn khoăn</p></div></div>
+<table><tr><th>Ngày</th><th>Em hỏi AI gì?</th><th>Màu đèn</th><th>Kiểm chứng thế nào?</th><th>Em tự làm được gì?</th></tr><tr><td>Thứ 2</td><td>Giải thích cách cân bằng phương trình hóa học</td><td>Xanh</td><td>Đối chiếu ví dụ trong SGK</td><td>Tự cân bằng được 3 bài</td></tr><tr><td>Thứ 3</td><td>…</td><td>…</td><td>…</td><td>…</td></tr></table>
+<p class="soft sm">Quay lại trang Bốn góc, chọn “Cuối giờ” để xem cả lớp đã thay đổi suy nghĩ ra sao.</p>
+</section>
+
+<section class="sl d" id="ket" data-m="0">
+<div class="fill"></div>
+<h1>AI là trợ lý.<br>Em là tác giả.</h1>
+<p style="font-size:34px;color:#ffd23f;font-weight:700">Dùng AI để đi xa hơn, không phải để đi tắt.</p>
+<div class="fill"></div>
+<div class="cover-art" aria-hidden="true"><div class="tl" style="width:200px"><i class="r"></i><i class="yy"></i><i class="g on"></i></div></div>
+</section>
+
+</div><p id="rot">Xoay ngang điện thoại để xem rõ hơn.</p></div>
+<nav aria-label="Điều khiển trình chiếu">
+<button id="prev" aria-label="Trang trước">← Trước</button>
+<span id="cnt"></span>
+<div id="dots"></div>
+<button id="tbtn">Bấm giờ</button><span id="tm" aria-live="off"></span>
+<button id="fs">Toàn màn hình</button>
+<button id="next" aria-label="Trang sau">Sau →</button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SL=[...document.querySelectorAll('.sl')];
+const CORNERS=['Đồng ý','Không đồng ý','Tùy trường hợp','Chưa chắc'];
+const PROMPTS=[{t:'Món ăn sáng phổ biến ở Hà Nội là',w:[['phở',.62],['bánh mì',.18],['xôi',.12],['bún chả',.08]]},{t:'Thủ đô của Việt Nam là',w:[['Hà Nội',.96],['TP. Hồ Chí Minh',.03],['Huế',.01]]},{t:'Tác giả truyện ngắn “Chiếc lá cuối mùa” là',w:[['Nam Cao',.34],['Nguyễn Tuân',.22],['Thạch Lam',.21],['O. Henry',.15],['(không có truyện này)',.08]]}];
+const CARDS=[['Nhờ AI giải thích lại khái niệm “đạo hàm” theo cách dễ hiểu hơn.','g','AI làm gia sư, em vẫn tự hiểu và tự làm.'],['Chép nguyên bài văn AI viết, nộp như bài của mình.','r','Gian lận: không phải bài của em, không khai báo.'],['Nhờ AI tạo 10 câu trắc nghiệm để tự ôn trước bài kiểm tra.','g','Dùng AI để luyện tập, em vẫn là người trả lời.'],['Dùng AI sửa ngữ pháp cho bài luận tiếng Anh mình tự viết.','yy','Được nếu thầy cô cho phép, em hiểu lỗi và khai báo.'],['Chụp đề, dùng AI tra đáp án trong giờ kiểm tra.','r','Vi phạm quy chế kiểm tra.'],['Nhờ AI gợi ý dàn ý cho bài thuyết trình nhóm.','yy','Được nếu nhóm tự chọn ý, tự viết và khai báo.'],['Dán họ tên, số điện thoại, ảnh của bạn vào AI để “tạo ảnh vui”.','r','Xâm phạm dữ liệu cá nhân, hình ảnh người khác.'],['Nhờ AI tìm số liệu cho bài nghiên cứu khoa học của nhóm.','yy','AI hay bịa số liệu: phải tìm tới nguồn gốc.'],['Nhờ AI chấm thử bài văn của mình và chỉ ra điểm yếu.','g','Nhận phản hồi để tự sửa, bài vẫn là của em.']];
+const LN={g:'Xanh',yy:'Vàng',r:'Đỏ'},TC={g:'go',yy:'wait',r:'stop'};
+const Q3=['Mình còn đang học không? (phần phải tự nghĩ vẫn do mình làm)','Mình sẽ kiểm chứng kết quả chứ?','Mình có dám khai báo với thầy cô không?'];
+const TASKS=[['viết hộ đoạn mở bài văn nghị luận',[0,1,0]],['giải thích lại định luật Ôm',[1,1,1]],['tìm số liệu dân số cho bài Địa',[1,0,1]],['làm bài tập về nhà môn Toán',[0,0,0]]];
+const RULES=[['AI không thay con người','AI do con người tạo ra và điều khiển; em chịu trách nhiệm cuối cùng.'],['Kiểm chứng thông tin','Không coi câu trả lời của AI là mặc nhiên đúng.'],['Trung thực, khai báo','Nói rõ có dùng AI, dùng ở phần nào, công cụ nào.'],['Không để AI học thay','Dùng AI để hiểu sâu hơn, không bỏ qua quá trình tư duy.'],['Bảo vệ dữ liệu cá nhân','Ảnh, giọng nói, họ tên, địa chỉ của mình và của bạn bè.'],['Nhận diện nội dung giả','Cảnh giác ảnh, video, giọng nói giả; không tạo, không lan truyền.']];
+const LAZY=[['Toán','Giải giùm bài 5 trang 42.','Hãy đóng vai gia sư Toán. Em đang học phương trình bậc hai và muốn hiểu cách giải bài 5 trang 42. Đừng giải hộ: gợi ý bước đầu tiên, đợi em làm rồi chỉ ra chỗ em sai. Cuối cùng ra một bài tương tự để em tự kiểm tra.'],['Lịch sử','Tóm tắt bài 12 để mai kiểm tra.','Bạn là gia sư Lịch sử. Em đang ôn bài 12 để hiểu các sự kiện chính. Đừng tóm tắt hộ: hỏi em 5 câu gợi ý theo trình tự thời gian, nhận xét câu trả lời, rồi kiểm tra lại bằng 3 câu trắc nghiệm.'],['Tiếng Anh','Viết đoạn văn 150 từ về môi trường.','Hãy đóng vai gia sư tiếng Anh. Em đang học viết đoạn văn về môi trường. Đừng viết hộ: gợi ý 5 từ vựng và một dàn ý để em tự viết, sau đó nhận xét và chỉ ra lỗi ngữ pháp.'],['Sinh học','Làm slide thuyết trình về hệ tuần hoàn.','Hãy đóng vai thầy giáo Sinh. Nhóm em đang học hệ tuần hoàn và muốn tự làm slide. Đừng làm hộ: gợi ý cấu trúc 5 phần và câu hỏi để nhóm tự tìm nội dung, cuối cùng hỏi lại 3 câu để kiểm tra.']];
+const PCK=[['Có vai trò','đóng vai, bạn là, gia sư…',/(đóng vai|bạn là|hãy là|gia sư|thầy giáo|cô giáo|người hướng dẫn|act as|tutor)/],['Nói rõ mục tiêu học','em đang học, để hiểu…',/(đang học|đang ôn|đang viết|muốn hiểu|để hiểu|mục tiêu|muốn tự)/],['Xin gợi ý, không xin đáp án','đừng làm hộ, gợi ý, từng bước…',/(đừng|không (đưa|cho|viết|giải|làm)|gợi ý|từng bước|hỏi em|hỏi mình)/],['Có bước tự kiểm tra','bài tương tự, hỏi lại, chỉ ra chỗ sai…',/(kiểm tra|tương tự|hỏi lại|chỉ ra|nhận xét|chấm|trắc nghiệm)/]];
+const DECL=[['tool','Công cụ','[tên công cụ AI]'],['part','Dùng ở phần','gợi ý dàn ý mục 2, sửa lỗi chính tả'],['why','Mục đích','tìm thêm ý, kiểm tra cách diễn đạt'],['chk','Em đã kiểm chứng, chỉnh sửa','đối chiếu số liệu với SGK, tự viết lại đoạn văn']];
+const ROLES=[['A','Bạn thân nhắn: “Cho tớ xin bài AI viết của cậu, tớ sửa vài chữ rồi nộp, cô không biết đâu.”',[['Gửi luôn, bạn thân mà.','r','Tiếp tay cho gian lận, cả hai cùng chịu trách nhiệm.'],['Từ chối, rủ bạn cùng làm và dùng AI để gợi ý dàn ý.','g','Trung thực mà vẫn giữ được tình bạn.'],['Lờ tin nhắn đi.','yy','Tránh sai phạm nhưng chưa giúp bạn.']]],['B','Bài thuyết trình nhóm có 2 trích dẫn do AI bịa. Mai là hạn nộp, nhóm trưởng bảo “kệ đi”.',[['Kệ, nộp cho kịp.','r','Thông tin sai đến tay người nghe, cả nhóm mất uy tín.'],['Báo nhóm, tìm nguồn thật hoặc bỏ 2 trích dẫn, ghi rõ khai báo.','g','Kiểm chứng và trung thực.'],['Tự xóa mà không nói với ai.','yy','Đúng hướng, nhưng nhóm cần biết để không lặp lại.']]],['C','Một bạn dùng app AI ghép mặt bạn cùng lớp vào ảnh chế rồi gửi lên nhóm chat lớp.',[['Thả “haha” cho vui.','r','Góp phần bắt nạt trên mạng.'],['Không chia sẻ tiếp, nhắn riêng nhờ gỡ, báo GVCN nếu bạn bị tổn thương.','g','Bảo vệ người bị hại, xử lý bình tĩnh.'],['Im lặng vì không phải chuyện của mình.','yy','Không làm hại thêm nhưng để bạn chịu một mình.']]]];
+const JOBS=[['Bác sĩ','Đọc phim X-quang nhanh, gợi ý chẩn đoán, tóm tắt hồ sơ bệnh án.','Thăm khám, quyết định điều trị, giải thích và thấu cảm với bệnh nhân.'],['Nhà báo','Tổng hợp tài liệu, gỡ băng phỏng vấn, gợi ý tiêu đề.','Kiểm chứng sự thật, đạo đức nghề, góc nhìn riêng.'],['Kỹ sư phần mềm','Viết code mẫu, tìm lỗi, viết tài liệu.','Hiểu bài toán người dùng, thiết kế hệ thống, chịu trách nhiệm sản phẩm.'],['Giáo viên','Soạn câu hỏi ôn tập, gợi ý hoạt động, chấm trắc nghiệm.','Hiểu từng học sinh, truyền cảm hứng, giáo dục nhân cách.'],['Kiến trúc sư','Phác nhanh nhiều phương án, mô phỏng ánh sáng.','Hiểu nhu cầu gia chủ, văn hóa địa phương, quyết định thiết kế.'],['Luật sư','Tra cứu văn bản, tóm tắt hồ sơ, soạn bản nháp.','Lập luận trước tòa, bảo vệ thân chủ, đạo đức hành nghề.'],['Kỹ sư nông nghiệp','Dự báo thời tiết, phát hiện sâu bệnh qua ảnh.','Hiểu đất, hiểu nông dân, quyết định mùa vụ.'],['Thiết kế đồ họa','Tạo nhanh bản phác, gợi ý bảng màu.','Ý tưởng gốc, thẩm mỹ, tôn trọng bản quyền.']];
+let notes=['Khi dùng AI, em sẽ tự làm trước rồi mới hỏi AI.','Em sẽ ghi rõ phần nào có AI giúp.','Em sẽ không đưa ảnh của bạn vào app AI khi chưa hỏi bạn.'].map(t=>({t,ex:true}));
+try{const s=JSON.parse(localStorage.getItem('aiwall')||'null');if(Array.isArray(s))notes=s}catch(e){}
+const save=()=>{try{localStorage.setItem('aiwall',JSON.stringify(notes))}catch(e){}};
+const S={cur:0,round:0,tally:[[0,0,0,0],[0,0,0,0]],guess:null,pp:0,hist:[],lights:Array(9).fill(null),checked:false,q:[null,null,null],lazy:0,decl:{},role:{},job:0,lesson:false};
+
+function fit(){const vp=$('#vp'),k=Math.min(vp.clientWidth/1600,vp.clientHeight/900)*.97;$('#stage').style.transform=`translate(-50%,-50%) scale(${k})`}
+const fitObs=new ResizeObserver(fit);fitObs.observe($('#vp'));
+function go(i,push=true){S.cur=Math.max(0,Math.min(SL.length-1,i));SL.forEach((s,j)=>s.classList.toggle('on',j==S.cur));$('#cnt').textContent=`${S.cur+1} / ${SL.length}`;$('#dots').innerHTML=SL.map((s,j)=>`<button data-go="${j}" aria-label="Trang ${j+1}" aria-current="${j==S.cur}"></button>`).join('');const m=+SL[S.cur].dataset.m;$('#tbtn').textContent=m?`Bấm giờ ${m}′`:'Bấm giờ';$('#tbtn').disabled=!m;if(push)history.replaceState(null,'','#'+SL[S.cur].id)}
+function corners(){const m=Math.max(1,...S.tally[0],...S.tally[1]);$('#corners').innerHTML=CORNERS.map((c,i)=>`<div class="row"><b style="font-size:26px">${c}</b><div class="bars"><div class="bar"><i style="width:${S.tally[0][i]/m*100}%"></i></div><div class="bar b"><i style="width:${S.tally[1][i]/m*100}%"></i></div></div><span class="num" style="font-size:24px">${S.tally[0][i]} · ${S.tally[1][i]}</span><span class="acts"><button data-c="${i}" data-d="-1" aria-label="Bớt ${c}">−</button><button class="pri" data-c="${i}" data-d="1" aria-label="Thêm ${c}">+</button></span></div>`).join('');$('#r0').setAttribute('aria-pressed',S.round==0);$('#r1').setAttribute('aria-pressed',S.round==1)}
+function guess(){$('#gA').setAttribute('aria-pressed',S.guess=='A');$('#gB').setAttribute('aria-pressed',S.guess=='B');$('#gRes').innerHTML=!S.guess?'':`<div class="note ${S.guess=='B'?'go':'wait'}"><b>${S.guess=='B'?'Chính xác':'Chưa đúng'}: đoạn B do AI viết</b>, chung chung và không có chi tiết riêng. Nhưng AI cũng viết được như A nếu được yêu cầu, và công cụ “phát hiện AI” có thể đổ oan. Đoán thôi chưa đủ, trung thực mới là chìa khóa.</div>`}
+const T=()=>+$('#temp').value;
+function dist(){const w=PROMPTS[S.pp].w.map(([k,p])=>[k,Math.pow(p,1/T())]);const z=w.reduce((a,b)=>a+b[1],0);return w.map(([k,p])=>[k,p/z])}
+function pred(){const d=dist(),last=S.hist[0];$('#tv').textContent=T().toFixed(1);$('#sent').innerHTML=esc(PROMPTS[S.pp].t)+' '+(last?`<span class="w">${esc(last)}</span>`:'<span class="soft">…</span>');$('#probs').innerHTML=d.map(([k,p])=>`<div class="prow${k==last?' hit':''}"><span>${esc(k)}</span><div class="bar"><i style="width:${p*100}%"></i></div><span class="num">${Math.round(p*100)}%</span></div>`).join('');$('#hist').innerHTML=S.hist.length?S.hist.slice(0,14).map(h=>`<span>${esc(h)}</span>`).join(''):'<span>Chưa chọn lần nào</span>'}
+function sample(){const d=dist();let r=Math.random();for(const[k,p]of d){if((r-=p)<=0)return k}return d[d.length-1][0]}
+function cards(){$('#cards').innerHTML=CARDS.map((c,i)=>{const v=S.lights[i],ok=v==c[1];return `<div class="card lc ${v||''}"><p><b>${i+1}.</b> ${c[0]}</p><div class="lb" role="group" aria-label="Màu cho thẻ ${i+1}">${['g','yy','r'].map(k=>`<button class="${k}" data-l="${i}" data-v="${k}" aria-pressed="${v==k}">${LN[k]}</button>`).join('')}</div>${S.checked?`<p class="fb ${!v?'wait':ok?'go':'stop'}"><b>${!v?'Gợi ý: '+LN[c[1]]:ok?'Khớp gợi ý':'Gợi ý: '+LN[c[1]]}.</b> ${c[2]}</p>`:''}</div>`}).join('');$('#dsc').textContent=S.checked?CARDS.filter((c,i)=>S.lights[i]==c[1]).length+'/9':''}
+function q3(){$('#taskEx').innerHTML=TASKS.map((t,i)=>`<button data-task="${i}">${t[0]}</button>`).join('');$('#qs').innerHTML=Q3.map((q,i)=>`<div class="qrow"><span>${i+1}. ${q}</span><span class="seg" role="group" aria-label="Câu ${i+1}"><button data-q="${i}" data-a="1" aria-pressed="${S.q[i]===1}">Có</button><button data-q="${i}" data-a="0" aria-pressed="${S.q[i]===0}">Không</button></span></div>`).join('');let c=null,msg='Trả lời đủ ba câu để bật đèn.';if(S.q.every(x=>x!==null)){if(S.q[0]===0||S.q[2]===0){c='r';msg=S.q[0]===0?'Đèn đỏ: AI đang làm thay phần em cần tự học. Đổi cách hỏi: nhờ gợi ý, giải thích, rồi tự làm.':'Đèn đỏ: nếu ngại khai báo, có lẽ đó đã là gian lận.'}else if(S.q[1]===0){c='yy';msg='Đèn vàng: được dùng, nhưng phải kiểm chứng trước khi đưa vào bài.'}else{c='g';msg='Đèn xanh: dùng AI như một gia sư, nhớ khai báo ở cuối bài.'}}['r','yy','g'].forEach(k=>$('#l'+(k=='yy'?'y':k)).classList.toggle('on',c==k));const v=$('#verdict');v.className='note '+(c?TC[c]:'');v.innerHTML=`<b>${esc($('#task').value||'Việc em định làm')}</b><br>${msg}`}
+function prompt(){$('#lazy').innerHTML=LAZY.map((l,i)=>`<button data-lz="${i}" aria-pressed="${S.lazy==i}">${l[0]}: “${l[1]}”</button>`).join('');const t=$('#ptxt').value.toLowerCase(),r=PCK.map(p=>p[2].test(t)),n=r.filter(Boolean).length;$('#pck').innerHTML=PCK.map((p,i)=>`<li class="${r[i]?'ok':''}"><span class="m">${r[i]?'✓':''}</span><span><b>${p[0]}</b> <span class="soft sm">${r[i]?'· đã có':'· thử thêm: '+p[1]}</span></span></li>`).join('');$('#psc').textContent=n+'/4';$('#pm').style.width=n*25+'%'}
+function decl(){if(!$('#decl').children.length)$('#decl').innerHTML=DECL.map(d=>`<div><label for="d-${d[0]}">${d[1]}</label><input type="text" id="d-${d[0]}" data-dk="${d[0]}" value="${esc(S.decl[d[0]]??d[2])}"></div>`).join('');$('#dout').textContent='KHAI BÁO SỬ DỤNG AI\n'+DECL.map(d=>`${d[1]}: ${$('#d-'+d[0]).value||'…'}`).join('\n')}
+function roles(){$('#roles').innerHTML=ROLES.map((r,i)=>{const s=S.role[i];return `<div class="card"><span class="big" style="font-size:52px">${r[0]}</span><p style="font-size:21px">${r[1]}</p>${r[2].map((o,j)=>`<button class="opt" data-ro="${i}" data-o="${j}" aria-pressed="${s===j}">${o[0]}</button>`).join('')}${s!=null?`<p class="note ${TC[r[2][s][1]]}" style="font-size:18px"><b>${LN[r[2][s][1]]}.</b> ${r[2][s][2]}</p>`:''}</div>`}).join('')}
+function jobs(){$('#jobs').innerHTML=JOBS.map((j,i)=>`<button data-j="${i}" aria-pressed="${S.job==i}">${j[0]}</button>`).join('');$('#jai').textContent=JOBS[S.job][1];$('#jhu').textContent=JOBS[S.job][2]}
+function wall(){$('#wall').innerHTML=notes.map((n,i)=>`<div class="sticky c${i%4}"><span>${esc(n.t)}${n.ex?' <span style="font-weight:400">(ví dụ)</span>':''}</span><button data-del="${i}">Gỡ</button></div>`).join('')||'<p class="soft">Tường đang trống. Mời em đầu tiên!</p>'}
+function lesson(){$('#lessonT').textContent=S.lesson?'Câu trả lời của AI là bản nháp cần kiểm chứng, không phải sự thật.':''}
+function all(){corners();guess();pred();cards();q3();prompt();decl();roles();jobs();wall();lesson()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go){go(+d.go)}else if(b.id=='prev'){go(S.cur-1)}else if(b.id=='next'){go(S.cur+1)}
+else if(d.c){const t=S.tally[S.round];t[+d.c]=Math.max(0,t[+d.c]+(+d.d));corners()}
+else if(b.id=='r0'||b.id=='r1'){S.round=b.id=='r1'?1:0;corners()}
+else if(b.id=='gA'||b.id=='gB'){S.guess=b.id[1];guess()}
+else if(b.id=='pick'){S.hist.unshift(sample());pred()}
+else if(b.id=='pick10'){for(let i=0;i<10;i++)S.hist.unshift(sample());pred()}
+else if(b.id=='lesson'){S.lesson=!S.lesson;lesson()}
+else if(d.l){S.lights[+d.l]=d.v;cards()}
+else if(b.id=='chk'){S.checked=true;cards()}
+else if(b.id=='rst'){S.lights=Array(9).fill(null);S.checked=false;cards()}
+else if(d.task){$('#task').value=TASKS[+d.task][0];S.q=TASKS[+d.task][1].slice();q3()}
+else if(d.q){S.q[+d.q]=+d.a;q3()}
+else if(d.lz){S.lazy=+d.lz;$('#ptxt').value=LAZY[S.lazy][1];prompt()}
+else if(b.id=='pex'){$('#ptxt').value=LAZY[S.lazy][2];prompt()}
+else if(b.id=='pclr'){$('#ptxt').value='';prompt()}
+else if(b.id=='dcopy'){navigator.clipboard.writeText($('#dout').textContent).then(()=>{$('#dmsg').textContent='Đã sao chép.'},()=>{$('#dmsg').textContent='Trình duyệt chặn sao chép, hãy bôi đen để chép.'})}
+else if(d.ro){S.role[+d.ro]=+d.o;roles()}
+else if(d.j){S.job=+d.j;jobs()}
+else if(d.del){notes.splice(+d.del,1);save();wall()}
+else if(b.id=='tbtn'){startT(+SL[S.cur].dataset.m)}
+else if(b.id=='fs'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(x){}}
+});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(S.cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(S.cur-1)}else if(e.key=='Home')go(0);else if(e.key=='End')go(SL.length-1)});
+window.addEventListener('hashchange',()=>{const i=SL.findIndex(s=>'#'+s.id==location.hash);if(i>=0&&i!=S.cur)go(i,false)});
+$('#pp').innerHTML=PROMPTS.map((p,i)=>`<option value="${i}">${esc(p.t)} …</option>`).join('');
+$('#pp').addEventListener('change',e=>{S.pp=+e.target.value;S.hist=[];pred()});
+$('#temp').addEventListener('input',pred);
+$('#task').addEventListener('input',q3);
+$('#ptxt').addEventListener('input',prompt);
+$('#decl').addEventListener('input',e=>{if(e.target.dataset.dk){S.decl[e.target.dataset.dk]=e.target.value;decl()}});
+$('#nform').addEventListener('submit',e=>{e.preventDefault();const v=$('#ntxt').value.trim();if(!v)return;notes.push({t:v});save();$('#ntxt').value='';wall()});
+$('#rules').innerHTML=RULES.map(r=>`<div class="panel" style="padding:32px;justify-content:center"><h3 style="font-size:32px">${r[0]}</h3><p class="soft" style="font-size:24px">${r[1]}</p></div>`).join('');
+
+let tid=null,tend=0;
+function startT(m){tend=Date.now()+m*60000;clearInterval(tid);tick();tid=setInterval(tick,500)}
+function tick(){const r=Math.round((tend-Date.now())/1000),a=Math.abs(r);$('#tm').textContent=(r<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');$('#tm').classList.toggle('late',r<0)}
+
+$('#ptxt').value=LAZY[S.lazy][1];all();const i0=SL.findIndex(s=>'#'+s.id==location.hash);go(i0>=0?i0:0,false);fit();
+}
+</script>
+</body>
+</html>

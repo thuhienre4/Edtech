@@ -59,6 +59,7 @@ LH_I18N.add('en', {
   'Trong lớp đã có {}, vào lúc {}, đã trả lời {n} câu.': '{} is already in this class (joined at {}, {} answers).',
   'Trong lớp đã có {}, vào lúc {}, đã trả lời {n} câu, và bạn này đang ở trong lớp trên một máy khác.': '{} is already in this class (joined at {}, {} answers) and is connected on another device.',
   'Chọn "Đúng là mình" để vào lại, giữ nguyên điểm và câu trả lời.': 'Choose "Yes, it\'s me" to rejoin and keep your score and answers.',
+  'Bạn là {}? Bạn vừa bị thoát ra khỏi lớp.': 'Are you {}? You were disconnected from the class.', 'Vào lại: {}': 'Rejoin as {}',
   'Đúng là mình, vào lại': 'Yes, it\'s me', 'Không, mình là bạn khác': 'No, I\'m someone else', '← Nhập lại tên': '← Change name',
   'Họ và tên': 'Full name', 'Ví dụ: Nguyễn Văn An': 'e.g. Nguyen Van An',
   'Đang vào lớp…': 'Joining…', 'Mạng yếu, đang thử lại (lần {n})…': 'Weak network, retrying (attempt {})…',
@@ -141,7 +142,7 @@ LH_I18N.add('en', {
   'Không nhập được file.': 'Could not import the file.',
 
   /* ---------- bài tự học ---------- */
-  'Bài tự học{}': 'Self-study{}', 'Bài tự học': 'Self-study',
+  'Bài tự học{}': 'Self-study{}', 'Bài tự học': 'Self-study', 'Trình chiếu HTML': 'HTML slideshow',
   'File bài tự học bị lỗi': 'This self-study file is damaged', 'Hãy xin thầy cô gửi lại file.': 'Ask your teacher to send the file again.',
   '{n} trang · {n} câu có chấm điểm. Không cần mạng, bài làm tự lưu trên máy.': '{} pages · {} scored questions. No network needed; your work saves on this phone.',
   '{n} trang · làm được khi không có mạng': '{} pages · works offline',
@@ -186,6 +187,7 @@ LH_I18N.add('en', {
   'Slide “Làm chủ 24h”': '“Master your 24 hours” slides', '· trình chiếu sẵn': '· ready to present',
   'HĐTN 10 · Chủ đề 4': 'Experiential Activities 10 · Topic 4', '· Chủ động, tự tin trong học tập và giao tiếp (4 tiết)': '· Proactive and confident in learning and communication (4 periods)',
   'HĐTN 12 · Chủ đề 4': 'Experiential Activities 12 · Topic 4', '· Trách nhiệm với gia đình (4 tiết)': '· Responsibility to the family (4 periods)',
+  'HĐTN, HN THPT · Dùng AI thông minh, trung thực': 'Experiential Activities, Upper secondary · Using AI smartly and honestly', '· trình chiếu có trò chơi: đèn giao thông AI, phòng thí nghiệm prompt, đóng vai (2 tiết)': '· slideshow with games: AI traffic lights, prompt lab, role-play (2 periods)',
   'Quản lý 24h học viên': '24-hour student planner', '· theo dõi thời gian biểu': '· track timetables',
   'Đồng hồ lớp / Zoom': 'Class clock / Zoom', '· bấm giờ hoạt động': '· time activities',
   'Phiếu học sinh HĐ8': 'HĐ8 student worksheet', '· trò chơi, kế hoạch, tự đánh giá (học sinh mở trên điện thoại)': '· games, planning, self-assessment (students open it on their phones)',

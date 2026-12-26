@@ -1,6 +1,15 @@
 node_modules/
 dist/
-BaiGiang/
+BaiGiang/*
+!BaiGiang/roblox-hdtn10/
+BaiGiang/roblox-hdtn10/*
+!BaiGiang/roblox-hdtn10/HDTNHN-Lop10.rbxlx
+!BaiGiang/roblox-hdtn10/HDTNHN-Lop10-Web.html
+!BaiGiang/roblox-hdtn10/ServerScriptService/
+!BaiGiang/roblox-hdtn10/ServerScriptService/HDTNHNGame.server.lua
+!BaiGiang/roblox-hdtn10/StarterPlayer/
+!BaiGiang/roblox-hdtn10/StarterPlayer/StarterPlayerScripts/
+!BaiGiang/roblox-hdtn10/StarterPlayer/StarterPlayerScripts/HDTNHNGame.client.lua
 KetQua/
 TuHoc/
 cai-dat.json

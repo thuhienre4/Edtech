@@ -3,6 +3,8 @@
  * Mã do người bán tạo bằng tools/tao-ma-kich-hoat.js (khoá bí mật giữ riêng, không nằm trong mã nguồn). */
 'use strict';
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 
 // Khoá công khai: chỉ dùng để KIỂM TRA mã. Thay bằng lệnh: node tools/tao-ma-kich-hoat.js khoi-tao
 // BEGIN-PUBLIC-KEY
@@ -36,31 +38,75 @@ function verify(key, publicKey = PUBLIC_KEY, at = Date.now()) {
   return { ok: true, data: d, key: k };
 }
 
+/* Bản sao ngày bắt đầu dùng thử nằm ngoài thư mục chương trình (Windows: %APPDATA%\LopHocChung\trial.json),
+ * nên xoá cai-dat.json hay chép chương trình sang thư mục mới không làm lại được 30 ngày.
+ * Kiểm thử đặt LOPHOC_TRIAL_FILE để không đụng vào máy thật. */
+const IS_EXE = (() => { try { return require('node:sea').isSea(); } catch (e) { return false; } })();
+function defaultTrialFile() {
+  if (process.env.LOPHOC_TRIAL_FILE && !IS_EXE) return process.env.LOPHOC_TRIAL_FILE;   // file .exe không nghe biến này
+  if (process.platform !== 'win32') return '';
+  const base = process.env.APPDATA || (process.env.USERPROFILE ? path.join(process.env.USERPROFILE, 'AppData', 'Roaming') : '');
+  return base ? path.join(base, 'LopHocChung', 'trial.json') : '';
+}
+function fileStore(file) {
+  if (!file) return null;
+  return {
+    read() { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return null; } },
+    write(data) { try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(data)); } catch (e) { /* không ghi được: vẫn chạy */ } },
+  };
+}
+const num = x => (Number.isFinite(x) ? x : NaN);
+const minOf = list => { const v = list.filter(Number.isFinite); return v.length ? Math.min(...v) : NaN; };
+const maxOf = list => { const v = list.filter(Number.isFinite); return v.length ? Math.max(...v) : NaN; };
+const BACK_LIMIT = 2 * DAY;      // đồng hồ lùi quá 2 ngày so với lần dùng gần nhất: coi như đang ở lần dùng gần nhất
+const SEEN_STEP = 3600000;       // ghi lại "lần dùng gần nhất" mỗi giờ một lần, không ghi đĩa liên tục
+
+/* opts: publicKey, now (đồng hồ, để kiểm thử), store ({ read, write }; chương trình truyền trialStore(), không truyền = không dùng bản sao) */
 function createLicense(settings, save, opts = {}) {
   const pub = opts.publicKey || PUBLIC_KEY;
   const clock = opts.now || Date.now;
-  if (!Number.isFinite(settings.trialStart)) { settings.trialStart = clock(); save(); }
+  const store = opts.store || null;
+  const copy = (store && store.read()) || {};
+  // Ngày bắt đầu dùng thử = ngày sớm nhất đọc được; lần dùng gần nhất = lần muộn nhất.
+  const start = minOf([num(settings.trialStart), num(copy.trialStart)]);
+  let seen = maxOf([num(settings.lastSeen), num(copy.lastSeen)]);
+  if (!settings.license && typeof copy.license === 'string') settings.license = copy.license;   // cai-dat.json mất: vẫn giữ mã đã kích hoạt
+  settings.trialStart = Number.isFinite(start) ? start : clock();
+  /* Giờ dùng để tính hạn: đồng hồ máy, trừ khi bị chỉnh lùi quá 2 ngày so với lần dùng gần nhất. */
+  const at = () => { const t = clock(); return Number.isFinite(seen) && t < seen - BACK_LIMIT ? seen : t; };
+  function remember(force) {
+    const t = clock();
+    if (!force && Number.isFinite(seen) && t < seen + SEEN_STEP) return;
+    if (!Number.isFinite(seen) || t > seen) seen = t;
+    settings.lastSeen = seen; save();
+    if (store) store.write({ trialStart: settings.trialStart, lastSeen: seen, license: settings.license || undefined });
+  }
+  remember(true);
 
   function view() {
-    const t = clock();
+    remember(false);
+    const t = at();
     if (settings.license) {
       const r = verify(settings.license, pub, t);
       if (r.ok) return { mode: 'licensed', to: r.data.to || '', org: r.data.org || '', exp: r.data.exp || '', id: r.data.id || '' };
       if (r.expired) return { mode: 'expired', to: r.data.to || '', org: r.data.org || '', exp: r.data.exp, msg: r.msg };
     }
-    const left = Math.min(TRIAL_DAYS, Math.max(0, Math.ceil((settings.trialStart + TRIAL_DAYS * DAY - t) / DAY)));
+    const begin = Math.min(settings.trialStart, Number.isFinite(copy.trialStart) ? copy.trialStart : Infinity);
+    const left = Math.min(TRIAL_DAYS, Math.max(0, Math.ceil((begin + TRIAL_DAYS * DAY - t) / DAY)));
     return { mode: left > 0 ? 'trial' : 'ended', daysLeft: left };
   }
   const canTeach = () => { const m = view().mode; return m === 'licensed' || m === 'trial'; };
   const blockedMsg = () => (view().mode === 'expired' ? view().msg : `Đã hết ${TRIAL_DAYS} ngày dùng thử.`) +
     ' Vẫn mở được bài giảng và xem kết quả; để tiếp tục dạy, nhập mã kích hoạt ở Thư viện bài giảng.';
   function activate(key) {
-    const r = verify(key, pub, clock());
+    const r = verify(key, pub, at());
     if (!r.ok) return { ok: false, msg: r.msg };
-    settings.license = r.key; save();
+    settings.license = r.key; remember(true);
     return { ok: true, view: view() };
   }
   return { view, canTeach, blockedMsg, activate };
 }
 
-module.exports = { createLicense, verify, sign, TRIAL_DAYS, PREFIX };
+const trialStore = () => fileStore(defaultTrialFile());
+
+module.exports = { createLicense, verify, sign, trialStore, fileStore, TRIAL_DAYS, PREFIX };

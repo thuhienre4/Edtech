@@ -1,0 +1,506 @@
+{
+ "format": "lophoc-1",
+ "id": "hdtnai01",
+ "title": "HĐTN, HN THPT · Dùng AI thông minh trong học tập",
+ "author": "HĐTN, HN THPT",
+ "subject": "HĐTN, HN 10–12 · Học tập và hướng nghiệp thời AI · 45 phút",
+ "updated": 1795564800000,
+ "slides": [
+  {
+   "id": "hdtnai-01",
+   "text": "HĐTN, HN THPT · Học tập và định hướng nghề nghiệp trong thời đại AI\nMục tiêu 1: hiểu AI làm tốt việc gì, dễ sai ở đâu\nMục tiêu 2: viết câu lệnh (prompt) để AI giúp em HỌC, không làm hộ\nMục tiêu 3: kiểm chứng thông tin, bảo vệ dữ liệu, trung thực học thuật\nMục tiêu 4: nhận ra AI đang thay đổi nghề nghiệp và kĩ năng em cần rèn",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "45 phút · 4 hoạt động: Khởi động (7 phút) · Khám phá (13 phút) · Luyện tập (13 phút) · Vận dụng, cam kết (12 phút).\nChuẩn bị: máy chiếu; HS vào lớp bằng điện thoại (2 em dùng chung một máy nếu thiếu).\nBài này bổ sung cho bài KNS “Dùng AI thông minh, trung thực” (THPT 4): câu hỏi khác, nhấn mạnh kĩ năng viết câu lệnh và hướng nghiệp.\nTinh thần: không cấm đoán, không cổ vũ lạm dụng; giúp HS dùng AI có trách nhiệm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "text",
+   "title": "Dùng AI thông minh trong học tập"
+  },
+  {
+   "id": "hdtnai-02",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Giải thích bài chưa hiểu",
+    "Giải bài tập, tìm đáp án",
+    "Viết văn, làm thuyết trình",
+    "Dịch, học ngoại ngữ",
+    "Tìm thông tin, ý tưởng",
+    "Em chưa dùng AI"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Không chấm điểm. Nếu cột “Giải bài tập, tìm đáp án” cao nhất, đó là điểm xuất phát cho phần Khám phá: lấy đáp án từ AI thì nhanh, nhưng em có giỏi lên không?",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "poll",
+   "title": "Khởi động · Em thường nhờ AI việc gì nhất khi học?"
+  },
+  {
+   "id": "hdtnai-03",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Tò mò",
+    "Kiểm chứng",
+    "Sáng tạo",
+    "Trung thực"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 3 phút. Mỗi đội mang tên một phẩm chất của người học thời AI.\nChốt: “AI giúp em chạy nhanh hơn, nhưng em phải biết đường và tự chạy.”",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false,
+   "type": "race",
+   "title": "Khởi động · Đua tên lửa: đội nào về đích trước?"
+  },
+  {
+   "id": "hdtnai-04",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 2 phút. Chạm khi màn còn đỏ là bị loại lượt đó.\nChốt: “Với câu trả lời của AI cũng vậy: đừng vội dùng ngay. Dừng một nhịp, đọc kĩ, kiểm tra rồi mới dùng.”",
+   "mode": "",
+   "goal": 5,
+   "word": "",
+   "drop": false,
+   "type": "react",
+   "title": "Khởi động · Phản xạ nhanh: đừng chạm khi còn đỏ!"
+  },
+  {
+   "id": "hdtnai-05",
+   "text": "AI làm tốt: giải thích lại theo nhiều cách · tóm tắt · gợi ý ý tưởng · ra câu hỏi luyện tập · sửa lỗi diễn đạt\nAI dễ sai: bịa số liệu, trích dẫn (“ảo giác”) · kiến thức cũ · tính toán nhiều bước · hiểu sai bối cảnh Việt Nam, địa phương\nAI không thay em được: hiểu bài, ghi nhớ, tư duy phản biện, trải nghiệm, giá trị và lựa chọn của chính em",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 3 phút. Nếu có Internet, minh hoạ trực tiếp: hỏi chatbot một số liệu về địa phương (ví dụ dân số xã, phường em) rồi đối chiếu với nguồn chính thức.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "text",
+   "title": "Khám phá · AI giỏi gì, dễ sai gì?"
+  },
+  {
+   "id": "hdtnai-06",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. AI có thể bịa cả tên sách, bài báo, đường link nghe rất thật. Câu chữ tự tin không phải là bằng chứng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "tf",
+   "title": "AI trả lời rất tự tin, có nêu cả tên sách và tác giả, thì thông tin đó chắc chắn đúng."
+  },
+  {
+   "id": "hdtnai-07",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "ĐÚNG. Tự kiểm tra là một trong những cách học hiệu quả nhất. Nhớ đối chiếu đáp án với SGK.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "tf",
+   "title": "Nhờ AI ra 10 câu hỏi trắc nghiệm để tự ôn bài là cách dùng AI giúp học tốt hơn."
+  },
+  {
+   "id": "hdtnai-08",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "SAI. AI có thể đổi ý, hoặc khẳng định lại điều sai. Kiểm chứng là đối chiếu với nguồn độc lập, tin cậy: SGK, trang cơ quan nhà nước, báo chính thống, tài liệu thầy cô.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "tf",
+   "title": "Hỏi lại AI “Bạn có chắc không?” là đủ để kiểm chứng thông tin."
+  },
+  {
+   "id": "hdtnai-09",
+   "text": "",
+   "image": "",
+   "opts": [
+    "“Giải bài này cho tôi.”",
+    "“Cho tôi đáp án nhanh nhất.”",
+    "“Tôi là HS lớp 11. Hãy gợi ý từng bước, đừng cho đáp án cuối, hỏi lại tôi sau mỗi bước.”",
+    "“Viết lời giải thật dài để tôi chép.”"
+   ],
+   "ans": 2,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Câu lệnh tốt có 4 phần: BỐI CẢNH (em là ai, đang học gì) · NHIỆM VỤ (giải thích, gợi ý…) · GIỚI HẠN (không cho đáp án ngay, độ dài) · CÁCH TRÌNH BÀY (từng bước, bảng, ví dụ).",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "quiz",
+   "title": "Khám phá · Câu lệnh nào giúp em HỌC hiểu bài toán, chứ không chỉ lấy đáp án?"
+  },
+  {
+   "id": "hdtnai-10",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Bối cảnh",
+     "“Em là HS lớp 10, đang học bài Hô hấp tế bào.”"
+    ],
+    [
+     "Nhiệm vụ",
+     "“Giải thích sự khác nhau giữa hô hấp và quang hợp.”"
+    ],
+    [
+     "Giới hạn",
+     "“Dùng từ dễ hiểu, không quá 150 chữ.”"
+    ],
+    [
+     "Cách trình bày",
+     "“Trình bày bằng bảng so sánh, kèm 1 ví dụ đời sống.”"
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 2 phút. Chốt công thức: Bối cảnh + Nhiệm vụ + Giới hạn + Cách trình bày.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "match",
+   "title": "Khám phá · Ghép mỗi phần của câu lệnh với ví dụ"
+  },
+  {
+   "id": "hdtnai-11",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "AI tạo ra thông tin sai nhưng nghe rất thuyết phục: gọi là hiện tượng gì?",
+     "Ảo giác AI"
+    ],
+    [
+     "Yêu cầu em viết cho AI gọi là gì?",
+     "Câu lệnh (prompt)"
+    ],
+    [
+     "Ảnh, video, giọng nói giả do AI tạo ra gọi là gì?",
+     "Deepfake"
+    ],
+    [
+     "Nộp bài AI viết như bài của mình là vi phạm điều gì?",
+     "Trung thực học thuật"
+    ],
+    [
+     "Đối chiếu thông tin với nguồn độc lập, tin cậy gọi là gì?",
+     "Kiểm chứng"
+    ],
+    [
+     "Thảo luận: khi nào em KHÔNG nên dùng AI?",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 5 phút. Từ khoá: TƯ DUY PHẢN BIỆN. HS gõ đáp án trên điện thoại bất cứ lúc nào; đoán ra sớm được nhiều điểm.\nÔ thảo luận: giờ kiểm tra, bài thầy cô yêu cầu tự làm, khi phải nhập thông tin cá nhân, khi đang luyện kĩ năng nền (tính nhẩm, viết, đọc hiểu)…\nChốt: AI trả lời, nhưng em là người đặt câu hỏi và phán đoán.",
+   "mode": "",
+   "goal": 0,
+   "word": "Tư duy phản biện / Phản biện",
+   "drop": false,
+   "type": "reveal",
+   "title": "Luyện tập · Lật ô bí mật: kĩ năng quan trọng nhất khi dùng AI là gì?"
+  },
+  {
+   "id": "hdtnai-12",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Không sao, ai cũng làm thế",
+    "Cứ nộp, thầy cô không biết đâu",
+    "Tự lập dàn ý, viết bằng lời của mình; chỉ nhờ AI nhận xét bài đã viết và ghi rõ nếu có dùng",
+    "Đổi sang công cụ AI khác cho khó phát hiện"
+   ],
+   "ans": 2,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "Bài văn đo năng lực tư duy, diễn đạt của chính em. Dùng AI như “người đọc góp ý”, không phải “người viết hộ”. Làm theo quy định của thầy cô về mức độ được dùng AI.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "quiz",
+   "title": "Luyện tập · Lan nhờ AI viết bài nghị luận rồi sửa vài từ để nộp. Em góp ý cho Lan thế nào?"
+  },
+  {
+   "id": "hdtnai-13",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Ảnh căn cước, số điện thoại của mình",
+    "Mật khẩu tài khoản học trực tuyến",
+    "Đoạn văn em tự viết, đã bỏ tên và thông tin cá nhân",
+    "Bảng điểm có tên cả lớp"
+   ],
+   "ans": 2,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Dữ liệu nhập vào có thể được lưu và dùng lại. Không đưa thông tin cá nhân của mình và của người khác: tên, ảnh, số điện thoại, địa chỉ, điểm số, mật khẩu.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "quiz",
+   "title": "Luyện tập · Thông tin nào em CÓ THỂ đưa vào chatbot?"
+  },
+  {
+   "id": "hdtnai-14",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Tự đọc lại SGK, ghi chỗ chưa hiểu",
+    "Nhờ AI giải thích chỗ chưa hiểu theo cách khác",
+    "Đối chiếu lời giải thích với SGK, vở ghi",
+    "Nhờ AI ra câu hỏi để tự kiểm tra",
+    "Tự làm, tự chấm, ghi lại lỗi sai để ôn tiếp"
+   ],
+   "note": "⏱ 2 phút. Chốt: em tự làm trước, AI hỗ trợ, em kiểm chứng, em tự kiểm tra. AI ở giữa, em ở hai đầu.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "order",
+   "title": "Luyện tập · Ôn thi một chương cùng AI: sắp xếp đúng thứ tự"
+  },
+  {
+   "id": "hdtnai-15",
+   "text": "Nhiều nghề không mất đi mà THAY ĐỔI: kế toán, thiết kế, báo chí, y tế, dạy học, nông nghiệp… đều đang dùng AI\nViệc lặp lại dễ được tự động hoá; việc cần phán đoán, sáng tạo, giao tiếp, thấu cảm vẫn cần con người\nNghề mới xuất hiện: phân tích dữ liệu, kĩ sư AI, kiểm duyệt nội dung số…\nNgười biết dùng AI tốt sẽ có lợi thế hơn",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 3 phút. Hỏi nhanh 2–3 em: nghề em quan tâm đã dùng AI chưa, dùng vào việc gì? Liên hệ nội dung hướng nghiệp: tìm hiểu nhóm nghề, yêu cầu về phẩm chất và năng lực.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "text",
+   "title": "Hướng nghiệp · AI đang thay đổi nghề nghiệp thế nào?"
+  },
+  {
+   "id": "hdtnai-16",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Bác sĩ",
+     "Hỗ trợ đọc ảnh X-quang, phát hiện bệnh sớm"
+    ],
+    [
+     "Kĩ sư nông nghiệp",
+     "Dự báo sâu bệnh, thời tiết, tưới tiêu thông minh"
+    ],
+    [
+     "Nhà báo",
+     "Tóm tắt tài liệu, gỡ băng phỏng vấn; tự kiểm chứng trước khi đăng"
+    ],
+    [
+     "Giáo viên",
+     "Soạn câu hỏi luyện tập, giao bài phù hợp từng HS"
+    ]
+   ],
+   "items": [],
+   "note": "⏱ 2 phút. Nhấn mạnh: ở mọi nghề, con người vẫn chịu trách nhiệm cuối cùng về quyết định.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "match",
+   "title": "Hướng nghiệp · Ghép nghề với cách nghề đó đang dùng AI"
+  },
+  {
+   "id": "hdtnai-17",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Tư duy phản biện",
+    "Sáng tạo",
+    "Giao tiếp, hợp tác",
+    "Tự học suốt đời",
+    "Kĩ năng số, dùng công cụ AI",
+    "Ngoại ngữ"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Không có đáp án đúng. Chốt: những kĩ năng này em tự rèn qua học tập và trải nghiệm; AI chỉ là công cụ hỗ trợ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "poll",
+   "title": "Hướng nghiệp · Kĩ năng nào em thấy cần rèn nhất để không bị AI “bỏ lại phía sau”?"
+  },
+  {
+   "id": "hdtnai-18",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Gọi ngẫu nhiên, không lặp lại đến khi hết lượt cả lớp. Bạn được gọi nhận thử thách ở slide sau.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "wheel",
+   "title": "Vận dụng · Ai nhận thử thách?"
+  },
+  {
+   "id": "hdtnai-19",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Viết câu lệnh nhờ AI giải thích (không làm hộ) một bài em đang học",
+    "Nêu 2 cách kiểm chứng một số liệu AI đưa ra",
+    "Kể 1 nghề em thích và cách nghề đó dùng AI",
+    "Nêu 1 việc em sẽ không nhờ AI làm thay",
+    "Đóng vai: khuyên bạn đang chép bài AI",
+    "Nêu 1 thông tin không bao giờ đưa vào chatbot",
+    "Biến câu “Giải bài này” thành câu lệnh tốt",
+    "Nêu 1 kĩ năng AI không thay em được, vì sao"
+   ],
+   "note": "⏱ 6 phút. Câu lệnh mẫu: “Em là HS lớp …, đang học bài …. Hãy giải thích … bằng ví dụ đời sống, từng bước, đừng cho đáp án cuối, hỏi lại em sau mỗi bước.”",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true,
+   "type": "wheel",
+   "title": "Vận dụng · Vòng quay thử thách AI"
+  },
+  {
+   "id": "hdtnai-20",
+   "text": "1. Tự làm trước, hỏi AI sau: AI là gia sư, không phải người làm hộ\n2. Câu lệnh rõ: Bối cảnh + Nhiệm vụ + Giới hạn + Cách trình bày\n3. Luôn kiểm chứng: AI có thể sai một cách rất tự tin\n4. Không đưa dữ liệu cá nhân của mình và người khác vào AI\n5. Trung thực: ghi rõ khi dùng AI, làm theo quy định của thầy cô",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Giao việc về nhà (nộp đầu tiết sau): chọn 1 khái niệm khó ở môn bất kì → viết câu lệnh theo công thức 4 phần → ghi lại câu trả lời của AI → đối chiếu SGK, đánh dấu chỗ đúng, sai, thiếu → viết lại bằng lời của mình (3–5 câu).",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "text",
+   "title": "Ghi nhớ: 5 nguyên tắc dùng AI thông minh"
+  },
+  {
+   "id": "hdtnai-21",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 2 phút. Gợi ý gõ ngắn, ví dụ “tự ra đề ôn tập”, “giải thích bài khó”. Mở Bảng xếp hạng (phím B) để công bố người thắng các trò chơi.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "cloud",
+   "title": "Cam kết · Từ tuần này, em sẽ dùng AI để… (vài từ)"
+  },
+  {
+   "id": "hdtnai-22",
+   "text": "",
+   "image": "",
+   "opts": [
+    "⭐ Chưa tự tin",
+    "⭐⭐ Hơi tự tin",
+    "⭐⭐⭐ Khá tự tin",
+    "⭐⭐⭐⭐ Rất tự tin"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Tự đánh giá, không chấm điểm. Em nào chọn 1–2 sao: gợi ý xem lại 5 nguyên tắc và làm kĩ bài tập về nhà.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "poll",
+   "title": "Tự đánh giá · Sau bài học, em tự tin dùng AI đúng cách cho việc học ở mức nào?"
+  }
+ ]
+}

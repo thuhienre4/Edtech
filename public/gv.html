@@ -325,7 +325,7 @@ async function showLib(){view='lib';document.body.classList.remove('present');
     <div id="libList" class="libgrid"><p class="muted">Đang đọc thư viện…</p></div>
     <div class="help">
       <div><h3>Đưa slide PowerPoint vào bài</h3><ol class="small"><li>Trong PowerPoint: <b>File → Export (Xuất) → Change File Type → PNG</b>, chọn <b>All Slides</b>.</li><li>Ở đây: Soạn bài mới → <b>+ Thêm ảnh slide</b> → chọn tất cả ảnh vừa xuất (Ctrl+A).</li><li>Chèn trò chơi vào giữa các slide.</li></ol></div>
-      <div><h3>Chia sẻ bài cho đồng nghiệp</h3><ol class="small"><li>Bấm <b>Xuất file</b> trên thẻ bài → được file <b>.lophoc</b>.</li><li>Gửi qua USB, Zalo hoặc email.</li><li>Đồng nghiệp bấm <b>Nhập file bài giảng</b>, hoặc chép file vào thư mục kho bài.</li></ol></div>
+      <div><h3>Chia sẻ bài cho đồng nghiệp</h3><ol class="small"><li>Bấm <b>Xuất file</b> trên thẻ bài → được file <b>.lophoc</b>.</li><li>Gửi qua USB, Zalo hoặc email.</li><li>Đồng nghiệp bấm <b>Nhập file bài giảng</b>, hoặc chép file vào thư mục kho bài.</li><li>Cần chiếu ở máy không cài app: bấm <b>Trình chiếu HTML</b> → được một file mở bằng Chrome/Edge, không cần mạng.</li></ol></div>
       <div><h3>Công cụ offline</h3><ol class="small" style="list-style:none;padding:0;display:flex;flex-direction:column;gap:6px">
         <li><a href="/cong-cu/quiz-lop-hoc.html" target="_blank">Quiz lớp học</a> · câu hỏi nhanh, chấm điểm</li>
         <li><a href="/cong-cu/lam-chu-24h-slide.html" target="_blank">Slide “Làm chủ 24h”</a> · trình chiếu sẵn</li>
@@ -334,7 +334,8 @@ async function showLib(){view='lib';document.body.classList.remove('present');
         <li><a href="/cong-cu/phieu-hd8.html" target="_blank">Phiếu học sinh HĐ8</a> · trò chơi, kế hoạch, tự đánh giá (học sinh mở trên điện thoại)</li>
         <li><a href="/cong-cu/hdtn10-chu-de-4.html" target="_blank">HĐTN 10 · Chủ đề 4</a> · Chủ động, tự tin trong học tập và giao tiếp (4 tiết)</li>
         <li><a href="/cong-cu/hdtn11-chu-de-4.html" target="_blank">HĐTN 11 · Chủ đề 4</a> · Trò chơi “Cả nhà cùng giải”: Trách nhiệm với gia đình (2–4 đội)</li>
-        <li><a href="/cong-cu/hdtn12-chu-de-4.html" target="_blank">HĐTN 12 · Chủ đề 4</a> · Trách nhiệm với gia đình (4 tiết)</li></ol>
+        <li><a href="/cong-cu/hdtn12-chu-de-4.html" target="_blank">HĐTN 12 · Chủ đề 4</a> · Trách nhiệm với gia đình (4 tiết)</li>
+        <li><a href="/cong-cu/hdtn-ai-trung-thuc.html" target="_blank">HĐTN, HN THPT · Dùng AI thông minh, trung thực</a> · trình chiếu có trò chơi: đèn giao thông AI, phòng thí nghiệm prompt, đóng vai (2 tiết)</li></ol>
         <p class="small muted" style="margin:6px 0 0">Mỗi công cụ cũng có file riêng trong thư mục CongCu, mở được khi không chạy chương trình.</p></div>
       <div><h3>Cho học sinh tự học ở nhà</h3><ol class="small"><li>Bấm <b>Bài tự học</b> trên thẻ bài → được 1 file HTML, gửi cho học sinh qua Zalo (hoặc học sinh bấm tải ngay trên điện thoại khi đang trong lớp).</li><li>Học sinh mở file bằng trình duyệt, học và làm bài <b>không cần mạng</b>.</li><li>Kết quả tự gửi về khi điện thoại vào Wi-Fi lớp, hoặc học sinh gửi file kết quả để thầy cô nhập ở <b>Tiến độ học sinh</b>.</li></ol></div>
       <div><h3>Dạy trên lớp, không cần Internet</h3><ol class="small"><li>Laptop tự phát Wi-Fi lớp khi mở chương trình (hoặc dùng bộ phát / Wi-Fi điện thoại). Bấm <b>In thẻ vào lớp</b> một lần, dùng cả năm.</li><li>Bấm <b>Dạy bài này</b>, chiếu mã QR, học sinh quét để vào lớp.</li><li>Kết quả tự lưu thành file Excel trong thư mục KetQua.</li></ol></div>
@@ -363,7 +364,7 @@ async function loadLib(){let d;try{d=await getJSON('/api/lessons')}catch(e){$('#
     return `<div class="lcard" data-id="${esc(l.id)}"><div><h3>${esc(l.title)}</h3><div class="muted small">${esc([l.subject,l.author].filter(Boolean).join(' · ')||'—')}</div></div>
       <div class="row small"><span class="tag">${l.n} slide</span>${games}</div>
       <div class="muted small">Sửa lần cuối ${H.date(l.updated)} · ${(l.size/1024/1024).toFixed(1)} MB</div>
-      <div class="acts"><button class="cb pri" data-a="teach">Dạy bài này</button><button class="cb" data-a="edit">Sửa</button><a class="cb" data-a="dl" href="/api/lesson?id=${encodeURIComponent(l.id)}&download=1&${pq()}" style="text-decoration:none;color:inherit">Xuất file</a><a class="cb" href="/api/selfstudy?id=${encodeURIComponent(l.id)}&${pq()}" style="text-decoration:none;color:inherit" title="File HTML học sinh mở trên điện thoại, học và làm bài không cần mạng">Bài tự học</a><button class="cb" data-a="dup">Nhân bản</button><button class="cb" data-a="del">Xoá</button></div></div>`}).join('');
+      <div class="acts"><button class="cb pri" data-a="teach">Dạy bài này</button><button class="cb" data-a="edit">Sửa</button><a class="cb" data-a="dl" href="/api/lesson?id=${encodeURIComponent(l.id)}&download=1&${pq()}" style="text-decoration:none;color:inherit">Xuất file</a><a class="cb" href="/api/selfstudy?id=${encodeURIComponent(l.id)}&${pq()}" style="text-decoration:none;color:inherit" title="File HTML học sinh mở trên điện thoại, học và làm bài không cần mạng">Bài tự học</a><a class="cb" href="/api/presentation?id=${encodeURIComponent(l.id)}&${pq()}" style="text-decoration:none;color:inherit" title="File HTML để trình chiếu trên máy chiếu, không cần app, không cần mạng; giáo viên điều khiển các trò chơi">Trình chiếu HTML</a><button class="cb" data-a="dup">Nhân bản</button><button class="cb" data-a="del">Xoá</button></div></div>`}).join('');
   box.querySelectorAll('.lcard').forEach(c=>{const id=c.dataset.id;
     c.querySelector('[data-a=teach]').onclick=()=>startTeach(id);
     c.querySelector('[data-a=edit]').onclick=()=>openEditor(id);
@@ -689,9 +690,12 @@ function renderCtl(){const sl=S.slide,c=$('#ctl');let h='<h3>Hoạt động</h3>
     const rs=$('#resetBtn');if(rs)twoStep(rs,()=>act('resetSlide'),'Bấm lần nữa để xoá')}}
 function renderSide(){const st=S.students,on=st.filter(s=>s.online).length,sl=S.slide,ask=sl&&['quiz','tf','poll','cloud','match','order'].includes(sl.type);
   $('#scount').textContent=`${st.length} vào lớp · ${on} trực tuyến`;
-  const sh=st.length?st.map(s=>{let t=H.hhmm(s.joined),cls='';if(ask){if(s.answered){t='✓ đã trả lời';cls='ok';if(s.ok===false){t=s.frac>0?`đúng ${Math.round(s.frac*100)}%`:'✕ sai';cls='no'}}else t='chưa trả lời'}
+  let sh=st.length?st.map(s=>{let t=H.hhmm(s.joined),cls='';if(ask){if(s.answered){t='✓ đã trả lời';cls='ok';if(s.ok===false){t=s.frac>0?`đúng ${Math.round(s.frac*100)}%`:'✕ sai';cls='no'}}else t='chưa trả lời'}
     return `<div class="stu"><span class="d${s.online?' on':''}" title="${s.online?'Đang kết nối':'Mất kết nối'}"></span><span class="nm" title="${esc(s.name)}">${esc(s.name)}</span><span class="s ${cls}">${esc(t)}</span><button class="ib" data-kick="${s.id}" aria-label="Xoá ${esc(s.name)}">✕</button></div>`}).join('')
     :'<p class="muted small" style="margin:0">Chưa có học sinh. Chiếu sảnh chờ hoặc bấm “Mã QR vào lớp”.</p>';
+  // nhắc kín đáo (chỉ trên laptop, không hiện trên màn chiếu): một máy vào lớp bằng tên bạn đang trực tuyến…
+  const al=(S.alerts||[]).slice(-3).reverse();
+  if(al.length)sh=`<div class="small" style="background:#FFF6E0;border:1px solid #F0D49A;border-radius:8px;padding:6px 8px;margin-bottom:6px;color:#6B4A00">${al.map(a=>`<div>⚠ ${H.hhmm(a.at)} · ${esc(a.msg)}</div>`).join('')}</div>`+sh;
   const sl2=$('#slist');if(sl2.dataset.h!==sh){sl2.innerHTML=sh;sl2.dataset.h=sh}
   const rk=S.rank.slice(0,10).map((r,i)=>`<div class="rk"><span class="num muted">${i+1}</span><span>${esc(r.name)}</span><span class="p">${H.vn(r.pts)}</span></div>`).join('')||'<p class="muted small" style="margin:0">Chưa có điểm.</p>';
   if($('#rank').dataset.h!==rk){$('#rank').innerHTML=rk;$('#rank').dataset.h=rk}

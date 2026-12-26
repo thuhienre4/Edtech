@@ -1,0 +1,417 @@
+{
+ "format": "lophoc-1",
+ "id": "hdtn11cd4b",
+ "title": "HĐTN 11 · Chủ đề 4 · Đấu trường Gia đình: 6 vòng trò chơi",
+ "author": "HĐTN, HN 11 – Kết nối tri thức",
+ "subject": "HĐTN, HN 11 · Chủ đề 4 · trò chơi 35–40 phút",
+ "updated": 1795564800000,
+ "slides": [
+  {
+   "id": "hdtn11cd4b-01",
+   "text": "HĐTN, HN 11 · Chủ đề 4: Trách nhiệm với gia đình\n6 vòng chơi: Đua tên lửa · Lật ô bí mật · Ghép đôi · Phản xạ nhanh · Đúng/Sai – Trắc nghiệm · Vòng quay thử thách\nVào lớp trên điện thoại, chơi càng đúng, càng nhanh càng nhiều điểm",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Bài chơi 35–40 phút, dùng ôn tập hoặc tổng kết Chủ đề 4. Muốn chơi ngắn (15 phút): chọn Đua tên lửa + Lật ô bí mật + Vòng quay thử thách.\nĐối chiếu SGK KNTT: Quan tâm, chăm sóc ↔ HĐ1, HĐ5 · Mâu thuẫn ↔ HĐ2, HĐ5 · Việc nhà ↔ HĐ3, HĐ6 · Chi tiêu, tiết kiệm ↔ HĐ4, HĐ7, HĐ8.\nBài này bổ sung cho bài “Cả nhà cùng giải” (câu hỏi khác, trò chơi khác).",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "text",
+   "title": "Đấu trường Gia đình"
+  },
+  {
+   "id": "hdtn11cd4b-02",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Nấu cơm, rửa bát",
+    "Quét dọn nhà cửa",
+    "Giặt, phơi, gấp quần áo",
+    "Chăm em nhỏ / ông bà",
+    "Đi chợ, mua đồ",
+    "Em chưa làm thường xuyên"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 1 phút. Không chấm điểm. Nếu cột “Em chưa làm thường xuyên” cao, nhấn mạnh lại ở câu Đúng/Sai đầu tiên.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "poll",
+   "title": "Khảo sát nhanh: việc nhà em làm thường xuyên nhất là gì?"
+  },
+  {
+   "id": "hdtn11cd4b-03",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Yêu thương",
+    "Sẻ chia",
+    "Trách nhiệm",
+    "Gắn kết"
+   ],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Mỗi đội mang tên một giá trị của gia đình. Lượt 1 chơi bình thường; trước lượt 2 cho các đội 30 giây bàn cách thay nhau chạm rồi bấm Đua lại.\nChốt: “Việc nhà cũng như cuộc đua này: ai cũng góp một tay thì cả nhà về đích nhanh hơn.”",
+   "mode": "",
+   "goal": 40,
+   "word": "",
+   "drop": false,
+   "type": "race",
+   "title": "Khởi động: đội nào về đích trước?"
+  },
+  {
+   "id": "hdtn11cd4b-04",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Kĩ năng nhìn vào mắt người nói, không ngắt lời, không vội phán xét?",
+     "Lắng nghe"
+    ],
+    [
+     "Khoản chi bắt buộc như tiền điện, nước, học phí gọi là chi gì?",
+     "Chi thiết yếu"
+    ],
+    [
+     "Cả nhà ngồi lại thống nhất ai làm việc gì, khi nào: gọi là gì?",
+     "Phân công việc nhà"
+    ],
+    [
+     "Việc đầu tiên nên làm khi xảy ra mâu thuẫn với người thân?",
+     "Bình tĩnh"
+    ],
+    [
+     "Sổ hoặc ứng dụng ghi lại mọi khoản tiền vào, ra của gia đình?",
+     "Sổ thu chi"
+    ],
+    [
+     "Thảo luận: ông bà ở xa, em có thể quan tâm bằng cách nào?",
+     ""
+    ]
+   ],
+   "items": [],
+   "note": "Từ khoá: THẤU HIỂU. Học sinh gõ đáp án trên điện thoại bất cứ lúc nào; ai đoán ra sớm được nhiều điểm.\nÔ thảo luận: gọi điện, gọi video, gửi ảnh, về thăm dịp nghỉ, nhờ bố mẹ chuyển lời hỏi thăm…\nChốt: muốn quan tâm đúng cách, hoá giải mâu thuẫn hay cùng nhau chi tiêu, trước hết phải hiểu nhau.",
+   "mode": "",
+   "goal": 0,
+   "word": "Thấu hiểu / Sự thấu hiểu",
+   "drop": false,
+   "type": "reveal",
+   "title": "Lật ô bí mật: điều gì giúp các thành viên gia đình gần nhau hơn?"
+  },
+  {
+   "id": "hdtn11cd4b-05",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [
+    [
+     "Nhắc ông uống thuốc, đưa bà đi khám",
+     "Quan tâm, chăm sóc người thân"
+    ],
+    [
+     "Bình tĩnh nói chuyện lại khi bất đồng với bố mẹ",
+     "Giải quyết mâu thuẫn"
+    ],
+    [
+     "Tự giác rửa bát, dọn phòng theo bảng phân công",
+     "Tham gia việc nhà"
+    ],
+    [
+     "Ghi chép chi tiêu, cắt bớt khoản chưa cần",
+     "Chi tiêu hợp lí, tiết kiệm"
+    ]
+   ],
+   "items": [],
+   "note": "Bốn nhóm trách nhiệm này cũng là bốn mạch chính của Chủ đề 4.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "match",
+   "title": "Ghép đôi: mỗi việc làm thể hiện trách nhiệm nào với gia đình?"
+  },
+  {
+   "id": "hdtn11cd4b-06",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Chạm khi màn còn đỏ là bị loại lượt đó.\nChốt: “Khi người thân nói điều làm em khó chịu, phản ứng ngay thường là phản ứng sai. Dừng một nhịp, hít thở, rồi mới trả lời.”",
+   "mode": "",
+   "goal": 5,
+   "word": "",
+   "drop": false,
+   "type": "react",
+   "title": "Phản xạ nhanh: ai giữ được bình tĩnh?"
+  },
+  {
+   "id": "hdtn11cd4b-07",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "Sai. Ở tuổi 16–17, em làm được hầu hết việc nhà. Biết sắp xếp để vừa học vừa phụ giúp gia đình là biểu hiện của sự trưởng thành.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "tf",
+   "title": "Đúng hay sai: “Học sinh lớp 11 còn nhỏ, lo học là đủ, chưa cần làm việc nhà.”"
+  },
+  {
+   "id": "hdtn11cd4b-08",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "Đúng. Chọn đúng thời điểm giúp lời nói được lắng nghe, tránh làm mâu thuẫn lớn thêm.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "tf",
+   "title": "Đúng hay sai: “Khi bố mẹ đang nóng giận, nên đợi mọi người bình tĩnh rồi mới trình bày ý kiến.”"
+  },
+  {
+   "id": "hdtn11cd4b-09",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 1,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "Sai. Tiết kiệm là chi đúng, chi đủ cho việc cần, và để dành một phần cho mục tiêu và việc bất ngờ.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "tf",
+   "title": "Đúng hay sai: “Tiết kiệm nghĩa là không chi tiêu gì cả.”"
+  },
+  {
+   "id": "hdtn11cd4b-10",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đúng",
+    "Sai"
+   ],
+   "ans": 0,
+   "time": 15,
+   "pairs": [],
+   "items": [],
+   "note": "Đúng. Người cao tuổi rất cần được trò chuyện và lắng nghe; thời gian dành cho nhau là món quà quý.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "tf",
+   "title": "Đúng hay sai: “Ngồi nghe ông bà kể chuyện ngày xưa cũng là một cách quan tâm.”"
+  },
+  {
+   "id": "hdtn11cd4b-11",
+   "text": "",
+   "image": "",
+   "opts": [
+    "1.500.000 đồng",
+    "3.000.000 đồng",
+    "4.500.000 đồng",
+    "7.500.000 đồng"
+   ],
+   "ans": 1,
+   "time": 25,
+   "pairs": [],
+   "items": [],
+   "note": "20% × 15.000.000 = 3.000.000 đồng. (50% = 7,5 triệu cho nhu cầu thiết yếu; 30% = 4,5 triệu cho mong muốn.) Đây là gợi ý tham khảo, mỗi nhà điều chỉnh theo thực tế.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "quiz",
+   "title": "Gia đình có thu nhập 15 triệu đồng/tháng. Theo quy tắc 50/30/20, khoản để tiết kiệm mỗi tháng là bao nhiêu?"
+  },
+  {
+   "id": "hdtn11cd4b-12",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Đòi bố mẹ mua bằng được",
+    "Hoãn lại, tự để dành từ tiền tiêu vặt",
+    "Vay bạn trước rồi tính sau",
+    "Mua trả góp qua ứng dụng"
+   ],
+   "ans": 1,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Phân biệt “cần” và “muốn”; khoản “muốn” thì có thể chờ và tự tiết kiệm. Vay bạn hay trả góp khi chưa có thu nhập dễ thành gánh nặng.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "quiz",
+   "title": "Em muốn mua tai nghe 600.000 đồng, nhưng tháng này nhà đang phải chi nhiều. Em nên làm gì?"
+  },
+  {
+   "id": "hdtn11cd4b-13",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Im lặng rồi vẫn đi",
+    "Giận dỗi, không nói chuyện với bố mẹ",
+    "Hỏi rõ lí do, nói kế hoạch cụ thể để bố mẹ yên tâm",
+    "Nói dối là đi học nhóm"
+   ],
+   "ans": 2,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Hiểu nỗi lo của bố mẹ (an toàn, chi phí) và đưa thông tin rõ ràng: đi với ai, ở đâu, mấy giờ về, liên lạc thế nào. Nếu bố mẹ vẫn chưa đồng ý, hãy tôn trọng và hẹn dịp khác.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "quiz",
+   "title": "Bố mẹ không đồng ý cho em đi chơi xa cùng các bạn. Cách ứng xử phù hợp nhất là gì?"
+  },
+  {
+   "id": "hdtn11cd4b-14",
+   "text": "",
+   "image": "",
+   "opts": [
+    "Lập thời gian biểu, xen việc nhà vào giờ nghỉ giữa các buổi học",
+    "Dồn hết đến cuối tuần làm một lần",
+    "Nhờ em nhỏ làm hộ",
+    "Đợi bố mẹ nhắc mới làm"
+   ],
+   "ans": 0,
+   "time": 20,
+   "pairs": [],
+   "items": [],
+   "note": "Việc nhỏ làm đều mỗi ngày (10–15 phút) nhẹ hơn dồn một lần. Có thể trao đổi với bố mẹ để đổi buổi trùng lịch học.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "quiz",
+   "title": "Lịch học dày, em nên sắp xếp thế nào để vẫn làm tốt phần việc nhà được giao?"
+  },
+  {
+   "id": "hdtn11cd4b-15",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Xác định tổng thu nhập",
+    "Liệt kê và ưu tiên các khoản chi thiết yếu",
+    "Để riêng một khoản tiết kiệm",
+    "Chia phần còn lại cho các mong muốn",
+    "Ghi chép và điều chỉnh cuối tháng"
+   ],
+   "note": "Nguyên tắc chung: tổng chi không vượt thu nhập. Tiết kiệm nên để ra trước, không phải “còn dư mới để”.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "order",
+   "title": "Sắp xếp các bước lập kế hoạch chi tiêu cho gia đình"
+  },
+  {
+   "id": "hdtn11cd4b-16",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "Quay chọn học sinh, rồi chuyển sang slide sau để quay thử thách cho bạn đó.",
+   "mode": "names",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "wheel",
+   "title": "Ai nhận thử thách tiếp theo?"
+  },
+  {
+   "id": "hdtn11cd4b-17",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [
+    "Kể 1 việc nhà em đã làm tuần này",
+    "Nói lời cảm ơn bố/mẹ như đang nói thật",
+    "Đóng vai hoà giải 2 anh em tranh điều khiển TV",
+    "Kể 3 khoản chi thiết yếu của nhà em",
+    "Gợi ý 1 cách tiết kiệm điện, nước",
+    "Kể 1 món em tự nấu được cho cả nhà",
+    "Miễn thử thách: cả lớp vỗ tay",
+    "Được chọn 1 bạn làm thay"
+   ],
+   "note": "Ô đã trúng sẽ không quay lại. Mỗi thử thách 30–60 giây; thầy cô có thể cộng điểm thưởng cho đội của bạn thực hiện.",
+   "mode": "items",
+   "goal": 0,
+   "word": "",
+   "drop": true,
+   "type": "wheel",
+   "title": "Vòng quay thử thách gia đình"
+  },
+  {
+   "id": "hdtn11cd4b-18",
+   "text": "",
+   "image": "",
+   "opts": [],
+   "ans": 0,
+   "time": 0,
+   "pairs": [],
+   "items": [],
+   "note": "⏱ 3 phút. Gợi ý gõ ngắn, ví dụ “nấu cơm tối thứ Bảy”. Mở Bảng xếp hạng (phím B) để công bố người thắng. Giao việc về nhà: ghi lại hoặc chụp ảnh việc đã làm để chia sẻ đầu tiết sau.",
+   "mode": "",
+   "goal": 0,
+   "word": "",
+   "drop": false,
+   "type": "cloud",
+   "title": "Tuần này em cam kết làm một việc cụ thể nào cho gia đình?"
+  }
+ ]
+}

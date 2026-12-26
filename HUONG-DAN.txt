@@ -69,7 +69,10 @@ Một chương trình cho cả thầy cô và học sinh:
 3. CHO HỌC SINH TỰ HỌC Ở NHÀ (không cần mạng)
 ---------------------------------------------
   Cách 1: Trên thẻ bài, bấm "Bài tự học" → được 1 file .html. Gửi file cho học sinh qua Zalo.
-  Cách 2: Khi đang trong lớp, học sinh bấm "Tải bài này để tự học" ngay trên điện thoại.
+  Cách 2: Học sinh tải ngay trên điện thoại, SAU KHI thầy cô bấm "Kết thúc buổi học".
+          Bài tự học có sẵn đáp án, nên trong giờ học nút "Tải bài này để tự học" mờ đi và báo
+          "Bài tự học sẽ tải được sau khi thầy cô kết thúc buổi học". Kết thúc buổi học xong,
+          điện thoại còn mở trang lớp sẽ hiện nút "Tải bài này để tự học" cho bài vừa học.
 
   Học sinh mở file bằng trình duyệt (Chrome/Safari), nhập họ tên, học từng trang và làm bài.
   Bài làm tự lưu trên điện thoại. Làm xong:

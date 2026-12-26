@@ -1,0 +1,17 @@
+Thay đổi trong 2.0.2
+--------------------
+- Chấm điểm công bằng hơn: điểm trắc nghiệm tính theo thời gian chương trình trên laptop đo được,
+  câu trả lời gửi sau khi hết giờ hoặc sau khi thầy cô đã chuyển slide không được tính.
+- Bài tự học của bài đang dạy chỉ tải được sau khi thầy cô bấm "Kết thúc buổi học".
+  Kết thúc xong, điện thoại học sinh còn mở trang lớp sẽ hiện nút tải bài vừa học.
+- Ảnh bí mật của trò chơi "Lật ô bí mật" chỉ hiện trên điện thoại khi thầy cô công bố từ khoá.
+- Mỗi điện thoại vào lớp được tối đa 3 tên trong một buổi. Nếu một máy báo "Máy này đã vào lớp
+  với 3 tên", thầy cô xoá tên thừa trong danh sách Học sinh là máy đó vào lại được.
+- Màn hình giáo viên nhắc nhỏ khi một bạn vào lớp từ máy khác trong lúc máy cũ của bạn đó
+  vẫn đang kết nối, để thầy cô kiểm tra.
+- File kết quả (Excel) mở an toàn hơn với các họ tên có ký tự đặc biệt.
+- Nút "Sửa lỗi kết nối" và "Cho phép tới 128 máy" chạy đúng cả khi thư mục chương trình
+  có dấu cách hoặc tên tiếng Việt.
+- Chương trình chạy ổn định hơn và an toàn hơn khi mở màn hình giáo viên từ máy khác.
+- Bài giảng, kết quả, bài tự học, cài đặt và mã kích hoạt của bản 2.0.1 dùng tiếp được ngay,
+  không cần làm gì thêm.

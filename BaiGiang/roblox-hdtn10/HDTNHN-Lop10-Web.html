@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6ef">
+  <title>Hành trình chủ động, tự tin · HĐTNHN lớp 10</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17364b;
+      --muted: #647987;
+      --paper: #f3f6ef;
+      --white: #fffefa;
+      --green: #187c68;
+      --green-dark: #116653;
+      --gold: #f2b35e;
+      --line: #e2e9df;
+      --shadow: 0 16px 42px rgba(27, 57, 57, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 2%, rgba(201, 231, 205, .6), transparent 30rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+    }
+
+    .topbar, .brand, .score-row, .section-heading, .station-top, .dialog-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar { margin-bottom: 24px; }
+    .brand { justify-content: flex-start; gap: 11px; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      background: var(--green);
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 7px 16px rgba(24, 124, 104, .2);
+    }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .02em; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .offline-pill {
+      padding: 8px 12px;
+      border: 1px solid #dce8dc;
+      border-radius: 999px;
+      color: #426b59;
+      background: rgba(255, 254, 250, .8);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(300px, 1.15fr);
+      gap: 24px;
+      overflow: hidden;
+      padding: clamp(26px, 5vw, 52px);
+      border-radius: 28px;
+      color: white;
+      background: linear-gradient(118deg, #173e55 0%, #216f68 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      position: absolute;
+      right: -80px;
+      bottom: -180px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 75px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: #bde2ce;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 610px;
+      margin: 14px 0 12px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.03;
+      letter-spacing: -.045em;
+    }
+    h1 span { color: #f4c777; }
+    .hero-copy {
+      max-width: 510px;
+      margin: 0;
+      color: #deeee7;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 25px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 12px;
+      color: #19384b;
+      background: #f4c777;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .primary-button:hover { transform: translateY(-2px); background: #ffda92; }
+    .primary-button:focus-visible, .station-card:focus-visible, .choice:focus-visible,
+    .quiet-button:focus-visible, .close-button:focus-visible {
+      outline: 3px solid #f1a94f;
+      outline-offset: 3px;
+    }
+
+    .world-frame {
+      position: relative;
+      z-index: 1;
+      min-height: 320px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,.65);
+      border-radius: 20px;
+      background: linear-gradient(#9bd9ed 0%, #c7edf3 57%, #8ecb88 58%, #61a96f 100%);
+      box-shadow: inset 0 0 35px rgba(255,255,255,.2), 0 12px 25px rgba(8,28,38,.22);
+    }
+    .world-canvas {
+      display: block;
+      width: 100%;
+      height: 320px;
+      touch-action: none;
+    }
+    .world-label, .world-hint, .world-controls {
+      position: absolute;
+      z-index: 2;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 10px;
+      color: #17364b;
+      background: rgba(255,254,250,.9);
+      box-shadow: 0 4px 12px rgba(15,44,55,.12);
+    }
+    .world-label {
+      top: 12px;
+      left: 12px;
+      padding: 7px 10px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+    .world-hint {
+      right: 12px;
+      bottom: 47px;
+      left: 12px;
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+    .world-controls {
+      right: 12px;
+      bottom: 10px;
+      left: 12px;
+      padding: 7px 10px;
+      color: #48606a;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .world-canvas:focus-visible { outline: 3px solid #f1a94f; outline-offset: -5px; }
+
+    .progress-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 18px;
+      align-items: center;
+      margin: 20px 0 34px;
+      padding: 17px 20px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--white);
+      box-shadow: 0 8px 22px rgba(27,57,57,.04);
+    }
+    .progress-label { font-size: 13px; font-weight: 800; }
+    .progress-count { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #eaf0e9;
+    }
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #2d9a79, #b3c96a);
+      transition: width .3s ease;
+    }
+    .score-badge {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      min-width: 112px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      color: #72511f;
+      background: #fff4d8;
+      text-align: center;
+    }
+    .score-badge strong { display: block; font-size: 21px; }
+    .score-badge span { font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+
+    .section-heading { align-items: end; margin-bottom: 15px; }
+    .section-kicker { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .13em; }
+    h2 { margin: 5px 0 0; font-size: 24px; letter-spacing: -.025em; }
+    .section-hint { max-width: 300px; margin: 0; color: var(--muted); font-size: 12px; text-align: right; }
+    .station-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .station-card {
+      min-height: 166px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--ink);
+      background: var(--white);
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 7px 20px rgba(27,57,57,.035);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .station-card:hover {
+      transform: translateY(-3px);
+      border-color: #b4d2c2;
+      box-shadow: 0 14px 28px rgba(27,57,57,.09);
+    }
+    .station-top { margin-bottom: 16px; }
+    .station-number {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border-radius: 12px;
+      color: #176f5e;
+      background: #e5f2e8;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .station-card:nth-child(2) .station-number { color: #5a5f9a; background: #ecebfa; }
+    .station-card:nth-child(3) .station-number { color: #9a622e; background: #fff0dc; }
+    .station-card:nth-child(4) .station-number { color: #247761; background: #e4f3ec; }
+    .station-card:nth-child(5) .station-number { color: #a64e67; background: #fbe9ed; }
+    .station-state { color: #7a8a91; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .station-card.is-done .station-state { color: var(--green); }
+    .station-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .station-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .complete-banner {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border: 1px solid #c8e5ce;
+      border-radius: 16px;
+      color: #205e49;
+      background: #eaf7eb;
+      line-height: 1.6;
+    }
+    .complete-banner strong { display: block; margin-bottom: 3px; }
+    .complete-banner[hidden] { display: none; }
+
+    .bottom-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 17px;
+      border-top: 1px solid #dfe7df;
+    }
+    .privacy-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .quiet-button {
+      padding: 8px 11px;
+      border: 1px solid #d7e1d8;
+      border-radius: 10px;
+      color: #536b70;
+      background: transparent;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .quiet-button:hover { background: white; }
+
+    dialog {
+      width: min(620px, calc(100% - 28px));
+      max-height: min(88vh, 760px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 22px;
+      color: var(--ink);
+      background: var(--white);
+      box-shadow: 0 28px 90px rgba(8,28,38,.3);
+    }
+    dialog::backdrop { background: rgba(12, 31, 43, .64); backdrop-filter: blur(4px); }
+    .dialog-inner { padding: clamp(22px, 5vw, 34px); }
+    .dialog-heading { gap: 12px; }
+    .dialog-kicker { color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .close-button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--muted);
+      background: white;
+      cursor: pointer;
+      font-size: 17px;
+    }
+    dialog h2 { margin: 18px 0 8px; font-size: clamp(21px, 4vw, 28px); line-height: 1.25; }
+    .question-text { margin: 0 0 18px; color: #526977; font-size: 14px; line-height: 1.65; }
+    .choices { display: grid; gap: 9px; }
+    .choice {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #dfe8df;
+      border-radius: 12px;
+      color: var(--ink);
+      background: white;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.5;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+    .choice:hover { transform: translateX(2px); border-color: #8ab9a0; background: #f4faf4; }
+    .choice:disabled { cursor: default; opacity: .7; }
+    .feedback {
+      margin-top: 15px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .feedback[hidden] { display: none; }
+    .feedback.try-again { color: #78531d; background: #fff4dc; }
+    .feedback.success { color: #205e49; background: #eaf7eb; }
+    .dialog-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+    .dialog-actions .primary-button { margin-top: 0; padding: 11px 16px; }
+    .dialog-actions .primary-button[hidden] { display: none; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .world-frame { width: 100%; }
+      .station-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+      .section-hint { text-align: left; }
+    }
+    @media (max-width: 480px) {
+      .page { width: min(100% - 24px, 1120px); padding-top: 16px; }
+      .offline-pill { padding: 7px 9px; font-size: 10px; }
+      .hero { gap: 22px; padding: 25px 20px; border-radius: 22px; }
+      .hero-copy { font-size: 14px; }
+      .progress-card { gap: 8px 10px; padding: 14px; }
+      .score-badge { min-width: 86px; padding: 9px; }
+      .station-grid { grid-template-columns: 1fr; }
+      .station-card { min-height: 140px; }
+      .bottom-row { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">H</div>
+        <div>
+          <div class="brand-name">HỌC CÙNG TRẢI NGHIỆM</div>
+          <div class="brand-sub">Hoạt động trải nghiệm, hướng nghiệp</div>
+        </div>
+      </div>
+      <div class="offline-pill">● Chơi trực tiếp trên trình duyệt</div>
+    </header>
+
+    <section class="hero" aria-labelledby="main-title">
+      <div>
+        <div class="eyebrow">HĐTNHN · LỚP 10 · CHỦ ĐỀ 4</div>
+        <h1 id="main-title">Hành trình<br><span>chủ động, tự tin</span></h1>
+        <p class="hero-copy">Ghé thăm 5 trạm thử thách, luyện cách học chủ động, giao tiếp tự tin và kết nối với mọi người.</p>
+        <button class="primary-button" id="start-button" type="button">Bắt đầu hành trình <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="world-frame">
+        <canvas class="world-canvas" id="world-canvas" tabindex="0" role="img"
+          aria-label="Sân trường góc nhìn giả lập 3D với nhân vật khối và năm trạm thử thách"></canvas>
+        <div class="world-label">SÂN TRƯỜNG · THẾ GIỚI KHỐI 3D</div>
+        <div class="world-hint" id="world-hint" aria-live="polite">Dùng W A S D hoặc phím mũi tên để đi đến một trạm.</div>
+        <div class="world-controls">W A S D / ↑ ↓ ← → · DI CHUYỂN &nbsp;&nbsp; E · TƯƠNG TÁC</div>
+      </div>
+    </section>
+
+    <section class="progress-card" aria-label="Tiến độ trò chơi">
+      <div class="progress-label">Tiến độ hành trình</div>
+      <div class="progress-count" id="progress-count">0/5 trạm</div>
+      <div class="progress-track" role="progressbar" aria-label="Tiến độ hoàn thành" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="score-badge"><strong id="score">0</strong><span>điểm của em</span></div>
+    </section>
+
+    <section aria-labelledby="stations-title" id="stations-section">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">CHỌN ĐIỂM ĐẾN</div>
+          <h2 id="stations-title">Các trạm thử thách</h2>
+        </div>
+        <p class="section-hint">Chọn một trạm để đọc tình huống và thể hiện cách ứng xử của em.</p>
+      </div>
+
+      <div class="station-grid">
+        <button class="station-card" type="button" data-station="study">
+          <div class="station-top"><span class="station-number">01</span><span class="station-state">Chưa thử</span></div>
+          <h3>Học tập chủ động</h3>
+          <p>Nhận việc, đề xuất cách làm và phối hợp với nhóm.</p>
+        </button>
+        <button class="station-card" type="button" data-station="confidence">
+          <div class="station-top"><span class="station-number">02</span><span class="station-state">Chưa thử</span></div>
+          <h3>Tự tin giao tiếp</h3>
+          <p>Thực hành quy tắc 3T khi trình bày trước mọi người.</p>
+        </button>
+        <button class="station-card" type="button" data-station="teamwork">
+          <div class="station-top"><span class="station-number">03</span><span class="station-state">Chưa thử</span></div>
+          <h3>Hợp tác khi bất đồng</h3>
+          <p>Nêu ý kiến khác biệt mà vẫn tôn trọng và lắng nghe.</p>
+        </button>
+        <button class="station-card" type="button" data-station="family">
+          <div class="station-top"><span class="station-number">04</span><span class="station-state">Chưa thử</span></div>
+          <h3>Giao tiếp trong gia đình</h3>
+          <p>Chia sẻ chân thành, bình tĩnh cùng người thân tìm giải pháp.</p>
+        </button>
+        <button class="station-card" type="button" data-station="goal">
+          <div class="station-top"><span class="station-number">05</span><span class="station-state">Chưa thử</span></div>
+          <h3>Thử thách 21 ngày</h3>
+          <p>Chọn một mục tiêu rõ ràng để theo dõi sự tiến bộ.</p>
+        </button>
+      </div>
+
+      <div class="complete-banner" id="complete-banner" role="status" hidden>
+        <strong>Em đã hoàn thành hành trình! 🌟</strong>
+        Hãy chọn một việc cụ thể để thực hiện trong tuần này, rồi chia sẻ với bạn đồng hành hoặc thầy cô.
+      </div>
+    </section>
+
+    <footer class="bottom-row">
+      <p class="privacy-note">Trò chơi chạy ngay trên thiết bị này. Điểm số chỉ lưu trong phiên hiện tại, không gửi đi đâu.</p>
+      <button class="quiet-button" id="reset-button" type="button">Chơi lại từ đầu</button>
+    </footer>
+  </main>
+
+  <dialog id="challenge-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading">
+        <div class="dialog-kicker" id="dialog-kicker">TRẠM THỬ THÁCH</div>
+        <button class="close-button" id="close-button" type="button" aria-label="Đóng thử thách">×</button>
+      </div>
+      <h2 id="dialog-title"></h2>
+      <p class="question-text" id="question-text"></p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+      <div class="dialog-actions">
+        <button class="primary-button" id="continue-button" type="button" hidden>Đóng trạm <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const stations = [
+      {
+        id: "study",
+        title: "Học tập chủ động",
+        x: -5,
+        z: -3,
+        question: "Ngày mai nhóm em thuyết trình, nhưng chưa ai nhận việc. Em nên làm gì?",
+        options: [
+          "Chờ giáo viên chia việc cho từng bạn.",
+          "Chủ động đề xuất chia việc theo thế mạnh và thống nhất thời hạn.",
+          "Chọn phần dễ nhất cho mình mà không báo nhóm.",
+          "Nhờ bạn gửi bài để mình chép lại."
+        ],
+        answer: 1,
+        explanation: "Chủ động là nhận ra việc cần làm, đề xuất cách làm và cùng nhóm chịu trách nhiệm."
+      },
+      {
+        id: "confidence",
+        title: "Tự tin giao tiếp",
+        x: 0,
+        z: -6,
+        question: "Em hồi hộp trước khi trình bày. Cách nào thể hiện sự tự tin và tôn trọng người nghe?",
+        options: [
+          "Quay lưng đọc nguyên văn từ màn hình.",
+          "Đứng thoải mái, nhìn người nghe và nói rõ ràng, vừa đủ nghe.",
+          "Nói thật to và ngắt lời nếu có bạn góp ý.",
+          "Im lặng, đợi người khác trình bày thay."
+        ],
+        answer: 1,
+        explanation: "Nhớ quy tắc 3T: tư thế thoải mái, tầm mắt hướng đến người nghe, tiếng nói rõ ràng."
+      },
+      {
+        id: "teamwork",
+        title: "Hợp tác khi bất đồng",
+        x: 5,
+        z: -3,
+        question: "Em không đồng ý với phương án của nhóm trưởng. Em nên phản hồi thế nào?",
+        options: [
+          "Nói: “Bạn sai rồi, phải làm theo ý mình.”",
+          "Im lặng trong buổi họp rồi phàn nàn với nhóm khác.",
+          "Nêu lí do bình tĩnh, đề xuất phương án khác và lắng nghe nhóm.",
+          "Bỏ nhóm vì ý kiến của mình chưa được chọn."
+        ],
+        answer: 2,
+        explanation: "Tự tin không phải tự cao: hãy trình bày có lí do, tôn trọng và sẵn sàng lắng nghe."
+      },
+      {
+        id: "family",
+        title: "Giao tiếp trong gia đình",
+        x: -5,
+        z: 3,
+        question: "Em bị điểm kém và lo bố mẹ buồn. Cách ứng xử nào phù hợp nhất?",
+        options: [
+          "Giấu bài kiểm tra và nói rằng mình chưa nhận được điểm.",
+          "Đổ lỗi cho giáo viên hoặc các bạn.",
+          "Chọn lúc phù hợp, chia sẻ thật và cùng bố mẹ nghĩ cách cải thiện.",
+          "Đăng chuyện đó lên mạng để mọi người bênh mình."
+        ],
+        answer: 2,
+        explanation: "Giao tiếp chân thành, bình tĩnh và cùng tìm giải pháp giúp gia đình hiểu nhau hơn."
+      },
+      {
+        id: "goal",
+        title: "Thử thách 21 ngày",
+        x: 5,
+        z: 1,
+        question: "Mục tiêu nào cụ thể và dễ theo dõi nhất để rèn sự chủ động?",
+        options: [
+          "Em sẽ tự tin hơn.",
+          "Em sẽ cố gắng thật nhiều.",
+          "Trong 2 tuần tới, mỗi tuần em sẽ chủ động phát biểu hoặc hỏi bài ít nhất 2 lần.",
+          "Em sẽ không bao giờ mắc lỗi nữa."
+        ],
+        answer: 2,
+        explanation: "Mục tiêu tốt nêu rõ việc làm, số lần và thời hạn để em tự theo dõi tiến bộ."
+      }
+    ];
+
+    const completed = new Set();
+    let score = 0;
+    let activeStation;
+
+    const dialog = document.querySelector("#challenge-dialog");
+    const dialogKicker = document.querySelector("#dialog-kicker");
+    const dialogTitle = document.querySelector("#dialog-title");
+    const questionText = document.querySelector("#question-text");
+    const choices = document.querySelector("#choices");
+    const feedback = document.querySelector("#feedback");
+    const continueButton = document.querySelector("#continue-button");
+    const scoreOutput = document.querySelector("#score");
+    const progressCount = document.querySelector("#progress-count");
+    const progressFill = document.querySelector("#progress-fill");
+    const progressBar = document.querySelector('[role="progressbar"]');
+    const completeBanner = document.querySelector("#complete-banner");
+    const worldCanvas = document.querySelector("#world-canvas");
+    const worldContext = worldCanvas.getContext("2d");
+    const worldHint = document.querySelector("#world-hint");
+    const movementKeys = new Set();
+    const player = { x: 0, z: 0 };
+    let worldWidth = 0;
+    let worldHeight = 0;
+    let worldUnit = 1;
+    let tileWidth = 1;
+    let tileHeight = 1;
+    let lastFrameTime = 0;
+
+    function resizeWorld() {
+      const bounds = worldCanvas.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      worldWidth = bounds.width;
+      worldHeight = bounds.height;
+      worldCanvas.width = Math.max(1, Math.round(worldWidth * pixelRatio));
+      worldCanvas.height = Math.max(1, Math.round(worldHeight * pixelRatio));
+      worldContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      worldContext.imageSmoothingEnabled = false;
+      worldUnit = Math.max(8, Math.min(worldWidth / 24, worldHeight / 13));
+      tileWidth = worldUnit * 1.6;
+      tileHeight = worldUnit * .82;
+    }
+
+    function project(x, z, height) {
+      const dx = x - player.x;
+      const dz = z - player.z;
+      return {
+        x: worldWidth * .5 + (dx - dz) * tileWidth * .5,
+        y: worldHeight * .5 + (dx + dz) * tileHeight * .5 - height * worldUnit
+      };
+    }
+
+    function fillPolygon(points, fill, stroke) {
+      worldContext.beginPath();
+      worldContext.moveTo(points[0].x, points[0].y);
+      for (let index = 1; index < points.length; index += 1) {
+        worldContext.lineTo(points[index].x, points[index].y);
+      }
+      worldContext.closePath();
+      worldContext.fillStyle = fill;
+      worldContext.fill();
+      if (stroke) {
+        worldContext.strokeStyle = stroke;
+        worldContext.lineWidth = 1;
+        worldContext.stroke();
+      }
+    }
+
+    function shade(hex, amount) {
+      const value = Number.parseInt(hex.slice(1), 16);
+      const red = Math.round(((value >> 16) & 255) * amount);
+      const green = Math.round(((value >> 8) & 255) * amount);
+      const blue = Math.round((value & 255) * amount);
+      return `rgb(${red}, ${green}, ${blue})`;
+    }
+
+    function drawPrism(x, z, sizeX, sizeZ, height, baseY, color) {
+      const topY = baseY + height;
+      const top = [
+        project(x + sizeX / 2, z - sizeZ / 2, topY),
+        project(x + sizeX / 2, z + sizeZ / 2, topY),
+        project(x - sizeX / 2, z + sizeZ / 2, topY),
+        project(x - sizeX / 2, z - sizeZ / 2, topY)
+      ];
+      const bottom = [
+        project(x + sizeX / 2, z - sizeZ / 2, baseY),
+        project(x + sizeX / 2, z + sizeZ / 2, baseY),
+        project(x - sizeX / 2, z + sizeZ / 2, baseY),
+        project(x - sizeX / 2, z - sizeZ / 2, baseY)
+      ];
+      fillPolygon([top[1], top[2], bottom[2], bottom[1]], shade(color, .72));
+      fillPolygon([top[2], top[3], bottom[3], bottom[2]], shade(color, .58));
+      fillPolygon(top, color, "rgba(25,55,55,.16)");
+    }
+
+    function drawTree(x, z) {
+      drawPrism(x, z, .42, .42, .9, 0, "#8b5a3c");
+      drawPrism(x, z, 1.25, 1.25, .85, .85, "#56a56d");
+      drawPrism(x, z, .92, .92, .72, 1.62, "#70bd72");
+      drawPrism(x, z, .55, .55, .55, 2.26, "#8aca78");
+    }
+
+    function drawSchool(x, z) {
+      drawPrism(x, z, 4.2, 2.1, 2.15, 0, "#f0d58f");
+      drawPrism(x, z, 4.55, 2.35, .48, 2.15, "#d87558");
+      drawPrism(x - 1.15, z + .78, .68, .18, .72, .62, "#72c4d2");
+      drawPrism(x + 1.15, z + .78, .68, .18, .72, .62, "#72c4d2");
+      drawPrism(x, z + .8, .72, .2, 1.05, 0, "#7b5946");
+      const sign = project(x, z + .9, 2.95);
+      worldContext.fillStyle = "#fff8de";
+      worldContext.font = `800 ${Math.max(9, worldUnit * .38)}px system-ui`;
+      worldContext.textAlign = "center";
+      worldContext.fillText("TRƯỜNG HỌC", sign.x, sign.y);
+    }
+
+    function drawStation(station, index) {
+      const color = ["#4c9f79", "#716eb2", "#d18b45", "#438b79", "#c46e80"][index];
+      drawPrism(station.x, station.z, 1.65, 1.65, .18, 0, color);
+      drawPrism(station.x - .27, station.z, .14, .2, .78, .18, shade(color, .72));
+      drawPrism(station.x + .27, station.z, .14, .2, .78, .18, shade(color, .58));
+      drawPrism(station.x, station.z, .92, .3, .72, .24, color);
+      const label = project(station.x, station.z, 1.12);
+      const radius = Math.max(11, worldUnit * .48);
+      worldContext.beginPath();
+      worldContext.arc(label.x, label.y - 3, radius, 0, Math.PI * 2);
+      worldContext.fillStyle = completed.has(station.id) ? "#e4f6b6" : "#fff8df";
+      worldContext.fill();
+      worldContext.strokeStyle = color;
+      worldContext.lineWidth = 2;
+      worldContext.stroke();
+      worldContext.fillStyle = "#17364b";
+      worldContext.font = `900 ${Math.max(9, worldUnit * .38)}px system-ui`;
+      worldContext.textAlign = "center";
+      worldContext.textBaseline = "middle";
+      worldContext.fillText(String(index + 1).padStart(2, "0"), label.x, label.y - 3);
+      worldContext.textBaseline = "alphabetic";
+    }
+
+    function drawPlayer() {
+      const moving = movementKeys.size > 0;
+      const bob = moving ? Math.sin(performance.now() / 100) * .035 : 0;
+      const feet = project(player.x, player.z, 0);
+      worldContext.beginPath();
+      worldContext.ellipse(feet.x, feet.y + 2, worldUnit * .42, worldUnit * .2, 0, 0, Math.PI * 2);
+      worldContext.fillStyle = "rgba(25,55,50,.22)";
+      worldContext.fill();
+      drawPrism(player.x - .14, player.z, .23, .3, .52, 0, "#3f5572");
+      drawPrism(player.x + .14, player.z, .23, .3, .52, 0, "#3f5572");
+      drawPrism(player.x, player.z, .58, .48, .68, .5 + bob, "#ef9d4d");
+      drawPrism(player.x - .35, player.z, .23, .25, .62, .55 + bob, "#e5bd96");
+      drawPrism(player.x + .35, player.z, .23, .25, .62, .55 + bob, "#e5bd96");
+      drawPrism(player.x, player.z, .48, .46, .46, 1.18 + bob, "#f1c49b");
+      drawPrism(player.x, player.z, .5, .48, .13, 1.61 + bob, "#493d38");
+      const face = project(player.x, player.z - .23, 1.43 + bob);
+      worldContext.fillStyle = "#26394a";
+      worldContext.fillRect(face.x - 4, face.y - 2, 2.5, 2.5);
+      worldContext.fillRect(face.x + 2, face.y - 2, 2.5, 2.5);
+    }
+
+    function drawWorld() {
+      const sky = worldContext.createLinearGradient(0, 0, 0, worldHeight);
+      sky.addColorStop(0, "#8fd2e8");
+      sky.addColorStop(.55, "#d3f0ed");
+      sky.addColorStop(.56, "#b1d995");
+      sky.addColorStop(1, "#79bb75");
+      worldContext.fillStyle = sky;
+      worldContext.fillRect(0, 0, worldWidth, worldHeight);
+
+      worldContext.fillStyle = "rgba(255,255,255,.68)";
+      for (const cloud of [{ x: .15, y: .16 }, { x: .78, y: .23 }]) {
+        const cloudX = worldWidth * cloud.x;
+        const cloudY = worldHeight * cloud.y;
+        worldContext.beginPath();
+        worldContext.ellipse(cloudX, cloudY, 25, 8, 0, 0, Math.PI * 2);
+        worldContext.ellipse(cloudX - 11, cloudY + 1, 11, 7, 0, 0, Math.PI * 2);
+        worldContext.ellipse(cloudX + 10, cloudY + 1, 13, 8, 0, 0, Math.PI * 2);
+        worldContext.fill();
+      }
+
+      for (let x = -8; x <= 8; x += 1) {
+        for (let z = -8; z <= 8; z += 1) {
+          const points = [
+            project(x - .5, z - .5, 0),
+            project(x + .5, z - .5, 0),
+            project(x + .5, z + .5, 0),
+            project(x - .5, z + .5, 0)
+          ];
+          const pathTile = (Math.abs(x) <= 1 && Math.abs(z) <= 6)
+            || (Math.abs(z) <= 1 && Math.abs(x) <= 6);
+          const grass = (x + z) % 2 === 0 ? "#70b976" : "#68b274";
+          fillPolygon(points, pathTile ? "#c9be91" : grass, "rgba(255,255,255,.12)");
+        }
+      }
+
+      const sceneItems = [
+        { type: "school", x: 0, z: -7.5 },
+        { type: "tree", x: -7, z: 1 },
+        { type: "tree", x: 7, z: 1 },
+        { type: "tree", x: -7, z: 5 },
+        { type: "tree", x: 7, z: 5 },
+        ...stations.map((station, index) => ({ type: "station", x: station.x, z: station.z, station, index })),
+        { type: "player", x: player.x, z: player.z }
+      ];
+      sceneItems.sort((first, second) => first.x + first.z - second.x - second.z);
+
+      for (const item of sceneItems) {
+        if (item.type === "school") drawSchool(item.x, item.z);
+        if (item.type === "tree") drawTree(item.x, item.z);
+        if (item.type === "station") drawStation(item.station, item.index);
+        if (item.type === "player") drawPlayer();
+      }
+    }
+
+    function nearestStation() {
+      let nearest;
+      let nearestDistance = Infinity;
+      stations.forEach((station) => {
+        const distance = Math.hypot(player.x - station.x, player.z - station.z);
+        if (distance < nearestDistance) {
+          nearest = station;
+          nearestDistance = distance;
+        }
+      });
+      return { station: nearest, distance: nearestDistance };
+    }
+
+    function updateWorldHint() {
+      const nearby = nearestStation();
+      const nextHint = nearby.distance <= 2.2
+        ? `Em đang ở gần ${nearby.station.title}. Nhấn E để bắt đầu thử thách.`
+        : "Đi quanh sân trường đến gần một trạm. Em cũng có thể chọn trạm ở danh sách bên dưới.";
+      if (worldHint.textContent !== nextHint) worldHint.textContent = nextHint;
+    }
+
+    function interactWithWorld() {
+      const nearby = nearestStation();
+      if (nearby.distance > 2.2) {
+        worldHint.textContent = "Chưa ở gần trạm nào. Hãy đi đến gần một bục màu để tương tác nhé.";
+        return;
+      }
+      openStation(nearby.station);
+    }
+
+    function movePlayer(deltaTime) {
+      if (dialog.open) return;
+      let dx = Number(movementKeys.has("d") || movementKeys.has("arrowright"))
+        - Number(movementKeys.has("a") || movementKeys.has("arrowleft"));
+      let dz = Number(movementKeys.has("s") || movementKeys.has("arrowdown"))
+        - Number(movementKeys.has("w") || movementKeys.has("arrowup"));
+      const magnitude = Math.hypot(dx, dz);
+      if (!magnitude) return;
+      dx /= magnitude;
+      dz /= magnitude;
+      const speed = 3.2 * deltaTime;
+      player.x = Math.max(-8, Math.min(8, player.x + dx * speed));
+      player.z = Math.max(-8, Math.min(8, player.z + dz * speed));
+    }
+
+    function animateWorld(timestamp) {
+      const deltaTime = lastFrameTime ? Math.min((timestamp - lastFrameTime) / 1000, .05) : 0;
+      lastFrameTime = timestamp;
+      movePlayer(deltaTime);
+      updateWorldHint();
+      drawWorld();
+      window.requestAnimationFrame(animateWorld);
+    }
+
+    resizeWorld();
+    window.addEventListener("resize", resizeWorld);
+    window.requestAnimationFrame(animateWorld);
+
+    window.addEventListener("keydown", (event) => {
+      const key = event.key.toLowerCase();
+      const controls = ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"];
+      if (!dialog.open && controls.includes(key)) {
+        event.preventDefault();
+        movementKeys.add(key);
+      } else if (!dialog.open && key === "e") {
+        event.preventDefault();
+        interactWithWorld();
+      }
+    });
+    window.addEventListener("keyup", (event) => movementKeys.delete(event.key.toLowerCase()));
+    window.addEventListener("blur", () => movementKeys.clear());
+
+    function updateProgress() {
+      const count = completed.size;
+      scoreOutput.textContent = String(score);
+      progressCount.textContent = `${count}/5 trạm`;
+      progressFill.style.width = `${count * 20}%`;
+      progressBar.setAttribute("aria-valuenow", String(count));
+      completeBanner.hidden = count !== stations.length;
+
+      for (const card of document.querySelectorAll(".station-card")) {
+        const isDone = completed.has(card.dataset.station);
+        card.classList.toggle("is-done", isDone);
+        card.querySelector(".station-state").textContent = isDone ? "Đã hoàn thành" : "Chưa thử";
+      }
+    }
+
+    function openStation(station) {
+      activeStation = station;
+      dialogKicker.textContent = `TRẠM ${String(stations.indexOf(station) + 1).padStart(2, "0")} · THỬ THÁCH`;
+      dialogTitle.textContent = station.title;
+      questionText.textContent = station.question;
+      feedback.hidden = true;
+      feedback.className = "feedback";
+      continueButton.hidden = true;
+      choices.replaceChildren();
+
+      station.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "choice";
+        button.type = "button";
+        button.textContent = option;
+        button.addEventListener("click", () => chooseAnswer(index));
+        choices.append(button);
+      });
+
+      dialog.showModal();
+    }
+
+    function chooseAnswer(index) {
+      if (!activeStation) return;
+
+      feedback.hidden = false;
+      if (index !== activeStation.answer) {
+        feedback.className = "feedback try-again";
+        feedback.textContent = "Chưa đúng, nhưng em không bị trừ điểm. Hãy nghĩ lại tình huống và thử phương án khác nhé.";
+        return;
+      }
+
+      feedback.className = "feedback success";
+      if (completed.has(activeStation.id)) {
+        feedback.textContent = `Chính xác! ${activeStation.explanation}`;
+      } else {
+        completed.add(activeStation.id);
+        score += 10;
+        feedback.textContent = `Chính xác! Em nhận 10 điểm. ${activeStation.explanation}`;
+      }
+      choices.replaceChildren();
+      continueButton.hidden = false;
+      updateProgress();
+    }
+
+    document.querySelectorAll(".station-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const station = stations.find((item) => item.id === card.dataset.station);
+        if (station) openStation(station);
+      });
+    });
+
+    document.querySelector("#start-button").addEventListener("click", () => {
+      document.querySelector("#stations-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelector(".station-card").focus({ preventScroll: true });
+    });
+
+    document.querySelector("#close-button").addEventListener("click", () => dialog.close());
+    continueButton.addEventListener("click", () => dialog.close());
+    document.querySelector("#reset-button").addEventListener("click", () => {
+      if (!completed.size || window.confirm("Chơi lại sẽ xóa điểm và tiến độ hiện tại. Em có muốn tiếp tục?")) {
+        completed.clear();
+        score = 0;
+        updateProgress();
+      }
+    });
+  </script>
+</body>
+</html>

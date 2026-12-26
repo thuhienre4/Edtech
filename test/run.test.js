@@ -9,6 +9,7 @@ const path = require('path');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lophoc-'));
 process.env.LOPHOC_DIR = dir;
 process.env.LOPHOC_NO_BROWSER = '1';
+process.env.LOPHOC_TRIAL_FILE = path.join(dir, 'appdata', 'trial.json');   // không đụng vào %APPDATA% của máy thật
 const app = require('../server.js');
 
 let base = '';
@@ -30,7 +31,7 @@ test.after(() => { app.server.close(); fs.rmSync(dir, { recursive: true, force: 
 test('library lists the sample lessons and pages are served', async () => {
   const lib = await call('GET', '/api/lessons');
   assert.equal(lib.status, 200);
-  assert.deepEqual(lib.data.lessons.map(l => l.id).sort(), ['hd8tn10c3', 'hdtn10cd4', 'hdtn11cd4', 'hdtn12cd4', 'khoidong01', 'kns01', 'kns02', 'kns03', 'kns04', 'kns05', 'mau24h01', 'thpt01', 'thpt02', 'thpt03', 'thpt04', 'thpt05', 'thpt06']);
+  assert.deepEqual(lib.data.lessons.map(l => l.id).sort(), ['hd8tn10c3', 'hdtn10cd4', 'hdtn11cd4', 'hdtn11cd4b', 'hdtn12cd4', 'hdtnai01', 'khoidong01', 'kns01', 'kns02', 'kns03', 'kns04', 'kns05', 'mau24h01', 'thpt01', 'thpt02', 'thpt03', 'thpt04', 'thpt05', 'thpt06']);
   const hd8 = await call('GET', '/api/lesson?id=hd8tn10c3');
   for (const s of hd8.data.slides.filter(s => s.type === 'tf')) assert.deepEqual(s.opts, ['Đúng', 'Sai']);   // phones need both buttons
   for (const p of ['/', '/gv', '/tien-do', '/common.js', '/qrkit.js']) assert.equal((await call('GET', p)).status, 200, p);
@@ -151,6 +152,7 @@ test('lophoc.vn DNS answers with the laptop and phones are sent to the class pag
   assert.equal(shouldRedirect('anything.com', '/api/s', known), false);
 
   app.hotspot.state.on = true;
+  app._test.passed.clear();
   try {
     const r2 = await new Promise((resolve, reject) => {
       require('http').get(base + '/generate_204', { headers: { Host: 'connectivitycheck.gstatic.com' } }, res => { res.resume(); resolve(res); }).on('error', reject);
@@ -158,6 +160,16 @@ test('lophoc.vn DNS answers with the laptop and phones are sent to the class pag
     assert.equal(r2.statusCode, 302);
     assert.match(r2.headers.location, /192\.168\.137\.1|lophoc\.vn/);
     assert.match(app._test.teacherState().wifi.ssid, /^LopHoc-/);          // students are told to join the laptop's Wi-Fi
+    // once this phone has joined the class, its probes are answered "online" so the portal window is not closed and reopened
+    app._test.passed.set('127.0.0.1', Date.now());                     // what a join or /events with a valid token records
+    const probe = (host, path) => new Promise((resolve, reject) => require('http').get(base + path, { headers: { Host: host } }, res => {
+      let b = ''; res.on('data', c => b += c); res.on('end', () => resolve({ status: res.statusCode, b }));
+    }).on('error', reject));
+    assert.equal((await probe('connectivitycheck.gstatic.com', '/generate_204')).status, 204);
+    assert.match((await probe('captive.apple.com', '/hotspot-detect.html')).b, /Success/);
+    assert.equal((await probe('www.msftconnecttest.com', '/connecttest.txt')).b, 'Microsoft Connect Test');
+    assert.equal((await probe('anything.com', '/')).status, 302);                     // other unknown sites still go to the class page
+    app._test.passed.clear();
   } finally { app.hotspot.state.on = false; }
   assert.equal((await fetch(base + '/generate_204', { redirect: 'manual' })).status, 404);   // not redirected when the hotspot is off
 });
@@ -271,8 +283,23 @@ test('languages: dictionary is served, patterns are strict, self-study works off
   assert.ok(!/src="https?:|src="\//.test(page), 'no external scripts');
 });
 
+test('a lesson exports as an offline HTML slideshow', async () => {
+  for (const id of ['thpt04', 'hdtnai01', 'hdtn11cd4b']) {
+    const r = await call('GET', `/api/presentation?id=${id}`);
+    assert.equal(r.status, 200, id);
+    assert.match(r.headers.get('content-disposition'), /attachment; filename="trinh-chieu-/);
+    assert.ok(!r.text.includes('/*__BAI__*/') && !r.text.includes('/*__TITLE__*/'), id + ' filled in');
+    assert.ok(!/src="https?:|href="https?:/.test(r.text), id + ' no external resources');
+    const js = r.text.split('<script>')[1].split('</script>')[0];
+    assert.doesNotThrow(() => new Function(js), id + ' script parses');
+    const data = JSON.parse(js.split('\n').find(l => l.startsWith('const L=')).slice(8, -1));
+    assert.equal(data.slides.length, (await call('GET', `/api/lesson?id=${id}`)).data.slides.length);
+  }
+  assert.equal((await call('GET', '/api/presentation?id=khong-co')).status, 404);
+});
+
 test('the offline tools open inside the app', async () => {
-  for (const name of ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom', 'phieu-hd8', 'hdtn10-chu-de-4', 'hdtn11-chu-de-4', 'hdtn12-chu-de-4']) {
+  for (const name of ['quiz-lop-hoc', 'lam-chu-24h-slide', 'quan-ly-24h-hoc-vien', 'dong-ho-lop-zoom', 'phieu-hd8', 'hdtn10-chu-de-4', 'hdtn11-chu-de-4', 'hdtn12-chu-de-4', 'hdtn-ai-trung-thuc']) {
     const r = await call('GET', `/cong-cu/${name}.html`);
     assert.equal(r.status, 200, name);
     assert.match(r.text, /<title>/);
@@ -286,7 +313,7 @@ test('new sample lessons reach an existing library once, and stay deleted', () =
   fs.writeFileSync(path.join(lib, 'bai-cua-co.lophoc'), JSON.stringify({ id: 'x', title: 'Bài của cô', slides: [] }));
   assets.installSample(lib);                                   // kho cũ: không cài lại 2 bài mẫu cũ
   const names = () => fs.readdirSync(lib).filter(n => n.endsWith('.lophoc')).sort();
-  assert.deepEqual(names(), ['bai-cua-co.lophoc', 'hdtn10-chu-de-4-chu-dong-tu-tin.lophoc', 'hdtn11-chu-de-4-ca-nha-cung-giai.lophoc', 'hdtn12-chu-de-4-trach-nhiem-voi-gia-dinh.lophoc', 'khoi-dong-vui-5-tro-choi.lophoc',
+  assert.deepEqual(names(), ['bai-cua-co.lophoc', 'hdtn-thpt-dung-ai-thong-minh-trong-hoc-tap.lophoc', 'hdtn10-chu-de-4-chu-dong-tu-tin.lophoc', 'hdtn11-chu-de-4-ca-nha-cung-giai.lophoc', 'hdtn11-chu-de-4-dau-truong-gia-dinh.lophoc', 'hdtn12-chu-de-4-trach-nhiem-voi-gia-dinh.lophoc', 'khoi-dong-vui-5-tro-choi.lophoc',
     'kns-1-khoi-dong-tong-hop.lophoc', 'kns-2-an-toan-quanh-em.lophoc', 'kns-3-an-toan-tren-mang.lophoc', 'kns-4-giao-tiep-hop-tac.lophoc', 'kns-5-cam-xuc-cang-thang.lophoc',
     'thpt-1-lua-dao-truc-tuyen-deepfake.lophoc', 'thpt-2-thuoc-la-dien-tu-chat-gay-nghien.lophoc', 'thpt-3-ap-luc-suc-khoe-tinh-than.lophoc',
     'thpt-4-dung-ai-trung-thuc.lophoc', 'thpt-5-quan-li-tien-vay-online-ca-do.lophoc', 'thpt-6-ung-pho-thien-tai-bien-doi-khi-hau.lophoc']);
@@ -297,7 +324,7 @@ test('new sample lessons reach an existing library once, and stay deleted', () =
 });
 
 test('the Chủ đề 4 and life-skills lessons are well formed', async () => {
-  for (const id of ['hdtn10cd4', 'hdtn11cd4', 'hdtn12cd4', 'kns01', 'kns02', 'kns03', 'kns04', 'kns05', 'thpt01', 'thpt02', 'thpt03', 'thpt04', 'thpt05', 'thpt06']) {
+  for (const id of ['hdtn10cd4', 'hdtn11cd4', 'hdtn11cd4b', 'hdtn12cd4', 'hdtnai01', 'kns01', 'kns02', 'kns03', 'kns04', 'kns05', 'thpt01', 'thpt02', 'thpt03', 'thpt04', 'thpt05', 'thpt06']) {
     const l = (await call('GET', `/api/lesson?id=${id}`)).data;
     assert.equal(new Set(l.slides.map(s => s.id)).size, l.slides.length, id + ' slide ids unique');
     for (const s of l.slides) {
@@ -526,7 +553,14 @@ test('a student who drops out rejoins from any phone or browser and keeps every 
   const join = b => call('POST', '/api/s', Object.assign({ type: 'join' }, b));
   const count = () => Object.keys(app._test.state().students).length;
 
+  app._test.passed.clear();
   const a = (await join({ name: 'Nguyễn Văn An', cid: 'phone-A' })).data.token;
+  assert.ok(app._test.passed.has('127.0.0.1'), 'a joined phone is let through the Wi-Fi portal');
+  // the same phone lost its saved token (screen off closed Zalo / the Wi-Fi sign-in window): offered a one-tap rejoin once it is offline
+  const hint = async () => (await call('POST', '/api/s', { type: 'hint' })).data.hint;
+  const me = app._test.state().tokens[a];
+  assert.deepEqual(await hint(), { id: me, name: 'Nguyễn Văn An' });
+  assert.equal((await join({ name: 'Nguyễn Văn An', same: me })).status, 200);
   await call('POST', '/api/t', { type: 'goto', v: 0 });
   assert.equal((await call('POST', '/api/s', { type: 'answer', token: a, op: 'r1', slide: 'rj-q1', v: 0, cms: 1500 })).status, 200);
   await call('POST', '/api/t', { type: 'reveal', v: true });

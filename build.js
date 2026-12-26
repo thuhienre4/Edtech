@@ -4,21 +4,23 @@
  */
 'use strict';
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const zlib = require('zlib');
 const { execFileSync } = require('child_process');
 
 const root = __dirname;
 const out = path.join(root, 'dist', 'LopHocChung');
-const work = path.join(root, 'dist', '.build');
+// Gộp mã trong một thư mục tạm, chạy công cụ SEA ngay tại đó với tên file tương đối:
+// file .exe không chứa đường dẫn thư mục trên máy đóng gói (c:\Campaigns\…, tên người dùng…).
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'lhc-build-'));
 // Không xoá cả thư mục dist: BaiGiang, KetQua, TuHoc, cai-dat.json nằm cạnh file .exe là dữ liệu thật của thầy cô.
 // Chỉ thay file chương trình, hướng dẫn và công cụ offline.
-fs.rmSync(work, { recursive: true, force: true });
 fs.rmSync(path.join(out, 'CongCu'), { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
-fs.mkdirSync(work, { recursive: true });
 
 // 1) Gộp các file mã nguồn thành một file (SEA chỉ nạp được thư viện có sẵn của Node).
-const local = ['./assets', './progress', './hotspot', './captive', './games', './license'];
+const local = ['./assets', './progress', './hotspot', './captive', './games', './license', './trinhchieu'];
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 if (!/PUBLIC_KEY = "-----BEGIN PUBLIC KEY-----/.test(fs.readFileSync(path.join(root, 'license.js'), 'utf8')))
   throw new Error('license.js chưa có khoá công khai. Chạy: node tools/tao-ma-kich-hoat.js khoi-tao');
@@ -33,22 +35,35 @@ ${pkgMod}${local.map(wrap).join('')}
 ${fs.readFileSync(path.join(root, 'server.js'), 'utf8').replace("if (require.main === module) listen(PORT);", 'listen(PORT);')}
 })(__req,{exports:{}});
 `;
+if (bundle.includes('LOPHOC_TEST_REMOTE') && !/const TEST_REMOTE = !IS_EXE &&/.test(bundle)) throw new Error('Chế độ kiểm thử phải bị tắt trong file .exe (IS_EXE).');
 fs.writeFileSync(path.join(work, 'bundle.js'), bundle);
 
-// 2) Blob SEA với giao diện nhúng sẵn.
+// 2) Blob SEA với giao diện nhúng sẵn (chép vào thư mục tạm, khai báo bằng đường dẫn tương đối).
 const assets = {};
-for (const name of fs.readdirSync(path.join(root, 'public'))) assets[name] = path.join(root, 'public', name);
+fs.mkdirSync(path.join(work, 'public'));
+for (const name of fs.readdirSync(path.join(root, 'public'))) {
+  fs.copyFileSync(path.join(root, 'public', name), path.join(work, 'public', name));
+  assets[name] = `public/${name}`;
+}
 fs.writeFileSync(path.join(work, 'sea-config.json'), JSON.stringify({
-  main: path.join(work, 'bundle.js'), output: path.join(work, 'sea-prep.blob'), disableExperimentalSEAWarning: true, useCodeCache: false, assets,
+  main: 'bundle.js', output: 'sea-prep.blob', disableExperimentalSEAWarning: true, useCodeCache: false, assets,
 }, null, 1));
-execFileSync(process.execPath, ['--experimental-sea-config', path.join(work, 'sea-config.json')], { stdio: 'inherit' });
+execFileSync(process.execPath, ['--experimental-sea-config', 'sea-config.json'], { stdio: 'inherit', cwd: work });
 
 // 3) Chép node.exe và gắn blob vào.
 const exe = path.join(out, process.platform === 'win32' ? 'LopHocChung.exe' : 'LopHocChung');
 fs.copyFileSync(process.execPath, exe);
 const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-execFileSync(npx, ['--yes', 'postject@1.0.0-alpha.6', exe, 'NODE_SEA_BLOB', path.join(work, 'sea-prep.blob'),
-  '--sentinel-fuse', 'NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2', '--overwrite'], { stdio: 'inherit', shell: process.platform === 'win32' });
+execFileSync(npx, ['--yes', 'postject@1.0.0-alpha.6', exe, 'NODE_SEA_BLOB', 'sea-prep.blob',
+  '--sentinel-fuse', 'NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2', '--overwrite'], { stdio: 'inherit', shell: process.platform === 'win32', cwd: work });
+
+// Kiểm tra: trong file .exe không còn đường dẫn của máy đóng gói.
+const bin = fs.readFileSync(exe);
+for (const p of [root, work, os.homedir()]) {
+  for (const v of [p, p.toLowerCase(), p.charAt(0).toLowerCase() + p.slice(1)]) {
+    for (const enc of ['utf8', 'utf16le']) if (bin.includes(Buffer.from(v, enc))) throw new Error(`File .exe còn chứa đường dẫn "${v}" của máy đóng gói.`);
+  }
+}
 
 // 4) Kèm hướng dẫn và 4 công cụ offline (mở được cả khi không chạy chương trình).
 fs.copyFileSync(path.join(root, 'HUONG-DAN.txt'), path.join(out, 'HUONG-DAN.txt'));
@@ -77,12 +92,48 @@ fs.rmSync(path.dirname(rel), { recursive: true, force: true });
 fs.mkdirSync(rel, { recursive: true });
 for (const name of [path.basename(exe), 'HUONG-DAN.txt', 'DIEU-KHOAN-SU-DUNG.txt']) fs.copyFileSync(path.join(out, name), path.join(rel, name));
 for (const dir of ['CongCu', 'MauTrong', 'GiayPhep']) fs.cpSync(path.join(out, dir), path.join(rel, dir), { recursive: true });
-fs.writeFileSync(path.join(rel, 'PHIEN-BAN.txt'), `Lớp học chung ${pkg.version}\r\nNgày đóng gói: ${new Date().toISOString().slice(0, 10)}\r\n`);
-const zip = path.join(root, 'dist', `${relName}-windows.zip`);
-fs.rmSync(zip, { force: true });
-if (process.platform === 'win32') {
-  execFileSync('powershell', ['-NoProfile', '-Command', `Compress-Archive -Path '${rel}' -DestinationPath '${zip}' -Force`], { stdio: 'inherit' });
-} else {
-  execFileSync('zip', ['-qr', zip, relName], { cwd: path.dirname(rel), stdio: 'inherit' });
+// PHIEN-BAN.txt: số phiên bản, ngày đóng gói và "Thay đổi trong …" (viết cho thầy cô, lấy từ THAY-DOI.txt).
+const notes = fs.existsSync(path.join(root, 'THAY-DOI.txt')) ? '\r\n' + fs.readFileSync(path.join(root, 'THAY-DOI.txt'), 'utf8').replace(/^\ufeff/, '').replace(/\r?\n/g, '\r\n').trim() + '\r\n' : '';
+const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+fs.writeFileSync(path.join(rel, 'PHIEN-BAN.txt'), `Lớp học chung ${pkg.version}\r\nNgày đóng gói: ${today}\r\n${notes}`);
+if (/\[ĐIỀN /.test(fs.readFileSync(path.join(rel, 'DIEU-KHOAN-SU-DUNG.txt'), 'utf8'))) console.warn('\n⚠ DIEU-KHOAN-SU-DUNG.txt còn chỗ trống [ĐIỀN …]: chưa phải bản phát hành cuối.');
+
+/* File .zip viết bằng zlib có sẵn: tên file trong .zip dùng dấu "/" (Compress-Archive của Windows PowerShell 5 ghi "\",
+ * giải nén trên máy khác ra một đống file tên dài thay vì thư mục) và đánh dấu tên UTF-8 cho chữ Việt. */
+function writeZip(zipFile, folder, prefix) {
+  const files = [];
+  (function walk(dir, rel) {
+    for (const name of fs.readdirSync(dir).sort()) {
+      const full = path.join(dir, name), r = rel ? `${rel}/${name}` : name;
+      if (fs.statSync(full).isDirectory()) walk(full, r); else files.push({ full, name: `${prefix}/${r}` });
+    }
+  })(folder, '');
+  const fd = fs.openSync(zipFile, 'w'), central = [];
+  let off = 0;
+  const dosTime = t => ((t.getHours() << 11) | (t.getMinutes() << 5) | (t.getSeconds() >> 1)) & 0xffff;
+  const dosDate = t => (((t.getFullYear() - 1980) << 9) | ((t.getMonth() + 1) << 5) | t.getDate()) & 0xffff;
+  for (const f of files) {
+    const data = fs.readFileSync(f.full), packed = zlib.deflateRawSync(data, { level: 9 }), crc = zlib.crc32(data);
+    const name = Buffer.from(f.name, 'utf8'), mt = fs.statSync(f.full).mtime;
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(20, 4); local.writeUInt16LE(0x0800, 6); local.writeUInt16LE(8, 8);
+    local.writeUInt16LE(dosTime(mt), 10); local.writeUInt16LE(dosDate(mt), 12); local.writeUInt32LE(crc, 14);
+    local.writeUInt32LE(packed.length, 18); local.writeUInt32LE(data.length, 22); local.writeUInt16LE(name.length, 26); local.writeUInt16LE(0, 28);
+    fs.writeSync(fd, local); fs.writeSync(fd, name); fs.writeSync(fd, packed);
+    const c = Buffer.alloc(46);
+    c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt16LE(0x0800, 8); c.writeUInt16LE(8, 10);
+    c.writeUInt16LE(dosTime(mt), 12); c.writeUInt16LE(dosDate(mt), 14); c.writeUInt32LE(crc, 16); c.writeUInt32LE(packed.length, 20);
+    c.writeUInt32LE(data.length, 24); c.writeUInt16LE(name.length, 28); c.writeUInt32LE(off, 42);
+    central.push(Buffer.concat([c, name]));
+    off += 30 + name.length + packed.length;
+  }
+  const cd = Buffer.concat(central), end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10);
+  end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(off, 16);
+  fs.writeSync(fd, cd); fs.writeSync(fd, end); fs.closeSync(fd);
+  return files.length;
 }
-console.log('Bản phát hành:', zip, `(${(fs.statSync(zip).size / 1024 / 1024).toFixed(0)} MB)`);
+const zip = path.join(root, 'dist', `LopHocChung-${pkg.version.replace(/\./g, '_')}-windows.zip`);
+fs.rmSync(zip, { force: true });
+const n = writeZip(zip, rel, relName);
+console.log('Bản phát hành:', zip, `(${n} file, ${(fs.statSync(zip).size / 1024 / 1024).toFixed(0)} MB)`);

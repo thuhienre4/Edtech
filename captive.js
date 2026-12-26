@@ -67,4 +67,19 @@ function shouldRedirect(host, pathname, knownHosts) {
   return !/^\/(api|events|img|common\.js|qrkit\.js|i18n)/.test(pathname);
 }
 
-module.exports = { createCaptive, answer, shouldRedirect, NAME };
+/* Câu trả lời "có Internet" đúng như máy chủ thật của từng hệ điều hành. Dùng cho điện thoại đã vào lớp (như Wi-Fi quán cà phê
+ * sau khi đăng nhập): điện thoại không bật lại trang đăng nhập mỗi lần mở màn hình, không tự đóng cửa sổ lớp học,
+ * Android không bỏ Wi-Fi lớp để chuyển sang 4G. null = không phải câu hỏi kiểm tra Internet. */
+const APPLE_OK = '<HTML><HEAD><TITLE>Success</TITLE></HEAD><BODY>Success</BODY></HTML>';
+function probeReply(host, pathname) {
+  const h = String(host || '').toLowerCase().replace(/:\d+$/, ''), p = String(pathname || '').toLowerCase();
+  if (/\/(generate_204|gen_204)$/.test(p)) return { status: 204, body: '' };
+  if (/apple\.com$|appleiphonecell\.com$|ibook\.info$|itools\.info$|airport\.us$|thinkdifferent\.us$/.test(h)) return { status: 200, body: APPLE_OK, type: 'text/html' };
+  if (p === '/connecttest.txt') return { status: 200, body: 'Microsoft Connect Test', type: 'text/plain' };
+  if (p === '/ncsi.txt') return { status: 200, body: 'Microsoft NCSI', type: 'text/plain' };
+  if (p === '/success.txt') return { status: 200, body: 'success\n', type: 'text/plain' };
+  if (p === '/canonical.html') return { status: 200, body: '<meta http-equiv="refresh" content="0;url=https://support.mozilla.org/kb/captive-portal"/>', type: 'text/html' };
+  return null;
+}
+
+module.exports = { createCaptive, answer, shouldRedirect, probeReply, NAME };
