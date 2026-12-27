@@ -1,5 +1,5 @@
 <title>Tiết Học Lab · Phần mềm dạy học</title>
-<meta name="description" content="Tiết Học Lab làm phần mềm dạy học: EngineLab AI cho môn Công nghệ THPT và Lớp học chung cho lớp không có Internet. Xem dự án và gửi góp ý.">
+<meta name="description" content="Tiết Học Lab làm phần mềm dạy học: EngineLab AI cho môn Công nghệ THPT Lớp học chung cho lớp không có Internet và game Hoạt động trải nghiệm, hướng nghiệp lớp 10, 11. Xem dự án và gửi góp ý.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
@@ -107,6 +107,11 @@ figure > img { width: 100%; height: auto; display: block; border: 1px solid var(
   .shots, .pair { grid-template-columns: minmax(0, 1fr) }
   .pair figure:last-child img { max-width: 230px }
 }
+.game { display: grid; gap: 8px; align-content: start; justify-items: start }
+.game img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 6px }
+.game h3 { font-size: 1.3rem; font-weight: 700 }
+.game .cls { font-weight: 600; font-size: .95rem }
+.game .btn { margin-top: 8px }
 .talk { padding-block: clamp(40px, 5vw, 64px); background: var(--paper-2); border-top: 1px solid var(--line) }
 .talk .wrap { display: grid; gap: 28px }
 .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px }
@@ -121,7 +126,7 @@ figure > img { width: 100%; height: auto; display: block; border: 1px solid var(
   <section class="hero"><div class="wrap">
     <div class="intro">
       <h1>Phần mềm cho tiết học ở trường phổ thông</h1>
-      <p class="soft">Ở đây có hai dự án: EngineLab AI cho môn Công nghệ THPT và Lớp học chung cho lớp không có Internet.</p>
+      <p class="soft">EngineLab AI cho môn Công nghệ THPT, Lớp học chung cho lớp không có Internet và game 3D cho môn Hoạt động trải nghiệm, hướng nghiệp.</p>
       <div class="btns"><a class="btn btn-main" href="#du-an">Xem dự án</a><a class="btn" href="gop-y.html">Gửi góp ý</a></div>
     </div>
     <figure class="film">
@@ -144,6 +149,18 @@ figure > img { width: 100%; height: auto; display: block; border: 1px solid var(
       <div class="btns"><a class="btn btn-main" href="lop-hoc-chung.html#dang-ky">Dùng thử 30 ngày</a><a class="btn" href="lop-hoc-chung.html">Xem chi tiết</a></div>
     </div>
     <div class="pair"><figure><img src="anh/man-chieu.webp" width="1200" height="750" loading="lazy" alt="Màn hình giáo viên"><figcaption>Màn hình giáo viên: ai đã trả lời, ai đúng, ai sai. Tên học sinh trong ảnh là ví dụ.</figcaption></figure><figure><img src="anh/dien-thoai.webp" width="520" height="850" loading="lazy" alt="Điện thoại của học sinh"><figcaption>Điện thoại của học sinh</figcaption></figure></div>
+  </div></section>
+
+  <section class="work" id="game"><div class="wrap">
+    <div class="work-head"><div><h2>Game HĐTN-HN</h2><p class="soft">Hai game 3D cho môn Hoạt động trải nghiệm, hướng nghiệp, làm bằng Unity. Chơi miễn phí trên trình duyệt, không cần cài đặt.</p></div></div>
+    <div class="shots">
+      <article class="game"><img src="anh/game-giang-sinh.webp" width="1200" height="675" loading="lazy" alt="Giáng sinh nhà mình">
+        <h3>Giáng sinh nhà mình</h3><p class="cls">HĐTN-HN 10 · Chủ đề 5: Trách nhiệm với gia đình</p><p class="soft">Nhập vai người con, đi khắp ngôi nhà đón Giáng sinh qua 5 trạm. Mỗi lựa chọn đúng làm "Ngọn lửa gia đình" ấm hơn. Chơi theo đội trên máy chiếu.</p>
+        <a class="btn btn-main" href="https://thuhienre4.itch.io/cd5hdtnhn10" target="_blank" rel="noopener" aria-label="Chơi Giáng sinh nhà mình">Chơi game ↗</a></article>
+      <article class="game"><img src="anh/game-phuong-xanh.webp" width="1200" height="675" loading="lazy" alt="Phường Xanh">
+        <h3>Phường Xanh</h3><p class="cls">HĐTN-HN 11 · Chủ đề 5: Phát triển cộng đồng</p><p class="soft">Làm Đại sứ cộng đồng trẻ, giúp khu phố đang xuống cấp hồi sinh qua 4 chặng. Chơi cá nhân trên điện thoại, máy tính hoặc chia 4 đội trên máy chiếu.</p>
+        <a class="btn btn-main" href="https://thuhienre4.itch.io/cd5xaydungcongdonghdtnhn11" target="_blank" rel="noopener" aria-label="Chơi Phường Xanh">Chơi game ↗</a></article>
+    </div>
   </div></section>
 
   <section class="talk"><div class="wrap">
