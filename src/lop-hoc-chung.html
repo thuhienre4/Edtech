@@ -146,21 +146,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .role li { padding-left: 22px; position: relative }
 .role li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800 }
 
-/* các bước + video */
-.how { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center }
-@media (max-width: 880px) { .how { grid-template-columns: 1fr } }
+/* các bước */
+.how { max-width: 760px }
 .steps { display: grid; gap: 26px; counter-reset: s; list-style: none; padding: 0; margin: 0 }
 .steps li { display: grid; gap: 6px; counter-increment: s; position: relative; padding-left: 58px }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--red); color: var(--red); font: 1.5rem/38px var(--f-hand); text-align: center }
 .steps p { color: var(--ink-soft) }
 kbd { font: 600 .82em var(--f-body); padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--card) }
-.video { display: grid; place-items: center; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 14px; background: var(--screen); color: var(--screen-fg); text-decoration: none; position: relative; overflow: hidden; border: 6px solid #2b2550 }
-.video::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(108,85,217,.5), transparent 60%) }
-.video-in { position: relative; display: grid; justify-items: center; gap: 12px; text-align: center; padding: 16px }
-.play { width: 68px; height: 68px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: transform .2s }
-.video:hover .play { transform: scale(1.08) }
-.play svg { width: 26px; height: 26px; margin-left: 4px }
-.video small { opacity: .75 }
 
 /* hoạt động */
 .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 36px }
@@ -420,13 +412,6 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
           <li><h3>Chiếu mã QR lên bảng</h3><p>Chọn bài, bấm <strong>Dạy bài này</strong>. Học sinh quét mã, nhập họ tên là vào lớp. In thẻ vào lớp dán lên bàn để dùng cả năm.</p></li>
           <li><h3>Dạy và chấm ngay trên lớp</h3><p>Chuyển slide bằng phím mũi tên, <kbd>Enter</kbd> công bố đáp án, <kbd>B</kbd> xem bảng xếp hạng. Kết thúc buổi là có file kết quả.</p></li>
         </ol>
-        <a class="video" id="video-link" href="#dang-ky" target="_blank" rel="noopener">
-          <span class="video-in">
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#4b2fa6"/></svg></span>
-            <strong>Xem Lớp học chung trong 51 giây</strong>
-            <small data-cfg-empty="video">Chưa có video, <span class="fill-in">điền link video</span></small>
-          </span>
-        </a>
       </div>
     </div>
   </section>
@@ -675,9 +660,6 @@ if (zRow && !phone) {
 }
 var mBar = document.querySelector('.m-bar');
 if (mBar && !zaloHref) mBar.style.gridTemplateColumns = '1fr';
-var vid = document.getElementById('video-link');
-if (CONFIG.video) { vid.href = CONFIG.video; var e = vid.querySelector('[data-cfg-empty]'); if (e) e.textContent = 'Mở video'; }
-else { vid.removeAttribute('target'); vid.querySelector('strong').textContent = 'Xem một tiết học thật'; var e2 = vid.querySelector('[data-cfg-empty]'); if (e2) e2.textContent = 'Đăng ký để được demo trực tiếp qua Zalo hoặc Google Meet'; }
 
 document.querySelectorAll('[data-plan]').forEach(function (a) {
   a.addEventListener('click', function () {

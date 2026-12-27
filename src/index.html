@@ -1,10 +1,10 @@
-<title>Đỗ Thu Hiền · Phần mềm dạy học tự làm</title>
-<meta name="description" content="Portfolio của Đỗ Thu Hiền, giáo viên làm phần mềm dạy học: EngineLab AI cho môn Công nghệ THPT và Lớp học chung cho lớp không có Internet. Xem video và gửi góp ý.">
+<title>Đỗ Thu Hiền · Portfolio</title>
+<meta name="description" content="Portfolio của Đỗ Thu Hiền, giáo viên làm phần mềm dạy học: EngineLab AI cho môn Công nghệ THPT và Lớp học chung cho lớp không có Internet. Xem dự án và gửi góp ý.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: tên và hai video sản phẩm ở đầu; mỗi dự án một dải gồm lời giới thiệu, điểm chính và sáu clip dọc; cuối trang là góp ý */
+/* Layout: tên và một video ở đầu; mỗi dự án có lời giới thiệu ngắn và ảnh giao diện thật; cuối trang là góp ý */
 :root {
   --paper: #fbfaf6;
   --paper-2: #f2f0f8;
@@ -75,43 +75,43 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb-list .st { color: #f0b453 } }
 .fb-list p { overflow-wrap: anywhere }
 .fb-list small { color: var(--ink-soft) }
-.hero { padding-block: clamp(32px, 5vw, 72px) }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center }
-.intro { display: grid; gap: 20px; padding-left: 22px; border-left: 2px solid var(--red) }
-.intro h1 { font-size: clamp(2.7rem, 7vw, 5rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.02 }
-.intro .say { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; line-height: 1.4 }
-.intro .soft { max-width: 52ch }
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
-@media (max-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) } }
-.v { display: grid; gap: 8px; text-decoration: none; color: var(--ink); align-content: start }
-.v-img { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: var(--screen) }
-.v-img img { width: 100%; height: 100%; object-fit: cover; display: block }
-.v-play { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: transform .15s }
-.v-play svg { width: 24px; height: 24px; fill: #221d33 }
-.v:hover .v-play, .v:focus-visible .v-play { transform: translateX(-50%) scale(1.12) }
-.v-time { position: absolute; right: 8px; top: 8px; background: rgba(10, 8, 24, .78); color: #fff; font: 600 .8rem/1 var(--f-body); padding: 5px 7px; border-radius: 6px; font-variant-numeric: tabular-nums }
-.v-name { font-weight: 600; font-size: .95rem; line-height: 1.4 }
-.duo .v-play { width: 60px; height: 60px }
-.duo .v-play svg { width: 32px; height: 32px }
-.duo .v-name { font-weight: 800; font-size: 1.05rem }
-.work { padding-block: clamp(44px, 6vw, 76px); border-top: 6px solid var(--c); background: var(--paper) }
-.work-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 72px); align-items: start }
-.work-head > div { display: grid; gap: 16px }
-@media (max-width: 860px) { .work-head { grid-template-columns: minmax(0, 1fr) } }
-.facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line) }
-.facts li { padding: 11px 0; border-bottom: 1px solid var(--line) }
-.clips { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px }
-@media (max-width: 860px) { .clips { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(44vw, 190px); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; gap: 12px } .clips li { scroll-snap-align: start } }
-.talk { padding-block: clamp(44px, 6vw, 76px); background: var(--paper-2); border-top: 1px solid var(--line) }
+.hero { padding-block: clamp(32px, 5vw, 64px) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: center }
+.intro { display: grid; gap: 14px }
+.intro h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 700 }
+.intro p { max-width: 46ch }
+.intro .btns { margin-top: 8px }
+.film { display: grid; gap: 10px; margin: 0 }
+.film-box { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--screen); border: 1px solid var(--line) }
+.film-box a { position: absolute; inset: 0; display: block }
+.film-box img, .film-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover }
+.film-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 16px; border-radius: 999px; background: #221d33; color: #fff; font-weight: 700; white-space: nowrap }
+.film-box a:hover .film-play { background: #4b2fa6 }
+.film-play svg { width: 24px; height: 24px; fill: currentColor }
+figcaption { color: var(--ink-soft); font-size: .95rem; line-height: 1.5 }
+.work { padding-block: clamp(44px, 6vw, 72px); border-top: 1px solid var(--line); background: var(--paper) }
+.work .wrap { display: grid; gap: 32px }
+.work-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 4vw, 56px); align-items: end }
+.work-head > div:first-child { display: grid; gap: 12px }
+.work-head p { max-width: 62ch }
+.work-head .btns { justify-content: flex-end }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px }
+figure { margin: 0; display: grid; gap: 10px; align-content: start }
+figure > img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 270px); gap: 24px; align-items: start }
+@media (max-width: 860px) {
+  .hero .wrap, .work-head { grid-template-columns: minmax(0, 1fr) }
+  .work-head .btns { justify-content: flex-start }
+}
+@media (max-width: 640px) {
+  .shots, .pair { grid-template-columns: minmax(0, 1fr) }
+  .pair figure:last-child img { max-width: 230px }
+}
+.talk { padding-block: clamp(40px, 5vw, 64px); background: var(--paper-2); border-top: 1px solid var(--line) }
 .talk .wrap { display: grid; gap: 28px }
 .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px }
-.ask > div:first-child { display: grid; gap: 10px; max-width: 60ch }
-dialog.player { border: 0; padding: 0; background: transparent; color: #fff; max-width: none; max-height: none; width: min(94vw, calc((100dvh - 110px) * 9 / 16), 460px); margin: auto }
-dialog.player::backdrop { background: rgba(10, 8, 24, .88) }
-.p-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; font-weight: 700 }
-.p-head button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #fff; background: transparent; color: #fff; font: 700 .95rem var(--f-body); cursor: pointer; flex: none }
-.player video { width: 100%; aspect-ratio: 9 / 16; display: block; background: #000; border-radius: 12px }
-@media (prefers-reduced-motion: reduce) { .v-play { transition: none } }
+.ask > div:first-child { display: grid; gap: 8px; max-width: 60ch }
+.ask h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem) }
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html">Đỗ Thu Hiền</a>
@@ -121,31 +121,31 @@ dialog.player::backdrop { background: rgba(10, 8, 24, .88) }
   <section class="hero"><div class="wrap">
     <div class="intro">
       <h1>Đỗ Thu Hiền</h1>
-      <p class="say">Giáo viên, tự làm phần mềm cho tiết học của mình.</p>
-      <p class="soft">Hai dự án đang chạy: EngineLab AI cho môn Công nghệ THPT, và Lớp học chung cho những phòng học không có Internet. Bấm vào video để xem từng dự án.</p>
+      <p>Giáo viên, làm phần mềm dạy học.</p>
+      <p class="soft">Ở đây có hai dự án: EngineLab AI cho môn Công nghệ THPT và Lớp học chung cho lớp không có Internet.</p>
       <div class="btns"><a class="btn btn-main" href="#du-an">Xem dự án</a><a class="btn" href="gop-y.html">Gửi góp ý</a></div>
     </div>
-    <div class="duo"><a class="v " href="video/enginelab.mp4" data-title="EngineLab AI"><span class="v-img"><img src="video/enginelab.jpg" alt="" width="480" height="853"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:57</span></span><span class="v-name">EngineLab AI</span></a><a class="v " href="video/lop-hoc-chung.mp4" data-title="Lớp học chung"><span class="v-img"><img src="video/lop-hoc-chung.jpg" alt="" width="480" height="853"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:51</span></span><span class="v-name">Lớp học chung</span></a></div>
+    <figure class="film">
+      <div class="film-box" id="film"><a href="https://www.youtube.com/watch?v=LjgG4fpqfSU" aria-label="Xem video EngineLab"><img src="anh/video-enginelab.webp" width="1280" height="720" alt=""><span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Xem video 1:36</span></span></a></div>
+      <figcaption>EngineLab: động cơ bốn kì, phanh dầu và phòng lab đấu điện. Video của Đỗ Thu Hiền, Nguyễn Thị Thảo.</figcaption>
+    </figure>
   </div></section>
 
-  <section class="work" id="du-an" style="--c:var(--c-cong-nghe)">
-    <div class="wrap">
-      <div class="work-head">
-        <div><h2>EngineLab AI</h2><p class="soft">Học và dạy môn Công nghệ lớp 10 đến 12 ngay trên trình duyệt. Học sinh xoay mô hình 3D, làm thí nghiệm ảo; giáo viên soạn bài, tạo đề và theo dõi lớp.</p><div class="btns"><a class="btn btn-main" href="https://enginelab.space/" target="_blank" rel="noopener">Mở EngineLab ↗</a><a class="btn" href="engine-lab.html">Xem chi tiết</a></div></div>
-        <ul class="facts"><li>Mô hình động cơ 3D, chạy từng kì</li><li>Phòng lab vẽ kĩ thuật, mạch điện, cơ khí</li><li>Gia sư AI theo từng bài học</li><li>Kho đề theo chương và đề luyện thi tốt nghiệp</li></ul>
-      </div>
-      <ul class="clips" tabindex="0" aria-label="Clip ngắn EngineLab AI"><li><a class="v " href="video/enginelab-01-dong-co-4-ki-3d.mp4" data-title="Động cơ 4 kì bằng mô hình 3D"><span class="v-img"><img src="video/enginelab-01-dong-co-4-ki-3d.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:19</span></span><span class="v-name">Động cơ 4 kì bằng mô hình 3D</span></a></li><li><a class="v " href="video/enginelab-02-mot-ngay-lam-nghe.mp4" data-title="Thử làm nghề một ngày"><span class="v-img"><img src="video/enginelab-02-mot-ngay-lam-nghe.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:18</span></span><span class="v-name">Thử làm nghề một ngày</span></a></li><li><a class="v " href="video/enginelab-03-gia-su-ai.mp4" data-title="Hỏi gia sư AI"><span class="v-img"><img src="video/enginelab-03-gia-su-ai.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:16</span></span><span class="v-name">Hỏi gia sư AI</span></a></li><li><a class="v " href="video/enginelab-04-hoc-nhu-choi-game.mp4" data-title="Học như chơi game"><span class="v-img"><img src="video/enginelab-04-hoc-nhu-choi-game.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:13</span></span><span class="v-name">Học như chơi game</span></a></li><li><a class="v " href="video/enginelab-05-kho-de-on-thi.mp4" data-title="Kho đề ôn thi"><span class="v-img"><img src="video/enginelab-05-kho-de-on-thi.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:14</span></span><span class="v-name">Kho đề ôn thi</span></a></li><li><a class="v " href="video/enginelab-06-tro-ly-giao-vien.mp4" data-title="Trợ lý AI cho giáo viên"><span class="v-img"><img src="video/enginelab-06-tro-ly-giao-vien.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:17</span></span><span class="v-name">Trợ lý AI cho giáo viên</span></a></li></ul>
+  <section class="work" id="du-an"><div class="wrap">
+    <div class="work-head">
+      <div><h2>EngineLab AI</h2><p class="soft">Học và dạy môn Công nghệ lớp 10 đến 12 trên trình duyệt. Học sinh xoay mô hình 3D và làm phòng lab theo hình trong sách; giáo viên soạn bài, tạo đề và theo dõi lớp.</p></div>
+      <div class="btns"><a class="btn btn-main" href="https://enginelab.space/" target="_blank" rel="noopener">Mở EngineLab ↗</a><a class="btn" href="engine-lab.html">Xem chi tiết</a></div>
     </div>
-  </section>
-  <section class="work" id="lop-hoc-chung" style="--c:var(--c-phan-mem)">
-    <div class="wrap">
-      <div class="work-head">
-        <div><h2>Lớp học chung</h2><p class="soft">Laptop của giáo viên tự phát Wi-Fi cho cả lớp. Học sinh quét mã, trả lời bằng điện thoại, kết quả hiện ngay trên màn chiếu mà không cần Internet.</p><div class="btns"><a class="btn btn-main" href="lop-hoc-chung.html#dang-ky">Dùng thử 30 ngày</a><a class="btn" href="lop-hoc-chung.html">Xem chi tiết</a></div></div>
-        <ul class="facts"><li>Học sinh không cài ứng dụng, không cần tài khoản</li><li>6 loại câu hỏi và 4 trò chơi khởi động</li><li>Rớt mạng vào lại vẫn giữ điểm</li><li>Kết quả từng buổi xuất ra Excel</li></ul>
-      </div>
-      <ul class="clips" tabindex="0" aria-label="Clip ngắn Lớp học chung"><li><a class="v " href="video/lop-hoc-chung-01-wifi-yeu.mp4" data-title="Mạng trường yếu vẫn học được"><span class="v-img"><img src="video/lop-hoc-chung-01-wifi-yeu.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:17</span></span><span class="v-name">Mạng trường yếu vẫn học được</span></a></li><li><a class="v " href="video/lop-hoc-chung-02-khong-cai-app.mp4" data-title="Không cần cài ứng dụng"><span class="v-img"><img src="video/lop-hoc-chung-02-khong-cai-app.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:14</span></span><span class="v-name">Không cần cài ứng dụng</span></a></li><li><a class="v " href="video/lop-hoc-chung-03-ket-qua-tuc-thi.mp4" data-title="Kết quả hiện tức thì"><span class="v-img"><img src="video/lop-hoc-chung-03-ket-qua-tuc-thi.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:14</span></span><span class="v-name">Kết quả hiện tức thì</span></a></li><li><a class="v " href="video/lop-hoc-chung-04-dang-cau-hoi.mp4" data-title="Nhiều dạng câu hỏi"><span class="v-img"><img src="video/lop-hoc-chung-04-dang-cau-hoi.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:15</span></span><span class="v-name">Nhiều dạng câu hỏi</span></a></li><li><a class="v " href="video/lop-hoc-chung-05-tro-choi-dau-gio.mp4" data-title="Trò chơi đầu giờ"><span class="v-img"><img src="video/lop-hoc-chung-05-tro-choi-dau-gio.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:15</span></span><span class="v-name">Trò chơi đầu giờ</span></a></li><li><a class="v " href="video/lop-hoc-chung-06-xuat-excel.mp4" data-title="Xuất điểm ra Excel"><span class="v-img"><img src="video/lop-hoc-chung-06-xuat-excel.jpg" alt="" width="480" height="853" loading="lazy"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="v-time">0:16</span></span><span class="v-name">Xuất điểm ra Excel</span></a></li></ul>
+    <div class="shots"><figure><img src="anh/hop-chieu.webp" width="1200" height="750" loading="lazy" alt="Hộp chiếu 3D: chiếu vật thể lên ba mặt phẳng rồi mở hộp thành bản vẽ"><figcaption>Hộp chiếu 3D: chiếu vật thể lên ba mặt phẳng rồi mở hộp thành bản vẽ</figcaption></figure><figure><img src="anh/cat-vat-the.webp" width="1200" height="750" loading="lazy" alt="Xưởng cắt vật thể: kéo mặt phẳng cắt để thấy hình cắt"><figcaption>Xưởng cắt vật thể: kéo mặt phẳng cắt để thấy hình cắt</figcaption></figure><figure><img src="anh/mat-bang.webp" width="1200" height="750" loading="lazy" alt="Mặt bằng ngôi nhà: đặt cửa đi, cửa sổ vào bản vẽ xây dựng"><figcaption>Mặt bằng ngôi nhà: đặt cửa đi, cửa sổ vào bản vẽ xây dựng</figcaption></figure><figure><img src="anh/den-cau-thang.webp" width="1200" height="750" loading="lazy" alt="Mạch đèn cầu thang: đấu điện theo sáu bước an toàn"><figcaption>Mạch đèn cầu thang: đấu điện theo sáu bước an toàn</figcaption></figure></div>
+  </div></section>
+
+  <section class="work" id="lop-hoc-chung"><div class="wrap">
+    <div class="work-head">
+      <div><h2>Lớp học chung</h2><p class="soft">Laptop của giáo viên tự phát Wi-Fi cho cả lớp. Học sinh quét mã, trả lời bằng điện thoại, kết quả hiện ngay trên màn chiếu. Hết buổi có file Excel.</p></div>
+      <div class="btns"><a class="btn btn-main" href="lop-hoc-chung.html#dang-ky">Dùng thử 30 ngày</a><a class="btn" href="lop-hoc-chung.html">Xem chi tiết</a></div>
     </div>
-  </section>
+    <div class="pair"><figure><img src="anh/man-chieu.webp" width="1200" height="750" loading="lazy" alt="Màn hình giáo viên"><figcaption>Màn hình giáo viên: ai đã trả lời, ai đúng, ai sai. Tên học sinh trong ảnh là ví dụ.</figcaption></figure><figure><img src="anh/dien-thoai.webp" width="520" height="850" loading="lazy" alt="Điện thoại của học sinh"><figcaption>Điện thoại của học sinh</figcaption></figure></div>
+  </div></section>
 
   <section class="talk"><div class="wrap">
     <div class="ask"><div><h2>Đã dùng thử? Cho mình biết nhé</h2><p class="soft">Chỗ nào hay, chỗ nào còn vướng, mình đọc hết để sửa cho lần sau.</p></div><a class="btn btn-main" href="gop-y.html">Gửi góp ý</a></div>
@@ -153,23 +153,19 @@ dialog.player::backdrop { background: rgba(10, 8, 24, .88) }
   </div></section>
 </main>
 <footer class="site"><div class="wrap"><span>© 2026 Đỗ Thu Hiền</span><a data-mail hidden href="#"></a></div></footer>
-<dialog class="player" id="player" aria-labelledby="p-title"><div class="p-head"><span id="p-title"></span><button type="button" id="p-close">Đóng</button></div><video controls playsinline preload="none"></video></dialog>
 <script>
 var CONFIG = /*THONG-TIN*/{}/*HET*/;
 document.querySelectorAll('[data-mail]').forEach(function (a) { if (CONFIG.email) { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; a.hidden = false; } });
 /* Trang bán hàng trước đây nằm ở trang chủ: liên kết cũ vẫn tới đúng chỗ */
 if (/^#(sp-|dat-hang|san-pham|phan-mem|giai-phap|bai-giang|cach-mua)/.test(location.hash)) location.replace('san-pham.html' + location.hash);
-var dlg = document.getElementById('player'), vid = dlg.querySelector('video');
-document.addEventListener('click', function (e) {
-  var a = e.target.closest('a.v'); if (!a || !dlg.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+/* Bấm mới tải trình phát YouTube, trang mở nhanh hơn */
+document.querySelector('#film a').addEventListener('click', function (e) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || !/^https?:$/.test(location.protocol)) return;
   e.preventDefault();
-  document.getElementById('p-title').textContent = a.dataset.title;
-  vid.poster = a.querySelector('img').src; vid.src = a.href; dlg.showModal();
-  var play = vid.play(); if (play) play.catch(function () {});
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/LjgG4fpqfSU?autoplay=1&rel=0'; f.title = 'EngineLab'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  document.getElementById('film').replaceChildren(f); f.focus();
 });
-document.getElementById('p-close').addEventListener('click', function () { dlg.close(); });
-dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener('close', function () { vid.pause(); vid.removeAttribute('src'); vid.load(); });
 
 function theGopY(g) {
   var li = document.createElement('li'), s = document.createElement('span'), p = document.createElement('p'), m = document.createElement('small');
