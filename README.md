@@ -10,7 +10,10 @@ Website bán hai phần mềm hỗ trợ dạy học:
 | Đường dẫn | Nội dung |
 |---|---|
 | `docs/` | Website hoàn chỉnh, đưa thẳng lên mạng được |
-| `src/` | Trang gốc để sửa: `index.html` (trang chủ), `lop-hoc-chung.html`, `engine-lab.html` |
+| `src/` | Trang gốc để sửa |
+| `ke-sach.js`, `hinh-ve.json` | Các cuốn sách trên kệ ở trang chủ: tên, lời giới thiệu, nút, hình bìa |
+| `giao-dien.css` | Giao diện chung của mọi trang (nền tối, nền sáng) |
+| `en.json` | Bản tiếng Anh của từng câu |
 | `thong-tin.json` | Giá, số Zalo, email, tên người bán: **chỗ duy nhất cần điền** |
 | `xuat-web.js` | Điền `thong-tin.json` vào các trang trong `src/` rồi xuất ra `docs/` |
 
@@ -29,8 +32,8 @@ Website bán hai phần mềm hỗ trợ dạy học:
 
 ## Các trang
 
-- `src/index.html`: trang chủ portfolio, ảnh giao diện ở `docs/anh/`, video nhúng từ YouTube
-- `src/san-pham.html`: chọn sản phẩm, cách mua và form đặt hàng
-- `src/game-hdtn.html`: game Hoạt động trải nghiệm, hướng nghiệp
-- Menu đầu trang, chân trang và dữ liệu cho Google (schema.org) nằm trong `xuat-web.js`
+- `src/index.html`: trang chủ kệ sách, bấm một cuốn để xem phần giới thiệu; ảnh giao diện ở `docs/anh/`
+- `src/engine-lab.html`, `src/lop-hoc-chung.html`, `src/game-hdtn.html`: trang chi tiết từng sản phẩm
+- `src/san-pham.html`: trang Liên hệ, phiếu xin dùng thử và hỏi giá (`?can=dung-thu` chọn sẵn nhu cầu)
+- Menu bên trái, chân trang và dữ liệu cho Google (schema.org) nằm trong `xuat-web.js`
 - `src/gop-y.html`: gửi góp ý. Góp ý chỉ hiện trên web khi người gửi cho phép và đã được duyệt ở `/quan-tri`

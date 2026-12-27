@@ -5,154 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Phần mềm dạy học tương tác cho THCS, THPT | Tiết Học Lab</title>
 <meta name="description" content="Phần mềm và game dạy học cho giáo viên THCS, THPT: EngineLab AI cho môn Công nghệ, Lớp học chung không cần Internet, game 3D Hoạt động trải nghiệm, hướng nghiệp.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<style>
-/* Layout: tên và một video ở đầu; mỗi dự án có lời giới thiệu ngắn và ảnh giao diện thật; cuối trang là góp ý */
-:root {
-  --paper: #fbfaf6;
-  --paper-2: #f2f0f8;
-  --grid: rgba(92, 70, 170, .07);
-  --ink: #221d33;
-  --ink-soft: #5d5873;
-  --violet: #4b2fa6;
-  --violet-soft: #e7e1fa;
-  --red: #c8322b;
-  --green: #1f8a5b;
-  --line: #dcd7ea;
-  --card: #ffffff;
-  --screen: #1d1838;
-  --screen-fg: #f3f0ff;
-  --c-phan-mem: #4b2fa6;
-  --c-cong-nghe: #17375e;
-  --c-bai-giang: #15806a;
 
-
-  --cover-fg: #ffffff;
-  --f-display: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
-  --f-hand: "Pangolin", "Comic Sans MS", cursive;
-  --r: 12px;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #16131f; --paper-2: #1e1a2b; --grid: rgba(170, 150, 255, .06);
-  --ink: #ece9f5; --ink-soft: #a8a3bd; --violet: #a993ff; --violet-soft: #2c2547;
-  --red: #ff7a6e; --green: #4cc98f; --line: #332d47; --card: #1f1b2c;
-  --screen: #0d0b18; --screen-fg: #f3f0ff;
-  --c-phan-mem: #5a3fc0; --c-cong-nghe: #1f4a7a; --c-bai-giang: #17806b; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --paper: #16131f; --paper-2: #1e1a2b; --grid: rgba(170, 150, 255, .06);
-  --ink: #ece9f5; --ink-soft: #a8a3bd; --violet: #a993ff; --violet-soft: #2c2547;
-  --red: #ff7a6e; --green: #4cc98f; --line: #332d47; --card: #1f1b2c;
-  --screen: #0d0b18; --screen-fg: #f3f0ff;
-  --c-phan-mem: #5a3fc0; --c-cong-nghe: #1f4a7a; --c-bai-giang: #17806b; color-scheme: dark }
-
-* { box-sizing: border-box }
-html { scroll-behavior: smooth; scroll-padding-top: 72px }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { animation: none !important; transition: none !important } }
-body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; color: var(--ink); font: 400 17px/1.65 var(--f-body) }
-* { box-sizing: border-box }
-a { color: var(--violet) }
-:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 4px }
-.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
-h1, h2, h3, p { margin: 0 }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; letter-spacing: -.02em }
-h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800 }
-.soft { color: var(--ink-soft) }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: 700 1rem/1.2 var(--f-body); padding: 12px 20px; border-radius: 999px; text-decoration: none; border: 2px solid var(--violet); cursor: pointer; background: var(--card); color: var(--violet) }
-.btn:hover { background: var(--violet-soft) }
-.btn-main { background: var(--violet); color: var(--paper) }
-.btn-main:hover { background: var(--violet); filter: brightness(1.12) }
-.btns { display: flex; flex-wrap: wrap; gap: 12px }
-.fb-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px }
-.fb-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 10px; align-content: start }
-.fb-list .st { color: #b86a00; letter-spacing: .1em }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb-list .st { color: #f0b453 } }
-.fb-list p { overflow-wrap: anywhere }
-.fb-list small { color: var(--ink-soft) }
-.hero { background-color:#1d1838;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:22px 22px;color:#f5f2ff; padding-block: clamp(36px, 5vw, 72px) clamp(150px, 15vw, 200px) }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: center }
-.intro { display: grid; gap: 18px }
-.intro h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); font-weight: 800; line-height: 1.12 }
-.intro p { max-width: 42ch; font-size: 1.12rem; color: #cfc8e8 }
-.intro .btns { margin-top: 6px }
-.hero .btn { border-color: #cfc8e8; background: transparent; color: #fff }
-.hero .btn:hover { background: rgba(255, 255, 255, .12) }
-.hero .btn-main { background: #ffc247; border-color: #ffc247; color: #1d1838 }
-.hero .btn-main:hover { background: #ffd070; filter: none }
-.film { display: grid; gap: 10px; margin: 0 }
-.film-box { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0f0c20; outline: 8px solid rgba(255, 255, 255, .1) }
-.film-box a { position: absolute; inset: 0; display: block }
-.film-box img, .film-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover }
-.film-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 24px 0 18px; border-radius: 999px; background: #ffc247; color: #1d1838; font-weight: 800; white-space: nowrap; transition: background .15s }
-.film-box a:hover .film-play { background: #ffd880 }
-.film-play svg { width: 26px; height: 26px; fill: currentColor }
-.film figcaption { margin-top: 6px; color: #cfc8e8 }
-figcaption { color: var(--ink-soft); font-size: .95rem; line-height: 1.5 }
-.choose { margin-top: clamp(-156px, -11vw, -110px); padding-bottom: clamp(44px, 6vw, 72px) }
-.choose h2 { color: #fff; font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin-bottom: 20px }
-.choose ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
-.choose a { display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: 16px; overflow: hidden; background: var(--c); color: #fff; text-decoration: none; transition: transform .18s }
-.choose a:hover { transform: translateY(-6px) }
-.choose img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block }
-.choose .txt { display: grid; gap: 4px; padding: 20px 22px 22px; align-content: start }
-.choose .need { font-size: .98rem; opacity: .88 }
-.choose strong { font-size: 1.5rem; font-weight: 800; line-height: 1.25 }
-.choose .go { margin-top: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px }
-@media (max-width: 860px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr) }
-  .choose ul { grid-template-columns: minmax(0, 1fr) }
-  .choose a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto }
-  .choose img { aspect-ratio: auto; height: 100%; min-height: 150px }
-  .choose .txt { padding: 16px }
-  .choose strong { font-size: 1.25rem }
-}
-.work { --t: #e8f0f9; --h: #17375e; padding-block: clamp(48px, 7vw, 88px); background: var(--t) }
-.work.lhc { --t: #efeafc; --h: #4b2fa6 }
-.work h2 { color: var(--h); font-size: clamp(2rem, 4vw, 2.9rem) }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .work { --t: #131d2b; --h: #a9cbf2 } :root:not([data-theme="light"]) .work.lhc { --t: #1f1a33; --h: #c3b1ff } }
-.work .wrap { display: grid; gap: 32px }
-.work-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 4vw, 56px); align-items: end }
-.work-head > div:first-child { display: grid; gap: 12px }
-.work-head p { max-width: 62ch }
-.work-head .btns { justify-content: flex-end }
-figure { margin: 0; display: grid; gap: 10px; align-content: start }
-figure > img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: 0 10px 28px rgba(29, 24, 56, .14) }
-.shots { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px }
-.shots figure:first-child { grid-row: span 2 }
-.pair { position: relative; padding-bottom: 24px }
-.pair figure:first-child { width: 86% }
-.pair .phone { position: absolute; right: 0; bottom: 0; width: 23% }
-.pair .phone img { width: 100%; height: auto; display: block; border: 6px solid #1d1838; border-radius: 22px; box-shadow: 0 16px 36px rgba(29, 24, 56, .3) }
-.game-band { padding-block: clamp(48px, 7vw, 88px); background: #12402f; color: #f1fbf5 }
-.game-band .wrap { display: grid; gap: 32px }
-.game-band h2 { font-size: clamp(2rem, 4vw, 2.9rem) }
-.game-band .soft { color: #bfdccd }
-.game-band .btn { background: transparent; color: #fff; border-color: #bfdccd }
-.game-band .btn:hover { background: rgba(255, 255, 255, .12) }
-.game-band .btn-main { background: #ffc247; border-color: #ffc247; color: #12402f }
-.game-band .btn-main:hover { background: #ffd880; filter: none }
-.games { display: grid; grid-template-columns: 1fr 1fr; gap: 28px }
-.game { display: grid; gap: 8px; align-content: start; justify-items: start }
-.game img { width: 100%; height: auto; display: block; border-radius: 14px; margin-bottom: 8px }
-.game h3 { font-size: 1.5rem; font-weight: 800 }
-.game .cls { font-weight: 600; font-size: .98rem; color: #ffd880 }
-.game .btn { margin-top: 8px }
-@media (max-width: 860px) { .work-head { grid-template-columns: minmax(0, 1fr) } .work-head .btns { justify-content: flex-start } }
-@media (max-width: 640px) {
-  .shots, .games { grid-template-columns: minmax(0, 1fr) }
-  .shots figure:first-child { grid-row: auto }
-  .pair figure:first-child { width: 100% }
-  .pair .phone { position: static; width: 56%; margin: -36px 0 0 auto }
-}
-@media (prefers-reduced-motion: reduce) { .choose a, .film-play { transition: none } .choose a:hover { transform: none } }
-.talk { padding-block: clamp(40px, 5vw, 64px); background: var(--paper-2); border-top: 1px solid var(--line) }
-.talk .wrap { display: grid; gap: 28px }
-.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px }
-.ask > div:first-child { display: grid; gap: 8px; max-width: 60ch }
-.ask h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem) }
-</style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Phần mềm dạy học tương tác cho THCS, THPT | Tiết Học Lab">
 <meta property="og:description" content="Phần mềm và game dạy học cho giáo viên THCS, THPT: EngineLab AI cho môn Công nghệ, Lớp học chung không cần Internet, game 3D Hoạt động trải nghiệm, hướng nghiệp.">
@@ -165,35 +18,15 @@ figure > img { width: 100%; height: auto; display: block; border-radius: 12px; b
 <meta name="google-site-verification" content="g094xrGaNAgZy8q8rQsCAyTn30s5dpQyxrQgD_-ZbeY">
 <link rel="canonical" href="https://www.thuhienlab.com/">
 <meta property="og:url" content="https://www.thuhienlab.com/">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<style>
-.kt{--kb:#fbfaf6;--kb2:#f2f0f8;--ki:#221d33;--ks:#5d5873;--kv:#4b2fa6;--kl:#dcd7ea;--kf:#fff;font:400 1rem/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ki);background:var(--kb)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kt{--kb:#17141f;--kb2:#1f1b2b;--ki:#ece9f5;--ks:#aaa4bf;--kv:#a992ff;--kl:#373148;--kf:#17141f}}
-:root[data-theme="dark"] .kt{--kb:#17141f;--kb2:#1f1b2b;--ki:#ece9f5;--ks:#aaa4bf;--kv:#a992ff;--kl:#373148;--kf:#17141f}
-.kt *{box-sizing:border-box}.kt a{color:inherit;text-decoration:none}.kt a:focus-visible,.kt button:focus-visible{outline:3px solid var(--kv);outline-offset:2px;border-radius:6px}
-.kt .kw{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.kt{position:sticky;top:0;z-index:25;border-bottom:1px solid var(--kl);padding-top:env(safe-area-inset-top,0px)}
-header.kt .kw{display:flex;align-items:center;gap:8px 24px;min-height:62px;flex-wrap:wrap}
-.k-logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;min-height:44px;margin-right:auto}.k-logo img{width:32px;height:32px;display:block}
-.k-menu{display:flex;align-items:center;gap:2px 22px}
-.k-menu a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.96rem;color:var(--ks)}.k-menu a:hover{color:var(--kv)}
-.k-menu a[aria-current]{color:var(--kv);box-shadow:inset 0 -3px 0 var(--kv)}
-.k-menu a.k-cta{background:var(--kv);color:var(--kf);padding:0 18px;border-radius:999px;box-shadow:none}.k-menu a.k-cta:hover{filter:brightness(1.12)}
-.k-more{display:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--kl);background:transparent;color:inherit;font:700 .95rem/1 inherit;font-family:inherit;cursor:pointer}
-@media (max-width:920px){.k-more{display:inline-flex;align-items:center}.k-menu{display:none;width:100%;flex-direction:column;align-items:stretch;padding:4px 0 14px}.k-menu.mo{display:flex}.k-menu a{min-height:48px;border-top:1px solid var(--kl)}.k-menu a[aria-current]{box-shadow:none}.k-menu a.k-cta{justify-content:center;margin-top:10px;border:0}header.kt .kw{gap:8px 12px}}
-.k-sub{border-bottom:1px solid var(--kl);background:var(--kb2)}
-.k-sub .kw{display:flex;align-items:center;justify-content:space-between;gap:0 24px;flex-wrap:wrap;font-size:.92rem;color:var(--ks)}
-.k-sub ol{list-style:none;display:flex;gap:8px;margin:0;padding:0;min-height:44px;align-items:center}.k-sub ol a{text-decoration:underline;text-underline-offset:3px}.k-sub li+li::before{content:"/";margin-right:8px}
-.k-muc{display:flex;gap:0 20px;overflow-x:auto;max-width:100%}.k-muc a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-weight:600}.k-muc a:hover{color:var(--kv)}
-footer.kt{border-top:1px solid var(--kl);padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:.95rem}
-footer.kt .kw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:28px 40px}footer.kt p{margin:0 0 8px;color:var(--ks);max-width:44ch}
-footer.kt strong{display:block;margin-bottom:6px}footer.kt ul{list-style:none;margin:0;padding:0}footer.kt li a{display:inline-flex;align-items:center;min-height:36px;color:var(--ks);overflow-wrap:anywhere}footer.kt li a:hover{color:var(--kv);text-decoration:underline}
-@media (max-width:720px){footer.kt .kw{grid-template-columns:1fr 1fr}footer.kt .kw>div:first-child{grid-column:1/-1}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap">
+<link rel="stylesheet" href="giao-dien.css?v=3b0d0408">
+<script>try{if(localStorage.getItem('web-nen')==='sang')document.documentElement.classList.add('sang')}catch(e){}</script>
 <script>
 (function () {
   var home = "https://www.thuhienlab.com";
-  window.API_WEB = location.origin === home ? '' : home;
+  window.API_WEB = location.origin === home || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : home;
   if (!/^https?:$/.test(location.protocol) || !home) return;
   var v = '';
   try { v = localStorage.getItem('web-v') || ''; if (!v) { v = Math.random().toString(36).slice(2, 14); localStorage.setItem('web-v', v); } } catch (e) {}
@@ -207,65 +40,40 @@ footer.kt strong{display:block;margin-bottom:6px}footer.kt ul{list-style:none;ma
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.thuhienlab.com/#to-chuc","name":"Tiết Học Lab","url":"https://www.thuhienlab.com/","logo":"https://www.thuhienlab.com/logo.png"},{"@type":"WebSite","@id":"https://www.thuhienlab.com/#web","url":"https://www.thuhienlab.com/","name":"Tiết Học Lab","inLanguage":"vi","publisher":{"@id":"https://www.thuhienlab.com/#to-chuc"}},{"@type":"VideoObject","name":"EngineLab: học Công nghệ THPT bằng mô hình 3D","description":"Động cơ bốn kì, phanh dầu và phòng lab đấu điện trong EngineLab.","thumbnailUrl":"https://www.thuhienlab.com/anh/video-enginelab.webp","uploadDate":"2026-12-26T00:46:50-08:00","duration":"PT1M36S","embedUrl":"https://www.youtube.com/embed/LjgG4fpqfSU","url":"https://www.youtube.com/watch?v=LjgG4fpqfSU"}]}</script>
 </head>
 <body>
-<header class="kt"><div class="kw"><a class="k-logo" href="./"><img src="favicon.svg" width="32" height="32" alt=""><span>Tiết Học Lab</span></a><span id="lang-slot"></span><button type="button" class="k-more" aria-expanded="false" aria-controls="k-menu">Menu</button><nav class="k-menu" id="k-menu" aria-label="Mục chính"><a href="engine-lab.html">EngineLab AI</a><a href="lop-hoc-chung.html">Lớp học chung</a><a href="game-hdtn.html">Game HĐTN-HN</a><a href="gop-y.html">Góp ý</a><a class="k-cta" href="san-pham.html">Đặt hàng</a></nav></div></header>
-<script>(function(){var b=document.querySelector('.k-more'),m=document.getElementById('k-menu');b.addEventListener('click',function(){b.setAttribute('aria-expanded',m.classList.toggle('mo'))});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('mo')){m.classList.remove('mo');b.setAttribute('aria-expanded','false');b.focus()}})})();</script>
+<a class="nhay" href="#noi-dung">Tới nội dung</a>
+<div class="w"><header class="ben"><a class="logo" href="./"><img src="favicon.svg" width="42" height="42" alt=""><span>Tiết Học Lab</span></a><nav class="nav" aria-label="Mục chính"><a href="./" aria-current="page"><span>Kệ sản phẩm</span><small>Phần mềm, lab, game</small></a><a href="gop-y.html"><span>Góp ý</span><small>Chỗ nào cần sửa</small></a><a href="san-pham.html"><span>Liên hệ</span><small>Dùng thử, hỏi giá</small></a></nav><div class="cong-cu"><button type="button" class="nen-btn" id="nen-btn" aria-label="Đổi nền sáng, tối" title="Đổi nền sáng, tối"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button><span id="lang-slot"></span></div></header>
+<script>document.getElementById('nen-btn').addEventListener('click',function(){var s=document.documentElement.classList.toggle('sang');try{localStorage.setItem('web-nen',s?'sang':'toi')}catch(e){}});</script>
+<div class="trang"><div class="trong" id="noi-dung">
 <main>
-  <section class="hero"><div class="wrap">
-    <div class="intro">
-      <h1>Phần mềm dạy học tương tác cho THCS, THPT</h1>
-      <p class="soft">Mô hình 3D, câu hỏi trả lời bằng điện thoại và game nhập vai, dùng ngay trong tiết học.</p>
-      <div class="btns"><a class="btn btn-main" href="#chon">Chọn sản phẩm</a><a class="btn" href="san-pham.html">Đặt hàng, dùng thử</a></div>
-    </div>
-    <figure class="film">
-      <div class="film-box" id="film"><a href="https://www.youtube.com/watch?v=LjgG4fpqfSU" aria-label="Xem video EngineLab"><img src="anh/video-enginelab.webp" width="1280" height="720" alt=""><span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Xem video 1:36</span></span></a></div>
-      <figcaption>EngineLab: động cơ bốn kì, phanh dầu và phòng lab đấu điện.</figcaption>
-    </figure>
-  </div></section>
-
-  <section class="choose" id="chon"><div class="wrap">
-    <h2>Bạn đang cần gì?</h2>
-    <ul><li><a href="engine-lab.html" style="--c:#17375e"><img src="anh/o-enginelab.webp" width="800" height="450" alt=""><span class="txt"><span class="need">Dạy hoặc học môn Công nghệ 10, 11, 12</span><strong>EngineLab AI</strong><span class="go">Xem tính năng</span></span></a></li><li><a href="lop-hoc-chung.html" style="--c:#4b2fa6"><img src="anh/o-lop-hoc-chung.webp" width="800" height="450" alt=""><span class="txt"><span class="need">Cả lớp trả lời câu hỏi, phòng học không có mạng</span><strong>Lớp học chung</strong><span class="go">Xem tính năng</span></span></a></li><li><a href="game-hdtn.html" style="--c:#17654a"><img src="anh/o-game.webp" width="800" height="450" alt=""><span class="txt"><span class="need">Tiết Hoạt động trải nghiệm, hướng nghiệp</span><strong>Game HĐTN-HN</strong><span class="go">Xem và chơi</span></span></a></li></ul>
-  </div></section>
-
-  <section class="work" id="du-an"><div class="wrap">
-    <div class="work-head">
-      <div><h2>EngineLab AI</h2><p class="soft">Học và dạy môn Công nghệ lớp 10 đến 12 trên trình duyệt. Học sinh xoay mô hình 3D và làm phòng lab theo hình trong sách; giáo viên soạn bài, tạo đề và theo dõi lớp.</p></div>
-      <div class="btns"><a class="btn btn-main" href="https://enginelab.space/" target="_blank" rel="noopener">Mở EngineLab ↗</a><a class="btn" href="engine-lab.html">Tính năng EngineLab AI</a></div>
-    </div>
-    <div class="shots"><figure><img src="anh/hop-chieu.webp" width="1200" height="750" loading="lazy" alt="Hộp chiếu 3D: chiếu vật thể lên ba mặt phẳng rồi mở hộp thành bản vẽ"><figcaption>Hộp chiếu 3D: chiếu vật thể lên ba mặt phẳng rồi mở hộp thành bản vẽ</figcaption></figure><figure><img src="anh/den-cau-thang.webp" width="1200" height="750" loading="lazy" alt="Mạch đèn cầu thang: đấu điện theo sáu bước an toàn"><figcaption>Mạch đèn cầu thang: đấu điện theo sáu bước an toàn</figcaption></figure><figure><img src="anh/mat-bang.webp" width="1200" height="750" loading="lazy" alt="Mặt bằng ngôi nhà: đặt cửa đi, cửa sổ vào bản vẽ xây dựng"><figcaption>Mặt bằng ngôi nhà: đặt cửa đi, cửa sổ vào bản vẽ xây dựng</figcaption></figure></div>
-  </div></section>
-
-  <section class="work lhc" id="lop-hoc-chung"><div class="wrap">
-    <div class="work-head">
-      <div><h2>Lớp học chung</h2><p class="soft">Laptop của giáo viên tự phát Wi-Fi cho cả lớp. Học sinh quét mã, trả lời bằng điện thoại, kết quả hiện ngay trên màn chiếu. Hết buổi có file Excel.</p></div>
-      <div class="btns"><a class="btn btn-main" href="lop-hoc-chung.html#dang-ky">Dùng thử 30 ngày</a><a class="btn" href="lop-hoc-chung.html">Tính năng Lớp học chung</a></div>
-    </div>
-    <div class="pair"><figure><img src="anh/man-chieu.webp" width="1200" height="750" loading="lazy" alt="Màn hình giáo viên và điện thoại học sinh. Tên trong ảnh là ví dụ."><figcaption>Màn hình giáo viên và điện thoại học sinh. Tên trong ảnh là ví dụ.</figcaption></figure><div class="phone"><img src="anh/dien-thoai.webp" width="520" height="850" loading="lazy" alt="Điện thoại của học sinh"></div></div>
-  </div></section>
-
-  <section class="game-band" id="game"><div class="wrap">
-    <div class="work-head"><div><h2>Game HĐTN-HN</h2><p class="soft">Hai game 3D cho môn Hoạt động trải nghiệm, hướng nghiệp, làm bằng Unity. Chơi miễn phí trên trình duyệt, không cần cài đặt.</p></div><div class="btns"><a class="btn" href="game-hdtn.html">Mục tiêu và cách dùng trên lớp</a></div></div>
-    <div class="games">
-      <article class="game"><img src="anh/game-giang-sinh.webp" width="1200" height="675" loading="lazy" alt="Giáng sinh nhà mình">
-        <h3>Giáng sinh nhà mình</h3><p class="cls">HĐTN-HN 10 · Chủ đề 5: Trách nhiệm với gia đình</p><p class="soft">Nhập vai người con, đi khắp ngôi nhà đón Giáng sinh qua 5 trạm. Mỗi lựa chọn đúng làm "Ngọn lửa gia đình" ấm hơn. Chơi theo đội trên máy chiếu.</p>
-        <a class="btn btn-main" href="https://thuhienre4.itch.io/cd5hdtnhn10" target="_blank" rel="noopener" aria-label="Chơi Giáng sinh nhà mình">Chơi game ↗</a></article>
-      <article class="game"><img src="anh/game-phuong-xanh.webp" width="1200" height="675" loading="lazy" alt="Phường Xanh">
-        <h3>Phường Xanh</h3><p class="cls">HĐTN-HN 11 · Chủ đề 5: Phát triển cộng đồng</p><p class="soft">Làm Đại sứ cộng đồng trẻ, giúp khu phố đang xuống cấp hồi sinh qua 4 chặng. Chơi cá nhân trên điện thoại, máy tính hoặc chia 4 đội trên máy chiếu.</p>
-        <a class="btn btn-main" href="https://thuhienre4.itch.io/cd5xaydungcongdonghdtnhn11" target="_blank" rel="noopener" aria-label="Chơi Phường Xanh">Chơi game ↗</a></article>
-    </div>
-  </div></section>
-
-  <section class="talk"><div class="wrap">
-    <div class="ask"><div><h2>Đã dùng thử? Cho mình biết nhé</h2><p class="soft">Chỗ nào hay, chỗ nào còn vướng, mình đọc hết để sửa cho lần sau.</p></div><a class="btn btn-main" href="gop-y.html">Gửi góp ý</a></div>
-    <div id="gop-y-da-dang" hidden><ul class="fb-list"></ul></div>
-  </div></section>
+  <div class="dau"><div><h1>Phần mềm dạy học tương tác cho THCS, THPT</h1><p class="phu">Rút một cuốn trên kệ để xem và dùng thử.</p></div><svg class="cu" viewBox="0 0 120 130" aria-hidden="true"><path d="M22 34L30 6l22 14h16L90 6l8 28v52a38 38 0 0 1-76 0z" fill="#7d5a9e"></path><path d="M34 82q26-18 52 0v14a26 26 0 0 1-52 0z" fill="#f1dcc0"></path><path d="M44 88l6 6 6-6M64 88l6 6 6-6M54 102l6 6 6-6" fill="none" stroke="#b58a5a" stroke-width="3"></path><circle cx="43" cy="48" r="17" fill="#fff4dc" stroke="#1d2230" stroke-width="4"></circle><circle cx="77" cy="48" r="17" fill="#fff4dc" stroke="#1d2230" stroke-width="4"></circle><circle cx="39" cy="53" r="7" fill="#1d2230"></circle><circle cx="73" cy="53" r="7" fill="#1d2230"></circle><path d="M54 60h12l-6 11z" fill="#f0b330"></path><path d="M42 122v8M50 122v8M70 122v8M78 122v8" stroke="#f0b330" stroke-width="5"></path></svg></div>
+  <div class="ngan"><button type="button" class="sach mo" aria-pressed="true" aria-controls="xem-enginelab" data-sach="enginelab" style="background:#c93f2b;color:#fff4dc;--r:150px;--c:96%"><span class="ten">EngineLab AI</span><span class="chan" style="background:#fff4dc;color:#a82d1b">10–12</span><svg class="hinh" viewBox="0 0 200 184" aria-hidden="true"><circle cx="100" cy="122" r="62" fill="#f0b330"></circle><circle cx="100" cy="122" r="62" fill="none" stroke="#f0b330" stroke-width="22" stroke-dasharray="25 23.7"></circle><circle cx="100" cy="122" r="34" fill="#1d2230"></circle><path d="M90 122L112 40h22l-22 88z" fill="#fbeed3"></path><rect x="92" y="14" width="66" height="42" rx="6" fill="#a8cbea"></rect><path d="M92 26h66M92 36h66" stroke="#1d2230" stroke-width="4"></path><circle cx="100" cy="124" r="12" fill="#fbeed3"></circle></svg></button><button type="button" class="sach" aria-pressed="false" aria-controls="xem-hop-chieu" data-sach="hop-chieu" style="background:#f0b330;color:#1d2230;--r:112px;--c:84%"><span class="ten">Hộp chiếu 3D</span><span class="chan" style="background:#1d2230;color:#f0b330">Lab</span><svg class="hinh" viewBox="0 0 200 184" aria-hidden="true"><path d="M30 60L100 28l70 32v80l-70 32-70-32z" fill="#fbeed3"></path><path d="M30 60l70 32v80l-70-32z" fill="#a8cbea"></path><path d="M170 60l-70 32v80l70-32z" fill="#f1b0bb"></path><path d="M66 112l34 16V96l24-11v34l22 10-46 21-46-21z" fill="#2f49b4"></path></svg></button><button type="button" class="sach" aria-pressed="false" aria-controls="xem-cat-vat-the" data-sach="cat-vat-the" style="background:#1f5b43;color:#fbeed3;--r:120px;--c:90%"><span class="ten">Cắt vật thể</span><span class="chan" style="background:#fbeed3;color:#1f5b43">Lab</span><svg class="hinh" viewBox="0 0 200 184" aria-hidden="true"><path d="M44 74l56-26 56 26v62l-56 26-56-26z" fill="#fbeed3"></path><path d="M44 74l56 26v62l-56-26z" fill="#f0b330"></path><path d="M156 74l-56 26v62l56-26z" fill="#ee7f2e"></path><path d="M18 128L148 34l34 18L52 148z" fill="#a8cbea" opacity=".88"></path></svg></button><button type="button" class="sach" aria-pressed="false" aria-controls="xem-mat-bang" data-sach="mat-bang" style="background:#a8cbea;color:#1d2a4a;--r:118px;--c:80%"><span class="ten">Mặt bằng ngôi nhà</span><span class="chan" style="background:#1d2a4a;color:#a8cbea">Lab</span><svg class="hinh" viewBox="0 0 200 184" aria-hidden="true"><rect x="30" y="34" width="140" height="132" fill="#fbeed3"></rect><path d="M30 34h140v132H30zM104 34v62M30 96h48M104 118v48M104 118h30" fill="none" stroke="#2f49b4" stroke-width="9"></path><path d="M78 96a30 30 0 0 1 26 -28" fill="none" stroke="#c93f2b" stroke-width="5"></path><path d="M52 166h30" stroke="#f0b330" stroke-width="13"></path></svg></button><button type="button" class="sach" aria-pressed="false" aria-controls="xem-den-cau-thang" data-sach="den-cau-thang" style="background:#2f49b4;color:#ffffff;--r:112px;--c:88%"><span class="ten">Đèn cầu thang</span><span class="chan" style="background:#fbeed3;color:#2f49b4">Lab</span><svg class="hinh" viewBox="0 0 200 184" aria-hidden="true"><path d="M20 170h40v-30h40v-30h40V80h40" fill="none" stroke="#a8cbea" stroke-width="12"></path><path d="M84 14v18" stroke="#fbeed3" stroke-width="6"></path><circle cx="84" cy="62" r="32" fill="#f0b330"></circle><rect x="72" y="28" width="24" height="14" fill="#fbeed3"></rect><rect x="146" y="30" width="28" height="38" rx="5" fill="#fbeed3"></rect><rect x="155" y="38" width="10" height="16" rx="3" fill="#c93f2b"></rect></svg></button><svg class="do" viewBox="0 0 130 210" width="124" aria-hidden="true"><path d="M65 130C60 80 40 60 18 52c2 34 18 60 47 78zM65 130c4-56 22-80 48-92 2 40-14 72-48 92zM64 128C52 78 58 40 66 12c16 36 16 74-2 116z" fill="#2f8a63"></path><path d="M65 130C62 90 62 60 66 30" stroke="#1f5b43" stroke-width="4" fill="none"></path><path d="M28 128h74l-10 82H38z" fill="#ee7f2e"></path><path d="M24 124h82v18H24z" fill="#c93f2b"></path></svg></div><div class="ngan"><button type="button" class="sach" aria-pressed="false" aria-controls="xem-lop-hoc-chung" data-sach="lop-hoc-chung" style="background:#2f49b4;color:#ffffff;--r:170px;--c:94%"><span class="ten">Lớp học chung</span><span class="chan" style="background:#f0b330;color:#1d2230">30 ngày</span><svg class="hinh" viewBox="0 0 200 184" aria-hidden="true"><rect x="54" y="18" width="92" height="160" rx="16" fill="#1d2230"></rect><rect x="63" y="32" width="74" height="132" rx="6" fill="#fbeed3"></rect><rect x="71" y="42" width="58" height="22" rx="4" fill="#a8cbea"></rect><rect x="71" y="74" width="58" height="16" rx="4" fill="#c93f2b"></rect><rect x="71" y="95" width="58" height="16" rx="4" fill="#2f49b4"></rect><rect x="71" y="116" width="58" height="16" rx="4" fill="#f0b330"></rect><rect x="71" y="137" width="58" height="16" rx="4" fill="#1f5b43"></rect><path d="M24 74q-14 26 0 52M176 74q14 26 0 52" fill="none" stroke="#f0b330" stroke-width="8" stroke-linecap="round"></path></svg></button><button type="button" class="sach" aria-pressed="false" aria-controls="xem-giang-sinh" data-sach="giang-sinh" style="background:#1f5b43;color:#fbeed3;--r:132px;--c:86%"><span class="ten">Giáng sinh nhà mình</span><span class="chan" style="background:#c93f2b;color:#ffffff">Lớp 10</span><svg class="hinh" viewBox="0 0 200 184" aria-hidden="true"><path d="M20 92l80-66 80 66v82H20z" fill="#c93f2b"></path><path d="M8 96l92-76 92 76" fill="none" stroke="#fbeed3" stroke-width="12"></path><path d="M100 58l34 48h-14l24 34H56l24-34H66z" fill="#2f8a63"></path><rect x="92" y="140" width="16" height="22" fill="#1d2230"></rect><circle cx="90" cy="98" r="5" fill="#f0b330"></circle><circle cx="114" cy="122" r="5" fill="#f1b0bb"></circle><circle cx="82" cy="128" r="5" fill="#a8cbea"></circle><circle cx="100" cy="56" r="8" fill="#f0b330"></circle></svg></button><button type="button" class="sach" aria-pressed="false" aria-controls="xem-phuong-xanh" data-sach="phuong-xanh" style="background:#f1b0bb;color:#4a1f3d;--r:128px;--c:82%"><span class="ten">Phường Xanh</span><span class="chan" style="background:#4a1f3d;color:#f1b0bb">Lớp 11</span><svg class="hinh" viewBox="0 0 200 184" aria-hidden="true"><rect x="24" y="72" width="54" height="100" fill="#c93f2b"></rect><rect x="78" y="42" width="52" height="130" fill="#2f49b4"></rect><rect x="130" y="92" width="48" height="80" fill="#f0b330"></rect><path d="M34 86h14v14H34zM54 86h14v14H54zM34 112h14v14H34zM54 112h14v14H54zM88 56h12v14H88zM108 56h12v14h-12zM88 82h12v14H88zM108 82h12v14h-12zM142 104h10v12h-10zM158 104h10v12h-10z" fill="#fbeed3"></path><circle cx="60" cy="148" r="24" fill="#1f5b43"></circle><circle cx="146" cy="150" r="22" fill="#1f5b43"></circle><path d="M60 148v26M146 150v24" stroke="#1d2230" stroke-width="5"></path></svg></button><a class="sach nga" href="gop-y.html" style="background:#ee7f2e;color:#1d2230"><span class="ten">Góp ý</span><span class="chan" style="background:#1d2230;color:#ee7f2e">Viết</span></a><svg class="do" viewBox="-4 0 186 210" width="172" aria-hidden="true"><path d="M128 24a78 78 0 1 1-104 104" fill="none" stroke="#f0b330" stroke-width="9" stroke-linecap="round"></path><circle cx="80" cy="82" r="58" fill="#a8cbea"></circle><path d="M44 52q22-22 40-14l6 18-20 8-6 18-20-4zM84 78l30-6 14 22-16 32-20-10zM42 102l18 8 2 18-12-6z" fill="#2f8a63"></path><path d="M80 158v32" stroke="#f0b330" stroke-width="10"></path><path d="M38 210q0-22 42-22t42 22z" fill="#c93f2b"></path></svg></div><section class="ct" id="xem-enginelab"><div class="ct-chu"><p class="mon">Môn Công nghệ lớp 10, 11, 12</p><h2>EngineLab AI</h2><p>Mô hình 3D và phòng lab theo hình trong sách. Giáo viên tạo đề từ nhiều bài, giao cho lớp và theo dõi; học sinh tự làm lab, xem tiến độ.</p><p class="phu">Cần có: <span>Trình duyệt và Internet</span></p><div class="nuts"><a class="nut" href="https://enginelab.space/" target="_blank" rel="noopener">Dùng thử ngay</a><a class="nut-phu" href="engine-lab.html">Xem chi tiết</a></div></div><div class="ct-anh"><div id="film" class="khung"><a href="https://www.youtube.com/watch?v=LjgG4fpqfSU" target="_blank" rel="noopener"><img src="anh/video-enginelab.webp" width="1280" height="720" alt="Mô hình hệ thống phanh dầu trong EngineLab" fetchpriority="high"><span class="play"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z" fill="#f0b330"/></svg><span>Xem video 1:36</span></span></a></div></div></section>
+<section class="ct" id="xem-hop-chieu" hidden><div class="ct-chu"><p class="mon">Phòng lab Công nghệ 10</p><h2>Hộp chiếu 3D</h2><p>Chiếu vật thể lên ba mặt phẳng, mở hộp thành bản vẽ, rồi tự xếp hình chiếu và chọn nét khuất.</p><p class="phu">Cần có: <span>Trình duyệt và Internet</span></p><div class="nuts"><a class="nut" href="https://enginelab.space/" target="_blank" rel="noopener">Mở trong EngineLab</a><a class="nut-phu" href="engine-lab.html">Xem chi tiết</a></div></div><div class="ct-anh"><div class="khung"><img src="anh/hop-chieu.webp" width="1200" height="750" alt="Phòng lab Hộp chiếu 3D" loading="lazy"></div></div></section>
+<section class="ct" id="xem-cat-vat-the" hidden><div class="ct-chu"><p class="mon">Phòng lab Công nghệ 10</p><h2>Cắt vật thể</h2><p>Kéo mặt phẳng cắt qua vật thể để thấy hình cắt hiện ra.</p><p class="phu">Cần có: <span>Trình duyệt và Internet</span></p><div class="nuts"><a class="nut" href="https://enginelab.space/" target="_blank" rel="noopener">Mở trong EngineLab</a><a class="nut-phu" href="engine-lab.html">Xem chi tiết</a></div></div><div class="ct-anh"><div class="khung"><img src="anh/cat-vat-the.webp" width="1200" height="750" alt="Phòng lab Xưởng cắt vật thể" loading="lazy"></div></div></section>
+<section class="ct" id="xem-mat-bang" hidden><div class="ct-chu"><p class="mon">Phòng lab Công nghệ 10</p><h2>Mặt bằng ngôi nhà</h2><p>Đặt cửa đi, cửa sổ vào đúng chỗ trên bản vẽ mặt bằng.</p><p class="phu">Cần có: <span>Trình duyệt và Internet</span></p><div class="nuts"><a class="nut" href="https://enginelab.space/" target="_blank" rel="noopener">Mở trong EngineLab</a><a class="nut-phu" href="engine-lab.html">Xem chi tiết</a></div></div><div class="ct-anh"><div class="khung"><img src="anh/mat-bang.webp" width="1200" height="750" alt="Phòng lab Mặt bằng ngôi nhà" loading="lazy"></div></div></section>
+<section class="ct" id="xem-den-cau-thang" hidden><div class="ct-chu"><p class="mon">Phòng lab Công nghệ</p><h2>Đèn cầu thang</h2><p>Đấu mạch đèn cầu thang theo sáu bước an toàn.</p><p class="phu">Cần có: <span>Trình duyệt và Internet</span></p><div class="nuts"><a class="nut" href="https://enginelab.space/" target="_blank" rel="noopener">Mở trong EngineLab</a><a class="nut-phu" href="engine-lab.html">Xem chi tiết</a></div></div><div class="ct-anh"><div class="khung"><img src="anh/den-cau-thang.webp" width="1200" height="750" alt="Phòng lab Mạch đèn cầu thang" loading="lazy"></div></div></section>
+<section class="ct" id="xem-lop-hoc-chung" hidden><div class="ct-chu"><p class="mon">Mọi môn, dùng được khi mất mạng</p><h2>Lớp học chung</h2><p>Laptop phát Wi-Fi cho lớp, học sinh quét mã rồi trả lời bằng điện thoại. Hết buổi có file điểm Excel.</p><p class="phu">Cần có: <span>Laptop Windows 10 hoặc 11</span></p><div class="nuts"><a class="nut" href="san-pham.html?can=dung-thu">Nhận bản dùng thử 30 ngày</a><a class="nut-phu" href="lop-hoc-chung.html">Xem chi tiết</a></div></div><div class="ct-anh"><div class="khung"><img src="anh/man-chieu.webp" width="1200" height="750" alt="Màn hình giáo viên khi cả lớp trả lời" loading="lazy"></div></div></section>
+<section class="ct" id="xem-giang-sinh" hidden><div class="ct-chu"><p class="mon">Game HĐTN-HN 10, Chủ đề 5</p><h2>Giáng sinh nhà mình</h2><p>Nhập vai người con, đi khắp ngôi nhà đón Giáng sinh qua 5 trạm. Mỗi lựa chọn đúng làm "Ngọn lửa gia đình" ấm hơn.</p><p class="phu">Cần có: <span>Trình duyệt và Internet</span></p><div class="nuts"><a class="nut" href="https://thuhienre4.itch.io/cd5hdtnhn10" target="_blank" rel="noopener">Chơi miễn phí</a><a class="nut-phu" href="game-hdtn.html">Xem chi tiết</a></div></div><div class="ct-anh"><div class="khung"><img src="anh/game-giang-sinh.webp" width="1200" height="675" alt="Phòng khách trong game Giáng sinh nhà mình" loading="lazy"></div></div></section>
+<section class="ct" id="xem-phuong-xanh" hidden><div class="ct-chu"><p class="mon">Game HĐTN-HN 11, Chủ đề 5</p><h2>Phường Xanh</h2><p>Làm Đại sứ cộng đồng trẻ, giúp khu phố đang xuống cấp hồi sinh qua 4 chặng, khoảng 39 đến 49 phút.</p><p class="phu">Cần có: <span>Trình duyệt và Internet</span></p><div class="nuts"><a class="nut" href="https://thuhienre4.itch.io/cd5xaydungcongdonghdtnhn11" target="_blank" rel="noopener">Chơi miễn phí</a><a class="nut-phu" href="game-hdtn.html">Xem chi tiết</a></div></div><div class="ct-anh"><div class="khung"><img src="anh/game-phuong-xanh.webp" width="1200" height="675" alt="Khu phố trong game Phường Xanh" loading="lazy"></div></div></section>
+  <section class="phan" id="gop-y-da-dang" hidden><h2>Mọi người nói gì</h2><ul class="fb-list"></ul></section>
+  <section class="hop keu"><div><h2>Muốn dùng thử hoặc hỏi giá?</h2><p class="phu">Để lại tên và số Zalo, bạn sẽ nhận trả lời qua Zalo.</p></div><a class="nut" href="san-pham.html">Gửi yêu cầu</a></section>
 </main>
-<footer class="kt"><div class="kw"><div><strong>Tiết Học Lab</strong><p>Phần mềm và game dạy học cho giáo viên, học sinh THCS, THPT.</p><p><a href="mailto:hn084933@gmail.com" style="text-decoration:underline">hn084933@gmail.com</a></p><p>© 2026 Tiết Học Lab</p></div><div><strong>Sản phẩm</strong><ul><li><a href="engine-lab.html">EngineLab AI</a></li><li><a href="lop-hoc-chung.html">Lớp học chung</a></li><li><a href="game-hdtn.html">Game HĐTN-HN</a></li></ul></div><div><strong>Liên hệ</strong><ul><li><a href="san-pham.html">Đặt hàng</a></li><li><a href="gop-y.html">Góp ý</a></li></ul></div></div></footer>
+<footer class="chan-trang"><p>© 2026 Tiết Học Lab<br><a href="mailto:hn084933@gmail.com">hn084933@gmail.com</a></p><ul><li><a href="engine-lab.html">EngineLab AI</a></li><li><a href="lop-hoc-chung.html">Lớp học chung</a></li><li><a href="game-hdtn.html">Game HĐTN-HN</a></li></ul></footer></div></div></div>
 <script>
 var CONFIG = {"diaChiWeb":"https://www.thuhienlab.com/","thuongHieu":"Tiết Học Lab","tenNguoiBan":"Tiết Học Lab","zalo":"","zaloLink":"","googleForm":"","email":"hn084933@gmail.com","fanpage":"","video":"","giaGiaoVien":"","giaTo":"","soGvTo":"","giaTruong":"","kyHan":"","engineGiaGiaoVien":"","engineGiaTruong":"","engineKyHan":"","giaCombo":"","googleVerify":"google-site-verification=g094xrGaNAgZy8q8rQsCAyTn30s5dpQyxrQgD_-ZbeY"};
-document.querySelectorAll('[data-mail]').forEach(function (a) { if (CONFIG.email) { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; a.hidden = false; } });
 /* Trang bán hàng trước đây nằm ở trang chủ: liên kết cũ vẫn tới đúng chỗ */
 if (/^#(sp-|dat-hang|san-pham|phan-mem|giai-phap|bai-giang|cach-mua)/.test(location.hash)) location.replace('san-pham.html' + location.hash);
+/* Rút sách: bấm cuốn nào thì cuốn đó mở bìa, phần giới thiệu bên dưới đổi theo */
+var SACH = [].slice.call(document.querySelectorAll('[data-sach]'));
+function moSach(id, cuon) {
+  if (!SACH.some(function (b) { return b.dataset.sach === id; })) return;
+  SACH.forEach(function (b) {
+    var mo = b.dataset.sach === id, xem = document.getElementById('xem-' + b.dataset.sach);
+    b.classList.toggle('mo', mo); b.setAttribute('aria-pressed', mo); xem.hidden = !mo;
+    if (mo && cuon) xem.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+}
+SACH.forEach(function (b) { b.addEventListener('click', function () { moSach(b.dataset.sach, true); try { history.replaceState(null, '', '#' + b.dataset.sach); } catch (e) {} }); });
+if (location.hash) moSach(location.hash.slice(1), true);
 /* Bấm mới tải trình phát YouTube, trang mở nhanh hơn */
 document.querySelector('#film a').addEventListener('click', function (e) {
   if (e.ctrlKey || e.metaKey || e.shiftKey || !/^https?:$/.test(location.protocol)) return;
@@ -274,7 +82,6 @@ document.querySelector('#film a').addEventListener('click', function (e) {
   f.src = 'https://www.youtube-nocookie.com/embed/LjgG4fpqfSU?autoplay=1&rel=0'; f.title = 'EngineLab'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
   document.getElementById('film').replaceChildren(f); f.focus();
 });
-
 function theGopY(g) {
   var li = document.createElement('li'), s = document.createElement('span'), p = document.createElement('p'), m = document.createElement('small');
   s.className = 'st'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', g.sao + '/5'); s.textContent = '★★★★★'.slice(0, g.sao) + '☆☆☆☆☆'.slice(0, 5 - g.sao);
@@ -315,7 +122,7 @@ document.querySelectorAll('.fill-in').forEach(function (el) {
     [/^từ (.+)$/, function (m, a) { return 'from ' + a; }],
     [/^\/ năm · ≈ (.+)đ\/tháng$/, function (m, a) { return '/ year · ≈ ' + a + ' VND/month'; }],
     [/^Tiết kiệm (.+)đ so với mua riêng từng phần mềm\.$/, function (m, a) { return 'Save ' + a + ' VND compared with buying each one separately.'; }],
-    [/^(Chưa gửi được (?:đơn|đăng ký)\.) (.+)$/, function (m, a, b) { return (EN[a] || a) + ' ' + (EN[b] || tail(b)); }],
+    [/^(Chưa gửi được (?:đơn|đăng ký|yêu cầu)\.) (.+)$/, function (m, a, b) { return (EN[a] || a) + ' ' + (EN[b] || tail(b)); }],
     [/^(.+) · (Học liệu số cho giáo viên|Phần mềm hỗ trợ dạy học|Phần mềm dạy học)$/, function (m, a, b) { return (EN[a] || a) + ' · ' + EN[b]; }]
   ];
   function tail(s) { for (var i = 0; i < TAIL.length; i++) if (TAIL[i][0].test(s)) return s.replace(TAIL[i][0], TAIL[i][1]); return s; }
@@ -355,7 +162,7 @@ document.querySelectorAll('.fill-in').forEach(function (el) {
   }
   function apply() {
     if (lang === 'en' && !window.EN_DICT) {
-      var d = document.createElement('script'); d.src = 'en.js?v=2e361bf2';
+      var d = document.createElement('script'); d.src = 'en.js?v=69e11af4';
       d.onload = apply; d.onerror = function () { lang = 'vi'; apply(); }; document.head.appendChild(d); return;
     }
     if (window.EN_DICT) EN = window.EN_DICT;
@@ -371,9 +178,6 @@ document.querySelectorAll('.fill-in').forEach(function (el) {
     var b = document.createElement('button');
     b.type = 'button'; b.id = 'lang-btn'; b.className = 'lang-btn';
     b.addEventListener('click', function () { lang = lang === 'en' ? 'vi' : 'en'; try { localStorage.setItem(KEY, lang); } catch (e) {} apply(); });
-    var st = document.createElement('style');
-    st.textContent = '.lang-btn{font:700 .82rem/1 inherit;letter-spacing:.04em;min-height:44px;min-width:44px;padding:8px 11px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.85}.lang-btn:hover{opacity:1}';
-    document.head.appendChild(st);
     var slot = document.getElementById('lang-slot');
     if (slot) slot.appendChild(b); else if (nav) nav.insertBefore(b, nav.firstChild); else { b.style.cssText = 'position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:40;background:#fff;color:#222'; document.body.appendChild(b); }
   }

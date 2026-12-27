@@ -1,103 +1,12 @@
 <title>Góp ý về phần mềm và game dạy học | Tiết Học Lab</title>
 <meta name="description" content="Gửi góp ý về EngineLab AI, Lớp học chung, game HĐTN-HN hoặc trang web Tiết Học Lab. Không cần đăng nhập, không bắt buộc ghi tên.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<style>
-/* Layout: phiếu góp ý một cột, bên dưới là các góp ý đã được duyệt */
-:root {
-  --paper: #fbfaf6;
-  --paper-2: #f2f0f8;
-  --grid: rgba(92, 70, 170, .07);
-  --ink: #221d33;
-  --ink-soft: #5d5873;
-  --violet: #4b2fa6;
-  --violet-soft: #e7e1fa;
-  --red: #c8322b;
-  --green: #1f8a5b;
-  --line: #dcd7ea;
-  --card: #ffffff;
-  --screen: #1d1838;
-  --screen-fg: #f3f0ff;
-  --c-phan-mem: #4b2fa6;
-  --c-cong-nghe: #17375e;
-  --c-bai-giang: #15806a;
-
-
-  --cover-fg: #ffffff;
-  --f-display: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
-  --f-hand: "Pangolin", "Comic Sans MS", cursive;
-  --r: 12px;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #16131f; --paper-2: #1e1a2b; --grid: rgba(170, 150, 255, .06);
-  --ink: #ece9f5; --ink-soft: #a8a3bd; --violet: #a993ff; --violet-soft: #2c2547;
-  --red: #ff7a6e; --green: #4cc98f; --line: #332d47; --card: #1f1b2c;
-  --screen: #0d0b18; --screen-fg: #f3f0ff;
-  --c-phan-mem: #5a3fc0; --c-cong-nghe: #1f4a7a; --c-bai-giang: #17806b; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --paper: #16131f; --paper-2: #1e1a2b; --grid: rgba(170, 150, 255, .06);
-  --ink: #ece9f5; --ink-soft: #a8a3bd; --violet: #a993ff; --violet-soft: #2c2547;
-  --red: #ff7a6e; --green: #4cc98f; --line: #332d47; --card: #1f1b2c;
-  --screen: #0d0b18; --screen-fg: #f3f0ff;
-  --c-phan-mem: #5a3fc0; --c-cong-nghe: #1f4a7a; --c-bai-giang: #17806b; color-scheme: dark }
-
-* { box-sizing: border-box }
-html { scroll-behavior: smooth; scroll-padding-top: 72px }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { animation: none !important; transition: none !important } }
-body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; color: var(--ink); font: 400 17px/1.65 var(--f-body) }
-* { box-sizing: border-box }
-a { color: var(--violet) }
-:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 4px }
-.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
-h1, h2, h3, p { margin: 0 }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; letter-spacing: -.02em }
-h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800 }
-.soft { color: var(--ink-soft) }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: 700 1rem/1.2 var(--f-body); padding: 12px 20px; border-radius: 999px; text-decoration: none; border: 2px solid var(--violet); cursor: pointer; background: var(--card); color: var(--violet) }
-.btn:hover { background: var(--violet-soft) }
-.btn-main { background: var(--violet); color: var(--paper) }
-.btn-main:hover { background: var(--violet); filter: brightness(1.12) }
-.btns { display: flex; flex-wrap: wrap; gap: 12px }
-.fb-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px }
-.fb-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 10px; align-content: start }
-.fb-list .st { color: #b86a00; letter-spacing: .1em }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb-list .st { color: #f0b453 } }
-.fb-list p { overflow-wrap: anywhere }
-.fb-list small { color: var(--ink-soft) }
-.page { padding-block: clamp(32px, 5vw, 64px); display: grid; gap: 48px }
-.col { max-width: 680px; width: 100%; display: grid; gap: 14px }
-h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800 }
-form { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px, 4vw, 32px); display: grid; gap: 20px; margin-top: 10px }
-.field { display: grid; gap: 6px; align-content: start; min-width: 0; border: 0; padding: 0; margin: 0 }
-.field label, legend { font-weight: 600; padding: 0 }
-.field small, .chk small { color: var(--ink-soft) }
-input[type=text], select, textarea { font: 400 1rem/1.5 var(--f-body); padding: 11px 12px; border: 1.5px solid #8f88a8; border-radius: 8px; background: var(--paper); color: var(--ink); width: 100%; min-height: 48px }
-textarea { min-height: 140px; resize: vertical }
-input:focus, select:focus, textarea:focus { border-color: var(--violet) }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
-@media (max-width: 520px) { .row2 { grid-template-columns: 1fr } }
-.stars { display: flex; flex-direction: row-reverse; justify-content: flex-end }
-.stars input { position: absolute; opacity: 0; width: 1px; height: 1px }
-.stars label { font-size: 2.3rem; line-height: 1; padding: 4px 6px 4px 0; min-width: 44px; cursor: pointer; color: #8f88a8 }
-.stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: #e08a00 }
-.stars input:focus-visible + label { outline: 3px solid var(--violet); outline-offset: 2px; border-radius: 6px }
-.chk { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; cursor: pointer }
-.chk input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--violet) }
-.chk span { display: grid }
-.hp { position: absolute; left: -9999px }
-.msg { padding: 12px 14px; border-radius: 8px; font-weight: 600 }
-.msg.ok { background: color-mix(in srgb, var(--green) 14%, transparent); color: color-mix(in srgb, var(--green) 70%, var(--ink)) }
-.msg.err { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red) }
-#gop-y-da-dang { display: grid; gap: 20px }
-</style>
+<!--HET-DAU-->
 <!--DAU-TRANG-->
-<main class="wrap page">
-  <div class="col">
+<main>
+  <div class="hai"><div>
     <h1>Gửi góp ý</h1>
-    <p class="soft">Nói thẳng giúp mình chỗ nào dùng được, chỗ nào chưa. Mất khoảng một phút.</p>
-    <form id="form-gop-y" novalidate>
+    <p class="phu">Nói thẳng giúp mình chỗ nào dùng được, chỗ nào chưa. Mất khoảng một phút.</p></div>
+    <form class="hop" id="form-gop-y" novalidate>
       <p class="hp"><label for="g-bot">Bỏ trống ô này</label><input id="g-bot" name="bot-field" tabindex="-1" autocomplete="off"></p>
       <div class="row2">
         <div class="field"><label for="g-sp">Góp ý về</label><select id="g-sp" name="san-pham"><option>EngineLab AI</option><option>Lớp học chung</option><option>Game HĐTN-HN</option><option>Trang web này</option></select></div>
@@ -111,10 +20,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--violet) }
       </div>
       <label class="chk"><input type="checkbox" name="cho-phep" value="1"><span>Cho phép đăng góp ý này lên web<small>Mình đọc trước rồi mới đăng, chỉ kèm tên hiển thị.</small></span></label>
       <div class="msg" id="g-msg" role="status" hidden></div>
-      <button class="btn btn-main" type="submit" id="g-gui">Gửi góp ý</button>
+      <div class="nuts"><button class="nut" type="submit" id="g-gui">Gửi góp ý</button></div>
     </form>
   </div>
-  <section id="gop-y-da-dang" hidden><h2>Mọi người nói gì</h2><ul class="fb-list"></ul></section>
+  <section class="phan" id="gop-y-da-dang" hidden><h2>Mọi người nói gì</h2><ul class="fb-list"></ul></section>
 </main>
 <!--CHAN-TRANG-->
 <script>

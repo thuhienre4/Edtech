@@ -5,98 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Góp ý về phần mềm và game dạy học | Tiết Học Lab</title>
 <meta name="description" content="Gửi góp ý về EngineLab AI, Lớp học chung, game HĐTN-HN hoặc trang web Tiết Học Lab. Không cần đăng nhập, không bắt buộc ghi tên.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<style>
-/* Layout: phiếu góp ý một cột, bên dưới là các góp ý đã được duyệt */
-:root {
-  --paper: #fbfaf6;
-  --paper-2: #f2f0f8;
-  --grid: rgba(92, 70, 170, .07);
-  --ink: #221d33;
-  --ink-soft: #5d5873;
-  --violet: #4b2fa6;
-  --violet-soft: #e7e1fa;
-  --red: #c8322b;
-  --green: #1f8a5b;
-  --line: #dcd7ea;
-  --card: #ffffff;
-  --screen: #1d1838;
-  --screen-fg: #f3f0ff;
-  --c-phan-mem: #4b2fa6;
-  --c-cong-nghe: #17375e;
-  --c-bai-giang: #15806a;
 
-
-  --cover-fg: #ffffff;
-  --f-display: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
-  --f-hand: "Pangolin", "Comic Sans MS", cursive;
-  --r: 12px;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #16131f; --paper-2: #1e1a2b; --grid: rgba(170, 150, 255, .06);
-  --ink: #ece9f5; --ink-soft: #a8a3bd; --violet: #a993ff; --violet-soft: #2c2547;
-  --red: #ff7a6e; --green: #4cc98f; --line: #332d47; --card: #1f1b2c;
-  --screen: #0d0b18; --screen-fg: #f3f0ff;
-  --c-phan-mem: #5a3fc0; --c-cong-nghe: #1f4a7a; --c-bai-giang: #17806b; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --paper: #16131f; --paper-2: #1e1a2b; --grid: rgba(170, 150, 255, .06);
-  --ink: #ece9f5; --ink-soft: #a8a3bd; --violet: #a993ff; --violet-soft: #2c2547;
-  --red: #ff7a6e; --green: #4cc98f; --line: #332d47; --card: #1f1b2c;
-  --screen: #0d0b18; --screen-fg: #f3f0ff;
-  --c-phan-mem: #5a3fc0; --c-cong-nghe: #1f4a7a; --c-bai-giang: #17806b; color-scheme: dark }
-
-* { box-sizing: border-box }
-html { scroll-behavior: smooth; scroll-padding-top: 72px }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { animation: none !important; transition: none !important } }
-body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; color: var(--ink); font: 400 17px/1.65 var(--f-body) }
-* { box-sizing: border-box }
-a { color: var(--violet) }
-:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 4px }
-.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
-h1, h2, h3, p { margin: 0 }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; letter-spacing: -.02em }
-h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800 }
-.soft { color: var(--ink-soft) }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: 700 1rem/1.2 var(--f-body); padding: 12px 20px; border-radius: 999px; text-decoration: none; border: 2px solid var(--violet); cursor: pointer; background: var(--card); color: var(--violet) }
-.btn:hover { background: var(--violet-soft) }
-.btn-main { background: var(--violet); color: var(--paper) }
-.btn-main:hover { background: var(--violet); filter: brightness(1.12) }
-.btns { display: flex; flex-wrap: wrap; gap: 12px }
-.fb-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px }
-.fb-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 10px; align-content: start }
-.fb-list .st { color: #b86a00; letter-spacing: .1em }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb-list .st { color: #f0b453 } }
-.fb-list p { overflow-wrap: anywhere }
-.fb-list small { color: var(--ink-soft) }
-.page { padding-block: clamp(32px, 5vw, 64px); display: grid; gap: 48px }
-.col { max-width: 680px; width: 100%; display: grid; gap: 14px }
-h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800 }
-form { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px, 4vw, 32px); display: grid; gap: 20px; margin-top: 10px }
-.field { display: grid; gap: 6px; align-content: start; min-width: 0; border: 0; padding: 0; margin: 0 }
-.field label, legend { font-weight: 600; padding: 0 }
-.field small, .chk small { color: var(--ink-soft) }
-input[type=text], select, textarea { font: 400 1rem/1.5 var(--f-body); padding: 11px 12px; border: 1.5px solid #8f88a8; border-radius: 8px; background: var(--paper); color: var(--ink); width: 100%; min-height: 48px }
-textarea { min-height: 140px; resize: vertical }
-input:focus, select:focus, textarea:focus { border-color: var(--violet) }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
-@media (max-width: 520px) { .row2 { grid-template-columns: 1fr } }
-.stars { display: flex; flex-direction: row-reverse; justify-content: flex-end }
-.stars input { position: absolute; opacity: 0; width: 1px; height: 1px }
-.stars label { font-size: 2.3rem; line-height: 1; padding: 4px 6px 4px 0; min-width: 44px; cursor: pointer; color: #8f88a8 }
-.stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: #e08a00 }
-.stars input:focus-visible + label { outline: 3px solid var(--violet); outline-offset: 2px; border-radius: 6px }
-.chk { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; cursor: pointer }
-.chk input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--violet) }
-.chk span { display: grid }
-.hp { position: absolute; left: -9999px }
-.msg { padding: 12px 14px; border-radius: 8px; font-weight: 600 }
-.msg.ok { background: color-mix(in srgb, var(--green) 14%, transparent); color: color-mix(in srgb, var(--green) 70%, var(--ink)) }
-.msg.err { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red) }
-#gop-y-da-dang { display: grid; gap: 20px }
-</style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Góp ý về phần mềm và game dạy học | Tiết Học Lab">
 <meta property="og:description" content="Gửi góp ý về EngineLab AI, Lớp học chung, game HĐTN-HN hoặc trang web Tiết Học Lab. Không cần đăng nhập, không bắt buộc ghi tên.">
@@ -109,35 +18,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--violet) }
 <meta name="google-site-verification" content="g094xrGaNAgZy8q8rQsCAyTn30s5dpQyxrQgD_-ZbeY">
 <link rel="canonical" href="https://www.thuhienlab.com/gop-y.html">
 <meta property="og:url" content="https://www.thuhienlab.com/gop-y.html">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<style>
-.kt{--kb:#fbfaf6;--kb2:#f2f0f8;--ki:#221d33;--ks:#5d5873;--kv:#4b2fa6;--kl:#dcd7ea;--kf:#fff;font:400 1rem/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ki);background:var(--kb)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kt{--kb:#17141f;--kb2:#1f1b2b;--ki:#ece9f5;--ks:#aaa4bf;--kv:#a992ff;--kl:#373148;--kf:#17141f}}
-:root[data-theme="dark"] .kt{--kb:#17141f;--kb2:#1f1b2b;--ki:#ece9f5;--ks:#aaa4bf;--kv:#a992ff;--kl:#373148;--kf:#17141f}
-.kt *{box-sizing:border-box}.kt a{color:inherit;text-decoration:none}.kt a:focus-visible,.kt button:focus-visible{outline:3px solid var(--kv);outline-offset:2px;border-radius:6px}
-.kt .kw{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.kt{position:sticky;top:0;z-index:25;border-bottom:1px solid var(--kl);padding-top:env(safe-area-inset-top,0px)}
-header.kt .kw{display:flex;align-items:center;gap:8px 24px;min-height:62px;flex-wrap:wrap}
-.k-logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;min-height:44px;margin-right:auto}.k-logo img{width:32px;height:32px;display:block}
-.k-menu{display:flex;align-items:center;gap:2px 22px}
-.k-menu a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.96rem;color:var(--ks)}.k-menu a:hover{color:var(--kv)}
-.k-menu a[aria-current]{color:var(--kv);box-shadow:inset 0 -3px 0 var(--kv)}
-.k-menu a.k-cta{background:var(--kv);color:var(--kf);padding:0 18px;border-radius:999px;box-shadow:none}.k-menu a.k-cta:hover{filter:brightness(1.12)}
-.k-more{display:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--kl);background:transparent;color:inherit;font:700 .95rem/1 inherit;font-family:inherit;cursor:pointer}
-@media (max-width:920px){.k-more{display:inline-flex;align-items:center}.k-menu{display:none;width:100%;flex-direction:column;align-items:stretch;padding:4px 0 14px}.k-menu.mo{display:flex}.k-menu a{min-height:48px;border-top:1px solid var(--kl)}.k-menu a[aria-current]{box-shadow:none}.k-menu a.k-cta{justify-content:center;margin-top:10px;border:0}header.kt .kw{gap:8px 12px}}
-.k-sub{border-bottom:1px solid var(--kl);background:var(--kb2)}
-.k-sub .kw{display:flex;align-items:center;justify-content:space-between;gap:0 24px;flex-wrap:wrap;font-size:.92rem;color:var(--ks)}
-.k-sub ol{list-style:none;display:flex;gap:8px;margin:0;padding:0;min-height:44px;align-items:center}.k-sub ol a{text-decoration:underline;text-underline-offset:3px}.k-sub li+li::before{content:"/";margin-right:8px}
-.k-muc{display:flex;gap:0 20px;overflow-x:auto;max-width:100%}.k-muc a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-weight:600}.k-muc a:hover{color:var(--kv)}
-footer.kt{border-top:1px solid var(--kl);padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:.95rem}
-footer.kt .kw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:28px 40px}footer.kt p{margin:0 0 8px;color:var(--ks);max-width:44ch}
-footer.kt strong{display:block;margin-bottom:6px}footer.kt ul{list-style:none;margin:0;padding:0}footer.kt li a{display:inline-flex;align-items:center;min-height:36px;color:var(--ks);overflow-wrap:anywhere}footer.kt li a:hover{color:var(--kv);text-decoration:underline}
-@media (max-width:720px){footer.kt .kw{grid-template-columns:1fr 1fr}footer.kt .kw>div:first-child{grid-column:1/-1}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap">
+<link rel="stylesheet" href="giao-dien.css?v=3b0d0408">
+<script>try{if(localStorage.getItem('web-nen')==='sang')document.documentElement.classList.add('sang')}catch(e){}</script>
 <script>
 (function () {
   var home = "https://www.thuhienlab.com";
-  window.API_WEB = location.origin === home ? '' : home;
+  window.API_WEB = location.origin === home || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : home;
   if (!/^https?:$/.test(location.protocol) || !home) return;
   var v = '';
   try { v = localStorage.getItem('web-v') || ''; if (!v) { v = Math.random().toString(36).slice(2, 14); localStorage.setItem('web-v', v); } } catch (e) {}
@@ -151,14 +40,15 @@ footer.kt strong{display:block;margin-bottom:6px}footer.kt ul{list-style:none;ma
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.thuhienlab.com/#to-chuc","name":"Tiết Học Lab","url":"https://www.thuhienlab.com/","logo":"https://www.thuhienlab.com/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://www.thuhienlab.com/"},{"@type":"ListItem","position":2,"name":"Góp ý","item":"https://www.thuhienlab.com/gop-y.html"}]}]}</script>
 </head>
 <body>
-<header class="kt"><div class="kw"><a class="k-logo" href="./"><img src="favicon.svg" width="32" height="32" alt=""><span>Tiết Học Lab</span></a><span id="lang-slot"></span><button type="button" class="k-more" aria-expanded="false" aria-controls="k-menu">Menu</button><nav class="k-menu" id="k-menu" aria-label="Mục chính"><a href="engine-lab.html">EngineLab AI</a><a href="lop-hoc-chung.html">Lớp học chung</a><a href="game-hdtn.html">Game HĐTN-HN</a><a href="gop-y.html" aria-current="page">Góp ý</a><a class="k-cta" href="san-pham.html">Đặt hàng</a></nav></div></header>
-<script>(function(){var b=document.querySelector('.k-more'),m=document.getElementById('k-menu');b.addEventListener('click',function(){b.setAttribute('aria-expanded',m.classList.toggle('mo'))});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('mo')){m.classList.remove('mo');b.setAttribute('aria-expanded','false');b.focus()}})})();</script>
-<div class="kt k-sub"><div class="kw"><nav aria-label="Đường dẫn"><ol><li><a href="./">Trang chủ</a></li><li aria-current="page">Góp ý</li></ol></nav></div></div>
-<main class="wrap page">
-  <div class="col">
+<a class="nhay" href="#noi-dung">Tới nội dung</a>
+<div class="w"><header class="ben"><a class="logo" href="./"><img src="favicon.svg" width="42" height="42" alt=""><span>Tiết Học Lab</span></a><nav class="nav" aria-label="Mục chính"><a href="./"><span>Kệ sản phẩm</span><small>Phần mềm, lab, game</small></a><a href="gop-y.html" aria-current="page"><span>Góp ý</span><small>Chỗ nào cần sửa</small></a><a href="san-pham.html"><span>Liên hệ</span><small>Dùng thử, hỏi giá</small></a></nav><div class="cong-cu"><button type="button" class="nen-btn" id="nen-btn" aria-label="Đổi nền sáng, tối" title="Đổi nền sáng, tối"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button><span id="lang-slot"></span></div></header>
+<script>document.getElementById('nen-btn').addEventListener('click',function(){var s=document.documentElement.classList.toggle('sang');try{localStorage.setItem('web-nen',s?'sang':'toi')}catch(e){}});</script>
+<div class="trang"><div class="trong" id="noi-dung"><nav class="duong" aria-label="Đường dẫn"><ol><li><a href="./">Trang chủ</a></li><li aria-current="page">Góp ý</li></ol></nav>
+<main>
+  <div class="hai"><div>
     <h1>Gửi góp ý</h1>
-    <p class="soft">Nói thẳng giúp mình chỗ nào dùng được, chỗ nào chưa. Mất khoảng một phút.</p>
-    <form id="form-gop-y" novalidate>
+    <p class="phu">Nói thẳng giúp mình chỗ nào dùng được, chỗ nào chưa. Mất khoảng một phút.</p></div>
+    <form class="hop" id="form-gop-y" novalidate>
       <p class="hp"><label for="g-bot">Bỏ trống ô này</label><input id="g-bot" name="bot-field" tabindex="-1" autocomplete="off"></p>
       <div class="row2">
         <div class="field"><label for="g-sp">Góp ý về</label><select id="g-sp" name="san-pham"><option>EngineLab AI</option><option>Lớp học chung</option><option>Game HĐTN-HN</option><option>Trang web này</option></select></div>
@@ -172,12 +62,12 @@ footer.kt strong{display:block;margin-bottom:6px}footer.kt ul{list-style:none;ma
       </div>
       <label class="chk"><input type="checkbox" name="cho-phep" value="1"><span>Cho phép đăng góp ý này lên web<small>Mình đọc trước rồi mới đăng, chỉ kèm tên hiển thị.</small></span></label>
       <div class="msg" id="g-msg" role="status" hidden></div>
-      <button class="btn btn-main" type="submit" id="g-gui">Gửi góp ý</button>
+      <div class="nuts"><button class="nut" type="submit" id="g-gui">Gửi góp ý</button></div>
     </form>
   </div>
-  <section id="gop-y-da-dang" hidden><h2>Mọi người nói gì</h2><ul class="fb-list"></ul></section>
+  <section class="phan" id="gop-y-da-dang" hidden><h2>Mọi người nói gì</h2><ul class="fb-list"></ul></section>
 </main>
-<footer class="kt"><div class="kw"><div><strong>Tiết Học Lab</strong><p>Phần mềm và game dạy học cho giáo viên, học sinh THCS, THPT.</p><p><a href="mailto:hn084933@gmail.com" style="text-decoration:underline">hn084933@gmail.com</a></p><p>© 2026 Tiết Học Lab</p></div><div><strong>Sản phẩm</strong><ul><li><a href="engine-lab.html">EngineLab AI</a></li><li><a href="lop-hoc-chung.html">Lớp học chung</a></li><li><a href="game-hdtn.html">Game HĐTN-HN</a></li></ul></div><div><strong>Liên hệ</strong><ul><li><a href="san-pham.html">Đặt hàng</a></li><li><a href="gop-y.html">Góp ý</a></li></ul></div></div></footer>
+<footer class="chan-trang"><p>© 2026 Tiết Học Lab<br><a href="mailto:hn084933@gmail.com">hn084933@gmail.com</a></p><ul><li><a href="engine-lab.html">EngineLab AI</a></li><li><a href="lop-hoc-chung.html">Lớp học chung</a></li><li><a href="game-hdtn.html">Game HĐTN-HN</a></li></ul></footer></div></div></div>
 <script>
 var CONFIG = {"diaChiWeb":"https://www.thuhienlab.com/","thuongHieu":"Tiết Học Lab","tenNguoiBan":"Tiết Học Lab","zalo":"","zaloLink":"","googleForm":"","email":"hn084933@gmail.com","fanpage":"","video":"","giaGiaoVien":"","giaTo":"","soGvTo":"","giaTruong":"","kyHan":"","engineGiaGiaoVien":"","engineGiaTruong":"","engineKyHan":"","giaCombo":"","googleVerify":"google-site-verification=g094xrGaNAgZy8q8rQsCAyTn30s5dpQyxrQgD_-ZbeY"};
 document.querySelectorAll('[data-mail]').forEach(function (a) { if (CONFIG.email) { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; a.hidden = false; } });
@@ -235,7 +125,7 @@ document.querySelectorAll('.fill-in').forEach(function (el) {
     [/^từ (.+)$/, function (m, a) { return 'from ' + a; }],
     [/^\/ năm · ≈ (.+)đ\/tháng$/, function (m, a) { return '/ year · ≈ ' + a + ' VND/month'; }],
     [/^Tiết kiệm (.+)đ so với mua riêng từng phần mềm\.$/, function (m, a) { return 'Save ' + a + ' VND compared with buying each one separately.'; }],
-    [/^(Chưa gửi được (?:đơn|đăng ký)\.) (.+)$/, function (m, a, b) { return (EN[a] || a) + ' ' + (EN[b] || tail(b)); }],
+    [/^(Chưa gửi được (?:đơn|đăng ký|yêu cầu)\.) (.+)$/, function (m, a, b) { return (EN[a] || a) + ' ' + (EN[b] || tail(b)); }],
     [/^(.+) · (Học liệu số cho giáo viên|Phần mềm hỗ trợ dạy học|Phần mềm dạy học)$/, function (m, a, b) { return (EN[a] || a) + ' · ' + EN[b]; }]
   ];
   function tail(s) { for (var i = 0; i < TAIL.length; i++) if (TAIL[i][0].test(s)) return s.replace(TAIL[i][0], TAIL[i][1]); return s; }
@@ -275,7 +165,7 @@ document.querySelectorAll('.fill-in').forEach(function (el) {
   }
   function apply() {
     if (lang === 'en' && !window.EN_DICT) {
-      var d = document.createElement('script'); d.src = 'en.js?v=2e361bf2';
+      var d = document.createElement('script'); d.src = 'en.js?v=69e11af4';
       d.onload = apply; d.onerror = function () { lang = 'vi'; apply(); }; document.head.appendChild(d); return;
     }
     if (window.EN_DICT) EN = window.EN_DICT;
@@ -291,9 +181,6 @@ document.querySelectorAll('.fill-in').forEach(function (el) {
     var b = document.createElement('button');
     b.type = 'button'; b.id = 'lang-btn'; b.className = 'lang-btn';
     b.addEventListener('click', function () { lang = lang === 'en' ? 'vi' : 'en'; try { localStorage.setItem(KEY, lang); } catch (e) {} apply(); });
-    var st = document.createElement('style');
-    st.textContent = '.lang-btn{font:700 .82rem/1 inherit;letter-spacing:.04em;min-height:44px;min-width:44px;padding:8px 11px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.85}.lang-btn:hover{opacity:1}';
-    document.head.appendChild(st);
     var slot = document.getElementById('lang-slot');
     if (slot) slot.appendChild(b); else if (nav) nav.insertBefore(b, nav.firstChild); else { b.style.cssText = 'position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:40;background:#fff;color:#222'; document.body.appendChild(b); }
   }
