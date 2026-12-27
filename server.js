@@ -5,7 +5,7 @@
 //   ADMIN_PASSWORD  mật khẩu trang quản trị (bắt buộc để mở /quan-tri)
 //   DATA_DIR        thư mục lưu dữ liệu (trên Railway: ổ đĩa gắn ở /data)
 //   CORS_ORIGINS    các trang khác được gửi lượt xem / đơn về đây, cách nhau dấu phẩy
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
 
 const PORT = +process.env.PORT || 8080;
 const ROOT = path.join(__dirname, 'docs');
@@ -14,6 +14,9 @@ const DATA = process.env.DATA_DIR || path.join(__dirname, 'du-lieu');
 const PASS = process.env.ADMIN_PASSWORD || '';
 const SECRET = process.env.SESSION_SECRET || crypto.createHash('sha256').update('quan-tri:' + PASS).digest('hex');
 const ALLOW = (process.env.CORS_ORIGINS || 'https://thuhienre4.github.io').split(',').map(s => s.trim()).filter(Boolean);
+// Địa chỉ cũ chuyển hẳn (301) về địa chỉ chính, để Google không coi là hai web trùng nhau
+const HOST_CU = (process.env.OLD_HOSTS || 'edtech-production-99c1c8d1.up.railway.app').split(',').map(s => s.trim()).filter(Boolean);
+let CHINH = ''; try { CHINH = String(JSON.parse(fs.readFileSync(path.join(__dirname, 'thong-tin.json'), 'utf8')).diaChiWeb || '').replace(/\/$/, ''); } catch (e) {}
 const TZ = 7 * 3600e3; // giờ Việt Nam
 
 fs.mkdirSync(DATA, { recursive: true });
@@ -191,6 +194,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Trang quản trị
+    if ((req.method === 'GET' || req.method === 'HEAD') && !p.startsWith('/api/') && !p.startsWith('/quan-tri')) {
+      const goc = CHINH && HOST_CU.includes(String(req.headers.host || '').toLowerCase()) ? CHINH : '', sach = p === '/index.html' ? '/' : p;
+      if (goc || sach !== p) { res.writeHead(301, { Location: goc + (sach.startsWith('//') ? '/' : sach) + url.search, 'Cache-Control': 'public, max-age=3600' }); return res.end(); }
+    }
     if (p === '/quan-tri' || p === '/quan-tri/') {
       return send(res, 200, fs.readFileSync(ADMIN_PAGE), TYPES['.html'], { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY' });
     }
@@ -274,9 +281,14 @@ const server = http.createServer(async (req, res) => {
       return file$.pipe(res);
     }
     fs.readFile(full, (err, buf) => {
-      if (err) return send(res, 404, '<!doctype html><meta charset="utf-8"><title>Không tìm thấy trang</title><p style="font-family:sans-serif;padding:40px">Không tìm thấy trang. <a href="/">Về trang chủ</a></p>', TYPES['.html']);
+      if (err) return send(res, 404, '<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Không tìm thấy trang</title><body style="font:18px/1.6 system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:0 20px"><h1>Không tìm thấy trang</h1><p>Địa chỉ này không có hoặc đã đổi.</p><p><a href="/">Trang chủ</a> · <a href="/engine-lab.html">EngineLab AI</a> · <a href="/lop-hoc-chung.html">Lớp học chung</a> · <a href="/game-hdtn.html">Game HĐTN-HN</a></p>', TYPES['.html']);
       const ext = path.extname(full).toLowerCase();
-      send(res, 200, req.method === 'HEAD' ? '' : buf, TYPES[ext] || 'application/octet-stream', { 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600' });
+      const head = { 'Cache-Control': ext === '.html' ? 'no-cache' : ext === '.webp' ? 'public, max-age=604800' : 'public, max-age=3600' };
+      if (/^\.(html|js|css|svg|xml|txt)$/.test(ext)) {
+        head.Vary = 'Accept-Encoding';
+        if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) { buf = zlib.gzipSync(buf); head['Content-Encoding'] = 'gzip'; }
+      }
+      send(res, 200, req.method === 'HEAD' ? '' : buf, TYPES[ext] || 'application/octet-stream', head);
     });
   } catch (e) {
     if (!res.headersSent) send(res, 400, { ok: false });

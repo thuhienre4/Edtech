@@ -1,6 +1,6 @@
-<title>EngineLab Công nghệ</title>
+<title>EngineLab AI: học Công nghệ 10, 11, 12 bằng mô hình 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="EngineLab Công nghệ: không gian học và dạy môn Công nghệ THPT lớp 10 đến 12 với mô hình 3D tương tác, thí nghiệm ảo, trợ lí AI, phòng quiz, kho đề và quản lý lớp.">
+<meta name="description" content="EngineLab AI dạy và học môn Công nghệ lớp 10, 11, 12 trên trình duyệt: mô hình 3D, phòng lab vẽ kĩ thuật và mạch điện, trợ lí AI, phòng quiz, kho đề, quản lý lớp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -71,18 +71,7 @@ section { padding-block: clamp(56px, 8vw, 92px) }
 .btn-sm { padding: 10px 15px; font-size: .92rem }
 
 /* thanh trên */
-header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bp); color: var(--bp-fg); border-bottom: 3px solid var(--orange) }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bp) }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 11px }
-.logo { display: flex; align-items: center; gap: 10px; font: 800 1.08rem var(--f-display); color: var(--bp-fg); text-decoration: none }
-.logo-mark { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.35); display: grid; place-items: center; position: relative }
-.logo-mark::after { content: ""; position: absolute; top: -1px; right: -1px; border: 6px solid transparent; border-top-color: var(--orange); border-right-color: var(--orange); border-radius: 0 6px 0 0 }
-.logo-mark svg { width: 20px; height: 20px }
-.logo sup { font: 600 .62rem var(--f-mono); color: var(--orange); margin-left: 2px }
-.top nav { display: flex; align-items: center; gap: 22px; font-size: .94rem }
-.top nav a:not(.btn) { color: rgba(238, 244, 251, .78); text-decoration: none; font-weight: 500 }
-.top nav a:not(.btn):hover { color: #fff }
-@media (max-width: 900px) { .top nav a:not(.btn) { display: none } }
 
 /* hero blueprint */
 .hero { background-color: var(--bp); color: var(--bp-fg); background-image: linear-gradient(var(--bp-line) 1px, transparent 1px), linear-gradient(90deg, var(--bp-line) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px; padding-block: clamp(44px, 7vw, 88px) }
@@ -205,8 +194,6 @@ form.lead .btn { width: 100% }
 .fine { font-size: .8rem; color: var(--ink-soft) }
 .hp { position: absolute; left: -9999px }
 
-footer.site { padding-block: 30px 40px; color: var(--ink-soft); font-size: .88rem; border-top: 1px solid var(--line) }
-footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px }
 
 .zalo-fab { position: fixed; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; align-items: center; gap: 8px; background: #0068ff; color: #fff; font-weight: 700; text-decoration: none; padding: 12px 18px 12px 14px; border-radius: 999px; box-shadow: 0 10px 24px -8px rgba(0, 80, 220, .6) }
 .zalo-fab svg { width: 24px; height: 24px }
@@ -218,24 +205,17 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
   .m-bar .zalo { background: #0068ff; border-color: #0068ff; color: #fff }
   footer.site { padding-bottom: 96px }
 }
+.field input[type=radio] { width: 18px; height: 18px; padding: 0; margin: 0; flex: none }
+.anh-that { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; margin-top: 28px }
+.anh-that figure { margin: 0; display: grid; gap: 10px; align-content: start }
+.anh-that img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: 0 10px 28px rgba(29, 24, 56, .14) }
+.anh-that figcaption { color: var(--ink-soft); font-size: .95rem }
+.anh-that.lop { grid-template-columns: minmax(0, 1fr) minmax(0, 270px) }
+@media (max-width: 640px) { .anh-that, .anh-that.lop { grid-template-columns: minmax(0, 1fr) } .anh-that.lop figure:last-child img { max-width: 230px } }
 </style>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Về trang chủ">
-      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
-      EngineLab<sup>AI</sup>
-    </a>
-    <nav aria-label="Mục chính">
-      <a href="san-pham.html">Tất cả sản phẩm</a>
-      <a href="#cong-cu">Công cụ</a>
-      <a href="#giao-vien">Cho giáo viên</a>
-      <a href="#bang-gia">Bảng giá</a>
-      <a href="#hoi-dap">Hỏi đáp</a>
-      <a class="btn btn-main btn-sm" href="#dang-ky">Đăng ký dùng thử</a>
-    </nav>
-  </div>
-</header>
+<!--DAU-TRANG-->
+<!--MUC #cong-cu Công cụ | #giao-vien Cho giáo viên | #bang-gia Bảng giá | #hoi-dap Hỏi đáp | #dang-ky Đăng ký-->
 
 <main>
   <section class="hero">
@@ -350,6 +330,13 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
         <div class="tool"><span class="id">NGHỀ</span><h3>Một ngày làm nghề</h3><p>Chọn một nghề, xử lí ba tình huống ở nơi làm việc, tự đánh giá và nhận gợi ý ngành học phù hợp.</p></div>
         <div class="tool"><span class="id">VR</span><h3>Xem bằng kính thực tế ảo</h3><p>Trên trình duyệt hỗ trợ WebXR, mô hình đặt trên mặt bàn trước mặt, chĩa tay cầm vào chi tiết để xem.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="phong-lab">
+    <div class="wrap">
+      <h2>Phòng lab theo hình trong sách</h2>
+      <div class="anh-that"><figure><img src="anh/hop-chieu.webp" width="1200" height="750" loading="lazy" alt="Hộp chiếu 3D: chiếu vật thể lên ba mặt phẳng rồi mở hộp thành bản vẽ"><figcaption>Hộp chiếu 3D: chiếu vật thể lên ba mặt phẳng rồi mở hộp thành bản vẽ</figcaption></figure><figure><img src="anh/cat-vat-the.webp" width="1200" height="750" loading="lazy" alt="Xưởng cắt vật thể: kéo mặt phẳng cắt để thấy hình cắt"><figcaption>Xưởng cắt vật thể: kéo mặt phẳng cắt để thấy hình cắt</figcaption></figure><figure><img src="anh/mat-bang.webp" width="1200" height="750" loading="lazy" alt="Mặt bằng ngôi nhà: đặt cửa đi, cửa sổ vào bản vẽ xây dựng"><figcaption>Mặt bằng ngôi nhà: đặt cửa đi, cửa sổ vào bản vẽ xây dựng</figcaption></figure><figure><img src="anh/den-cau-thang.webp" width="1200" height="750" loading="lazy" alt="Mạch đèn cầu thang: đấu điện theo sáu bước an toàn"><figcaption>Mạch đèn cầu thang: đấu điện theo sáu bước an toàn</figcaption></figure></div>
     </div>
   </section>
 
@@ -521,12 +508,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-betwe
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <span>EngineLab Công nghệ · <a href="san-pham.html">Xem các sản phẩm khác</a></span>
-    <span>© 2026 <span data-cfg="tenNguoiBan" class="fill-in">tên người bán</span></span>
-  </div>
-</footer>
+<!--CHAN-TRANG-->
 
 <a class="zalo-fab" data-zalo href="#dang-ky" target="_blank" rel="noopener" aria-label="Nhắn Zalo">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 21l3.4-1.7c1.1.3 2.3.5 3.6.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>

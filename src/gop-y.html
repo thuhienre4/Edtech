@@ -1,5 +1,5 @@
-<title>Góp ý · Tiết Học Lab</title>
-<meta name="description" content="Gửi góp ý về EngineLab AI, Lớp học chung hoặc trang web Tiết Học Lab.">
+<title>Góp ý về phần mềm và game dạy học | Tiết Học Lab</title>
+<meta name="description" content="Gửi góp ý về EngineLab AI, Lớp học chung, game HĐTN-HN hoặc trang web Tiết Học Lab. Không cần đăng nhập, không bắt buộc ghi tên.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
@@ -60,15 +60,6 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800 }
 .btn-main { background: var(--violet); color: var(--paper) }
 .btn-main:hover { background: var(--violet); filter: brightness(1.12) }
 .btns { display: flex; flex-wrap: wrap; gap: 12px }
-header.top { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px) }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; padding-block: 8px; flex-wrap: wrap }
-.logo { font: 800 1.1rem var(--f-display); color: var(--ink); text-decoration: none }
-.top nav { display: flex; align-items: center; gap: 4px 20px; font-size: .95rem }
-.top nav a { color: var(--ink-soft); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px }
-.top nav a:hover, .top nav a[aria-current] { color: var(--violet) }
-@media (max-width: 520px) { .top nav { gap: 4px 14px; font-size: .9rem } .top nav .m-hide { display: none } }
-footer.site { padding-block: 28px 40px; color: var(--ink-soft); font-size: .92rem; border-top: 1px solid var(--line); background: var(--paper) }
-footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px }
 .fb-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px }
 .fb-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 10px; align-content: start }
 .fb-list .st { color: #b86a00; letter-spacing: .1em }
@@ -101,10 +92,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--violet) }
 .msg.err { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red) }
 #gop-y-da-dang { display: grid; gap: 20px }
 </style>
-<header class="top"><div class="wrap">
-  <a class="logo" href="index.html">Tiết Học Lab</a>
-  <nav aria-label="Mục chính"><a class="m-hide" href="index.html#du-an">Dự án</a><a href="san-pham.html">Đặt hàng</a><a href="gop-y.html" aria-current="page">Góp ý</a></nav>
-</div></header>
+<!--DAU-TRANG-->
 <main class="wrap page">
   <div class="col">
     <h1>Gửi góp ý</h1>
@@ -128,7 +116,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--violet) }
   </div>
   <section id="gop-y-da-dang" hidden><h2>Mọi người nói gì</h2><ul class="fb-list"></ul></section>
 </main>
-<footer class="site"><div class="wrap"><span>© 2026 Tiết Học Lab</span><a data-mail hidden href="#"></a></div></footer>
+<!--CHAN-TRANG-->
 <script>
 var CONFIG = /*THONG-TIN*/{}/*HET*/;
 document.querySelectorAll('[data-mail]').forEach(function (a) { if (CONFIG.email) { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; a.hidden = false; } });
@@ -149,7 +137,7 @@ function napGopY(max) {
   }).catch(function () {});
 }
 napGopY(60);
-var q = /[?&]ve=(enginelab|lop-hoc-chung)/.exec(location.search); if (q) document.getElementById('g-sp').selectedIndex = q[1] === 'enginelab' ? 0 : 1;
+var q = /[?&]ve=(enginelab|lop-hoc-chung|game)/.exec(location.search); if (q) document.getElementById('g-sp').selectedIndex = { enginelab: 0, 'lop-hoc-chung': 1, game: 2 }[q[1]];
 var form = document.getElementById('form-gop-y'), msg = document.getElementById('g-msg'), btn = document.getElementById('g-gui');
 function say(kind, text) { msg.hidden = false; msg.className = 'msg ' + kind; msg.textContent = text; }
 form.addEventListener('submit', function (ev) {

@@ -30,5 +30,7 @@ Website bán hai phần mềm hỗ trợ dạy học:
 ## Các trang
 
 - `src/index.html`: trang chủ portfolio, ảnh giao diện ở `docs/anh/`, video nhúng từ YouTube
-- `src/san-pham.html`: bảng sản phẩm, giá và form đặt hàng
+- `src/san-pham.html`: chọn sản phẩm, cách mua và form đặt hàng
+- `src/game-hdtn.html`: game Hoạt động trải nghiệm, hướng nghiệp
+- Menu đầu trang, chân trang và dữ liệu cho Google (schema.org) nằm trong `xuat-web.js`
 - `src/gop-y.html`: gửi góp ý. Góp ý chỉ hiện trên web khi người gửi cho phép và đã được duyệt ở `/quan-tri`
