@@ -17,7 +17,7 @@ const ALLOW = (process.env.CORS_ORIGINS || 'https://thuhienre4.github.io').split
 const TZ = 7 * 3600e3; // giờ Việt Nam
 
 fs.mkdirSync(DATA, { recursive: true });
-const VIEWS_FILE = path.join(DATA, 'luot-xem.ndjson'), ORDERS_FILE = path.join(DATA, 'don-hang.json');
+const VIEWS_FILE = path.join(DATA, 'luot-xem.ndjson'), ORDERS_FILE = path.join(DATA, 'don-hang.json'), FEEDBACK_FILE = path.join(DATA, 'gop-y.json');
 
 /* ---------- dữ liệu ---------- */
 let views = [];
@@ -26,6 +26,9 @@ try {
 } catch (e) {}
 let orders = [];
 try { orders = JSON.parse(fs.readFileSync(ORDERS_FILE, 'utf8')); } catch (e) {}
+let feedback = [];
+try { feedback = JSON.parse(fs.readFileSync(FEEDBACK_FILE, 'utf8')); } catch (e) {}
+function saveFeedback() { const t = FEEDBACK_FILE + '.tmp'; fs.writeFileSync(t, JSON.stringify(feedback, null, 1)); fs.renameSync(t, FEEDBACK_FILE); }
 function saveOrders() { const t = ORDERS_FILE + '.tmp'; fs.writeFileSync(t, JSON.stringify(orders, null, 1)); fs.renameSync(t, ORDERS_FILE); }
 function addView(v) { views.push(v); fs.appendFile(VIEWS_FILE, JSON.stringify(v) + '\n', () => {}); }
 
@@ -60,7 +63,7 @@ function passOk(p) {
 }
 
 /* ---------- tiện ích HTTP ---------- */
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.xml': 'text/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.xml': 'text/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp', '.mp4': 'video/mp4' };
 function send(res, code, body, type, extra) {
   res.writeHead(code, Object.assign({ 'Content-Type': type || 'application/json; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }, extra || {}));
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
@@ -116,7 +119,8 @@ function stats(days) {
     trang: count(inRange, v => v.p).slice(0, 10),
     nguon: count(inRange, v => v.r || '(vào thẳng)').slice(0, 10),
     thietBi: count(inRange, v => v.d),
-    don: orders.slice().sort((a, b) => b.t - a.t)
+    don: orders.slice().sort((a, b) => b.t - a.t),
+    gopY: feedback.slice().sort((a, b) => b.t - a.t)
   };
 }
 function csv(rows) {
@@ -131,7 +135,7 @@ function csv(rows) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), p = url.pathname, ip = ipOf(req);
   try {
-    if (req.method === 'OPTIONS' && p.startsWith('/api/')) { cors(req, res); res.writeHead(204, { 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' }); return res.end(); }
+    if (req.method === 'OPTIONS' && p.startsWith('/api/')) { cors(req, res); res.writeHead(204, { 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' }); return res.end(); }
 
     // Lượt xem: gửi từ mọi trang
     if (p === '/api/xem' && req.method === 'POST') {
@@ -161,6 +165,28 @@ const server = http.createServer(async (req, res) => {
       };
       if (!o.hoTen || o.zalo.replace(/\D/g, '').length < 9) return send(res, 400, { ok: false, loi: 'Thiếu họ tên hoặc số liên hệ.' });
       orders.push(o); saveOrders();
+      return send(res, 200, { ok: true });
+    }
+
+    // Góp ý: ai cũng gửi được; chỉ góp ý người gửi cho phép và đã duyệt mới hiện trên web
+    if (p === '/api/gop-y' && req.method === 'GET') {
+      cors(req, res);
+      const shown = feedback.filter(g => g.hien && g.choPhep).sort((a, b) => b.t - a.t).slice(0, 60);
+      return send(res, 200, { ok: true, gopY: shown.map(g => ({ t: g.t, ten: g.ten, vaiTro: g.vaiTro, sanPham: g.sanPham, sao: g.sao, noiDung: g.noiDung })) }, null, { 'Cache-Control': 'no-cache' });
+    }
+    if (p === '/api/gop-y' && req.method === 'POST') {
+      cors(req, res);
+      if (limited('gop-y:' + ip, 5, 600e3)) return send(res, 429, { ok: false, loi: 'Gửi quá nhiều lần, thử lại sau ít phút.' });
+      const b = parseBody(await readBody(req, 16384), req.headers['content-type']);
+      if (b['bot-field']) return send(res, 200, { ok: true });
+      const g = {
+        id: crypto.randomBytes(4).toString('hex'), t: Date.now(), hien: false, choPhep: b['cho-phep'] === '1',
+        ten: clean(b.ten, 60), vaiTro: clean(b['vai-tro'], 30), sanPham: clean(b['san-pham'], 60), lienHe: clean(b['lien-he'], 80),
+        sao: Math.min(Math.max(Math.round(+b.sao) || 0, 0), 5), noiDung: clean(b['noi-dung'], 1500)
+      };
+      if (!g.sao || g.noiDung.length < 5) return send(res, 400, { ok: false, loi: 'Thiếu số sao hoặc nội dung góp ý.' });
+      if (feedback.length >= 5000) return send(res, 503, { ok: false, loi: 'Hộp góp ý đang đầy.' });
+      feedback.push(g); saveFeedback();
       return send(res, 200, { ok: true });
     }
 
@@ -207,6 +233,20 @@ const server = http.createServer(async (req, res) => {
         orders.splice(i, 1); saveOrders();
         return send(res, 200, { ok: true });
       }
+      const k = /^\/api\/quan-tri\/gop-y\/([a-f0-9]{8})$/.exec(p);
+      if (k && req.method === 'PATCH') {
+        if (!/json/.test(req.headers['content-type'] || '')) return send(res, 415, { ok: false });
+        const g = feedback.find(x => x.id === k[1]); if (!g) return send(res, 404, { ok: false });
+        const b = parseBody(await readBody(req, 1024), 'json');
+        if (b.hien && !g.choPhep) return send(res, 403, { ok: false, loi: 'Người gửi chưa cho phép đăng góp ý này.' });
+        g.hien = b.hien === true; saveFeedback();
+        return send(res, 200, { ok: true });
+      }
+      if (k && req.method === 'DELETE') {
+        const i = feedback.findIndex(x => x.id === k[1]); if (i < 0) return send(res, 404, { ok: false });
+        feedback.splice(i, 1); saveFeedback();
+        return send(res, 200, { ok: true });
+      }
       return send(res, 404, { ok: false });
     }
 
@@ -216,6 +256,23 @@ const server = http.createServer(async (req, res) => {
     if (file.endsWith('/')) file += 'index.html';
     const full = path.normalize(path.join(ROOT, file));
     if (!full.startsWith(ROOT)) return send(res, 403, 'Không được phép', TYPES['.txt']);
+    // Video: gửi từng đoạn (Range), iPhone cần vậy mới phát được và tua được
+    if (path.extname(full).toLowerCase() === '.mp4' && fs.existsSync(full)) {
+      const size = fs.statSync(full).size, m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      let from = 0, to = size - 1;
+      if (m && (m[1] || m[2])) {
+        if (m[1]) { from = +m[1]; if (m[2]) to = Math.min(+m[2], to); } else from = Math.max(size - +m[2], 0);
+        if (from > to) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); return res.end(); }
+      }
+      const part = !!(m && (m[1] || m[2]));
+      const head = { 'Content-Type': TYPES['.mp4'], 'Content-Length': to - from + 1, 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' };
+      if (part) head['Content-Range'] = `bytes ${from}-${to}/${size}`;
+      res.writeHead(part ? 206 : 200, head);
+      if (req.method === 'HEAD') return res.end();
+      const file$ = fs.createReadStream(full, { start: from, end: to });
+      file$.on('error', () => res.destroy()); res.on('close', () => file$.destroy());
+      return file$.pipe(res);
+    }
     fs.readFile(full, (err, buf) => {
       if (err) return send(res, 404, '<!doctype html><meta charset="utf-8"><title>Không tìm thấy trang</title><p style="font-family:sans-serif;padding:40px">Không tìm thấy trang. <a href="/">Về trang chủ</a></p>', TYPES['.html']);
       const ext = path.extname(full).toLowerCase();

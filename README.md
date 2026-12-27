@@ -26,3 +26,9 @@ Website bán hai phần mềm hỗ trợ dạy học:
 
 - **GitHub Pages**: Settings → Pages → Branch `main`, thư mục `/docs` → Save. Web chạy tại `https://thuhienre4.github.io/Edtech/`.
 - **Netlify**: kéo thả thư mục `docs` vào app.netlify.com/drop. Form đặt hàng và đăng ký chỉ nhận được đơn khi chạy trên Netlify (xem trong mục Forms).
+
+## Các trang
+
+- `src/index.html`: trang chủ portfolio, video nằm ở `docs/video/`
+- `src/san-pham.html`: bảng sản phẩm, giá và form đặt hàng
+- `src/gop-y.html`: gửi góp ý. Góp ý chỉ hiện trên web khi người gửi cho phép và đã được duyệt ở `/quan-tri`

@@ -135,7 +135,7 @@ for (const f of pages) {
   const marker = /\/\*THONG-TIN\*\/[\s\S]*?\/\*HET\*\//;
   if (!marker.test(s)) throw new Error(f + ': thiếu chỗ đánh dấu /*THONG-TIN*/{}/*HET*/');
   s = s.replace(marker, () => json);
-  if (info.thuongHieu && f === 'index.html') s = s.replace(/<title>[^<]*<\/title>/, `<title>${ten} · Học liệu số cho giáo viên</title>`);
+  if (info.thuongHieu && f === 'san-pham.html') s = s.replace(/<title>[^<]*<\/title>/, `<title>${ten} · Học liệu số cho giáo viên</title>`);
 
   const cut = s.indexOf('</style>') + '</style>'.length;
   const head = s.slice(0, cut).replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '');
@@ -149,7 +149,7 @@ for (const f of pages) {
 ${head}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
-<meta property="og:description" content="${desc}">
+<meta property="og:description" content="${desc}">${base !== '/' ? `\n<meta property="og:image" content="${base}og.jpg">` : ''}
 <link rel="icon" href="${icon}">${verify}${base !== '/' ? `\n<link rel="canonical" href="${pageUrl(f)}">\n<meta property="og:url" content="${pageUrl(f)}">` : ''}
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 ${tracker}

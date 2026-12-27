@@ -103,7 +103,7 @@ td textarea { min-height: 38px; padding: 6px 8px; resize: vertical; width: 100%;
 <div class="login" id="v-login" hidden>
   <form id="f-login">
     <h1>Quản trị website</h1>
-    <p class="muted" style="margin:0">Xem lượt truy cập và đơn hàng.</p>
+    <p class="muted" style="margin:0">Xem lượt truy cập, đơn hàng và góp ý.</p>
     <div style="display:grid;gap:6px"><label for="mk">Mật khẩu</label><input type="password" id="mk" autocomplete="current-password" required></div>
     <p class="err" id="login-err" hidden></p>
     <button class="btn" type="submit" id="b-login">Đăng nhập</button>
@@ -152,6 +152,15 @@ td textarea { min-height: 38px; padding: 6px 8px; resize: vertical; width: 100%;
     </table></div>
     <p class="empty" id="orders-empty" hidden>Chưa có đơn nào.</p>
   </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-head"><h2>Góp ý</h2><span class="muted" id="fb-sum"></span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Thời gian</th><th>Người gửi</th><th>Góp ý</th><th>Trên web</th><th></th></tr></thead>
+      <tbody id="fb"></tbody>
+    </table></div>
+    <p class="empty" id="fb-empty" hidden>Chưa có góp ý nào.</p>
+  </div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
@@ -160,7 +169,7 @@ td textarea { min-height: 38px; padding: 6px 8px; resize: vertical; width: 100%;
 var DAYS = 30, DATA = null, FILTER = 'tat-ca';
 var ST = { moi: 'Mới', 'da-lien-he': 'Đã liên hệ', 'da-ban': 'Đã bán', huy: 'Huỷ' };
 var DEV = { mobile: 'Điện thoại', desktop: 'Máy tính', tablet: 'Máy tính bảng' };
-var PAGE = { '/': 'Trang chủ', '/index.html': 'Trang chủ', '/lop-hoc-chung.html': 'Lớp học chung', '/engine-lab.html': 'EngineLab' };
+var PAGE = { '/': 'Trang chủ', '/index.html': 'Trang chủ', '/san-pham.html': 'Sản phẩm', '/gop-y.html': 'Góp ý', '/lop-hoc-chung.html': 'Lớp học chung', '/engine-lab.html': 'EngineLab' };
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function n(x) { return Number(x || 0).toLocaleString('vi-VN'); }
@@ -216,6 +225,20 @@ function render() {
   list('refs', DATA.nguon, function (k) { return k; });
   list('devs', DATA.thietBi, function (k) { return DEV[k] || k; });
   orders();
+  gopY();
+}
+
+function gopY() {
+  var all = DATA.gopY || [], avg = all.length ? all.reduce(function (s, g) { return s + g.sao; }, 0) / all.length : 0;
+  $('fb-sum').textContent = all.length ? all.length + ' góp ý · trung bình ' + avg.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' sao' : '';
+  $('fb-empty').hidden = all.length > 0;
+  $('fb').innerHTML = all.map(function (g) {
+    return '<tr data-id="' + g.id + '"><td class="num">' + when(g.t) + '</td>' +
+      '<td><div class="who">' + (esc(g.ten) || 'Không ghi tên') + '</div><div class="sub">' + esc(g.vaiTro) + '</div><div class="sub">' + esc(g.lienHe) + '</div></td>' +
+      '<td><b aria-label="' + g.sao + ' sao">' + '★'.repeat(g.sao) + '☆'.repeat(5 - g.sao) + '</b> <span class="sub">' + esc(g.sanPham) + '</span><div style="max-width:60ch;overflow-wrap:anywhere">' + esc(g.noiDung) + '</div></td>' +
+      '<td>' + (g.choPhep ? '<button type="button" class="btn ghost" data-hien="' + (g.hien ? '0' : '1') + '">' + (g.hien ? 'Đang hiện · Gỡ' : 'Duyệt cho hiện') + '</button>' : '<span class="sub">Người gửi không cho đăng</span>') + '</td>' +
+      '<td><button type="button" class="del">Xoá</button></td></tr>';
+  }).join('');
 }
 
 function list(id, rows, name) {
@@ -257,7 +280,7 @@ function orders() {
   $('orders').innerHTML = rows.map(function (o) {
     var want = [o.sanPham, o.nhuCau, o.goi && ('Gói ' + o.goi), o.mon, o.cap].filter(Boolean).map(esc).join(' · ');
     return '<tr data-id="' + o.id + '">' +
-      '<td class="num">' + when(o.t) + '<div class="sub">' + esc(PAGE['/' + (o.trang === 'dang-ky' ? 'lop-hoc-chung.html' : o.trang === 'dang-ky-enginelab' ? 'engine-lab.html' : '')] || '') + '</div></td>' +
+      '<td class="num">' + when(o.t) + '<div class="sub">' + esc(PAGE['/' + (o.trang === 'dang-ky' ? 'lop-hoc-chung.html' : o.trang === 'dang-ky-enginelab' ? 'engine-lab.html' : 'san-pham.html')] || '') + '</div></td>' +
       '<td><div class="who">' + esc(o.hoTen) + '</div><div class="sub">Zalo/ĐT: ' + esc(o.zalo) + '</div><div class="sub">' + esc(o.truong) + '</div></td>' +
       '<td>' + (want || '<span class="sub">—</span>') + (o.ghiChu ? '<div class="sub">“' + esc(o.ghiChu) + '”</div>' : '') + '</td>' +
       '<td><span class="pill st-' + o.trangThai + '">' + ST[o.trangThai] + '</span><br><select id="s-' + o.id + '" aria-label="Đổi trạng thái" style="margin-top:6px">' +
@@ -286,6 +309,14 @@ $('orders').addEventListener('click', function (e) {
   var id = b.closest('tr').dataset.id;
   if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Bấm lần nữa để xoá'; setTimeout(function () { b.dataset.sure = ''; b.textContent = 'Xoá'; }, 3000); return; }
   api('/api/quan-tri/don/' + id, { method: 'DELETE' }).then(function () { toast('Đã xoá đơn'); load(); }).catch(function () {});
+});
+
+$('fb').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  var url = '/api/quan-tri/gop-y/' + b.closest('tr').dataset.id, fail = function (x) { if (x.message !== 'auth') toast('Chưa lưu được: ' + x.message); };
+  if (b.dataset.hien) return void api(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hien: b.dataset.hien === '1' }) }).then(load).catch(fail);
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Bấm lần nữa để xoá'; setTimeout(function () { b.dataset.sure = ''; b.textContent = 'Xoá'; }, 3000); return; }
+  api(url, { method: 'DELETE' }).then(function () { toast('Đã xoá góp ý'); load(); }).catch(fail);
 });
 
 load().then(function () { if (!DATA) showLogin(); });
